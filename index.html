@@ -205,6 +205,52 @@ tr.flag td{background:#fff8eb}
   .cx-grid{grid-template-columns:1fr}
 }
 </style>
+<style id="cnStyle">
+.cn-hero{background:linear-gradient(135deg,#062c28,#134e4a 60%,#0f766e);color:#fff;border-radius:20px;padding:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;box-shadow:0 12px 30px #134e4a33;margin-bottom:16px}
+.cn-hero h2{margin:0;font-size:22px}.cn-hero small{opacity:.85}
+.cn-av{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:19px;flex:none;box-shadow:0 6px 14px #0003}
+.cn-av.sm{width:38px;height:38px;font-size:14px;border-radius:12px}
+.cn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.cn-card{background:linear-gradient(180deg,#fff,#f8fafc);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 6px 20px #14224a0f;transition:transform .2s,box-shadow .2s;position:relative}
+.cn-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #14224a1c}
+.cn-top{display:flex;gap:12px;align-items:center}.cn-top b{font-size:16px;display:block}.cn-top small{color:var(--muted)}
+.cn-mini{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0;text-align:center}
+.cn-mini div{background:#f1f5f9;border-radius:12px;padding:8px 2px}.cn-mini b{display:block;font-size:16px}.cn-mini span{font-size:9.5px;color:var(--muted)}
+.cn-biz{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.cn-biz b{font-size:17px;color:var(--primary)}
+.cn-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.cn-stat{border-radius:18px;padding:14px;color:#fff;box-shadow:0 8px 20px #0002;transition:transform .2s}.cn-stat:hover{transform:translateY(-2px)}
+.cn-stat span{font-size:12px;opacity:.9}.cn-stat b{display:block;font-size:24px;margin-top:4px}.cn-stat i{font-style:normal;float:right;font-size:20px;opacity:.9}
+.cn-charts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.cn-chart{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 5px 18px #14224a0a}
+.cn-chart h4{margin:0 0 8px;font-size:14px}.cn-chart.wide{grid-column:1/-1}
+.cn-empty{padding:26px;text-align:center;color:var(--muted);font-size:13px;background:#f8fafc;border-radius:14px}
+.cn-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;margin:6px 0;-webkit-overflow-scrolling:touch}
+.cn-tab{border:0;background:#eef2f7;color:#334155;padding:9px 14px;border-radius:30px;cursor:pointer;font-size:13px;white-space:nowrap;transition:all .15s}
+.cn-tab:hover{background:#dbe7f3}.cn-tab.on{background:var(--primary);color:#fff;box-shadow:0 6px 14px #134e4a44}.cn-tab em{font-style:normal;margin-left:6px;background:#0001;padding:1px 7px;border-radius:20px;font-size:11px}
+.cn-file{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 14px;margin-bottom:8px;flex-wrap:wrap;transition:box-shadow .2s}.cn-file:hover{box-shadow:0 8px 20px #14224a14}
+.cn-file .m{flex:1;min-width:170px}.cn-file .m b{display:block}.cn-file .m small{color:var(--muted)}.cn-file .a{font-weight:800;min-width:92px;text-align:right}
+.cn-menu{position:absolute;right:12px;top:48px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px #0003;z-index:30;min-width:180px;padding:4px}
+.cn-menu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:13px}.cn-menu button:hover{background:#f1f5f9}
+.cn-hb{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px}.cn-hb span{width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cn-hb div{flex:1;background:#f1f5f9;border-radius:8px;height:12px}.cn-hb i{display:block;height:12px;border-radius:8px;background:linear-gradient(90deg,#dc2626,#f97316)}
+.cn-legend{display:flex;gap:12px;font-size:11px;color:var(--muted);margin-top:4px}.cn-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.cn-side{margin:2px 0 6px 6px;border-left:2px solid #ffffff22;padding-left:6px}.cn-side-h{cursor:pointer;font-size:12px;color:#9fb3c8;padding:5px 6px;user-select:none}
+.cn-side input{width:100%;padding:6px 8px;border-radius:8px;border:0;font-size:12px;margin:4px 0}.cn-sl{max-height:250px;overflow-y:auto}
+.cn-si{display:flex;align-items:center;gap:6px;padding:5px 6px;border-radius:8px;font-size:12px;color:#d5deea;cursor:pointer}.cn-si:hover{background:#ffffff1c}.cn-si .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cn-pill{background:#ffffff26;border-radius:20px;padding:0 7px;font-size:10px}.cn-dot{width:7px;height:7px;border-radius:50%;background:#22c55e}.cn-dots{padding:0 5px;border-radius:6px}.cn-dots:hover{background:#fff3}
+.cn-sa{font-size:11px;padding:2px 8px 6px;color:#f3c65a}.cn-sa u{cursor:pointer;margin-right:10px}
+@media(max-width:900px){.cn-stats{grid-template-columns:repeat(2,1fr)}.cn-charts{grid-template-columns:1fr}.cn-mini{grid-template-columns:repeat(3,1fr)}.cn-file .a{text-align:left}}
+/* calm look */
+.cn-hero{background:#134e4a!important;box-shadow:none!important;border-radius:16px!important}
+.cn-av{background:#e6f2f0!important;color:#134e4a!important;box-shadow:none!important}
+.cn-hero .cn-av{background:#ffffff26!important;color:#fff!important}
+.cn-card,.cn-chart,.cn-file{background:#fff!important;box-shadow:0 1px 3px #0f172a0f!important;border-radius:14px!important}
+.cn-card:hover,.cn-stat:hover{transform:none!important;box-shadow:0 2px 8px #0f172a14!important}
+.cn-stat{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line);box-shadow:none!important;border-radius:14px!important}
+.cn-stat span{color:var(--muted)!important;opacity:1!important}.cn-stat i{opacity:.55!important;font-size:17px!important}
+.cn-mini div{background:#f6f8fa!important}.cn-mini b{color:var(--ink)!important}
+.cn-hb i{background:#0f766e!important}
+.cn-tab{background:#f1f5f9!important}.cn-tab.on{background:#134e4a!important;box-shadow:none!important}
+.cn-dot{background:#7fb8b1!important}
+</style>
 </head>
 <body>
 <!-- Login Screen -->
@@ -237,16 +283,18 @@ tr.flag td{background:#fff8eb}
   <div class="logo">Moneylight<small>FINANCE CRM</small></div>
 </div>
 <nav class="menu" id="menu">
-<button class="active" aria-current="page" onclick="go('home',this)">🏠 Dashboard</button>
+<button class="" onclick="go('home',this)">🏠 Dashboard</button>
 <button onclick="go('monthly',this)">📅 Monthly View</button>
 <button onclick="go('leads',this)" class="">👥 Leads</button>
 <button onclick="go('cibil',this)" class="">📊 CIBIL Score Check</button>
 <button onclick="go('pipeline',this)" class="">📁 Pipeline</button>
-<button onclick="go('disb',this)">💰 Disbursement</button>
-<button onclick="go('payout',this)">💸 Payout Tracker</button>
-<button onclick="go('eligibility',this)">⚡ Eligibility Engine</button>
-<button onclick="go('analyzer',this)">📄 Statement Analyzer</button>
-<button onclick="go('nurture',this)">🔄 Lead Re-engagement</button>
+<button onclick="go('connectors',this)">🤝 Connectors</button>
+<div id="cnSide" class="cn-side"><div class="cn-side-h" onclick="CN.sideOpen=CN.sideOpen===false;cnRenderSide()"><span id="cnSideArrow">▾</span> Connector list <span id="cnSideCount" class="cn-pill"></span></div><div id="cnSideBody"><input id="cnSideQ" type="search" aria-label="Search connectors" placeholder="Search connectors…" oninput="CN.sideQ=this.value;cnRenderSideList()"><div id="cnSideList" class="cn-sl"></div></div></div>
+<button onclick="go('disb',this)" class="">💰 Disbursement</button>
+<button onclick="go('payout',this)" class="">💸 Payout Tracker</button>
+<button onclick="go('eligibility',this)" class="">⚡ Eligibility Engine</button>
+<button onclick="go('analyzer',this)" class="">📄 Statement Analyzer</button>
+<button onclick="go('nurture',this)" class="active" aria-current="page">🔄 Lead Re-engagement</button>
 <button onclick="go('follow',this)">🔔 Follow-ups</button>
 <button onclick="go('calculators',this)">🧮 Calculators</button>
 <button onclick="go('reports',this)">📊 Reports</button>
@@ -262,7 +310,7 @@ tr.flag td{background:#fff8eb}
   <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false" onclick="toggleMenu()">☰</button>
   <div>
     <div class="title">Good Day 👋</div>
-    <div class="date" id="today">Friday, 16 October 2026</div>
+    <div class="date" id="today">Saturday, 28 November 2026</div>
   </div>
   <div class="global-search-container">
     <input type="search" id="globalSearchInput" class="global-search-input" aria-label="Search entire CRM" placeholder="🔍 Search entire CRM (Name, Mobile, Bank, etc.)..." oninput="globalSearchDebounced()">
@@ -279,13 +327,13 @@ tr.flag td{background:#fff8eb}
 </div>
 
 <!-- Dashboard Page -->
-<section id="home" class="page active">
+<section id="home" class="page">
 <div class="cards">
-  <div class="card"><div class="label">Total Leads</div><div class="num" id="cLead">41</div></div>
-  <div class="card"><div class="label">This Month Login</div><div class="num" id="cLogin">8</div></div>
-  <div class="card"><div class="label">Approved Amount</div><div class="num" id="cApproved">₹0</div></div>
-  <div class="card"><div class="label">Disbursed Amount</div><div class="num" id="cDisb">₹80,62,000</div></div>
-  <div class="card"><div class="label">Follow-ups Due (today &amp; overdue)</div><div class="num accent" id="cFollow">28</div></div>
+  <div class="card"><div class="label">Total Leads</div><div class="num" id="cLead">48</div></div>
+  <div class="card"><div class="label">This Month Login</div><div class="num" id="cLogin">2</div></div>
+  <div class="card"><div class="label">Approved Amount</div><div class="num" id="cApproved">₹33,00,000</div></div>
+  <div class="card"><div class="label">Disbursed Amount</div><div class="num" id="cDisb">₹90,62,000</div></div>
+  <div class="card"><div class="label">Follow-ups Due (today &amp; overdue)</div><div class="num accent" id="cFollow">29</div></div>
 </div>
 <div class="grid2">
   <div class="panel">
@@ -308,9 +356,9 @@ tr.flag td{background:#fff8eb}
 <div class="panel">
   <h3>💸 Connector Payout</h3>
   <div class="cards payout-summary" style="margin:0 0 12px">
-    <div class="card"><div class="label">Expected Payout</div><div class="num" id="dashPayoutExpected">₹82,678</div></div>
-    <div class="card"><div class="label">Received / Clear</div><div class="num" id="dashPayoutReceived">₹72,678</div></div>
-    <div class="card"><div class="label">Pending Payout</div><div class="num accent" id="dashPayoutPending">₹10,000</div></div>
+    <div class="card"><div class="label">Expected Payout</div><div class="num" id="dashPayoutExpected">₹1,09,678</div></div>
+    <div class="card"><div class="label">Received / Clear</div><div class="num" id="dashPayoutReceived">₹1,04,678</div></div>
+    <div class="card"><div class="label">Pending Payout</div><div class="num accent" id="dashPayoutPending">₹5,000</div></div>
   </div>
   <div id="dashPayoutList"></div>
   <button class="btn light btn-sm" onclick="openPayoutPage()">Open Payout Tracker →</button>
@@ -349,8 +397,8 @@ tr.flag td{background:#fff8eb}
 <div class="toolbar">
   <input id="search" aria-label="Filter leads" placeholder="🔎 Filter Leads (Name / Mobile / Loan / Ref)" oninput="filterChanged('leads')">
   <select id="statusFilter" aria-label="Filter by status" onchange="filterChanged('leads')">
-    <option value="">All Statuses</option>
-    <option>New</option><option>Follow-up</option><option>Login</option><option>Approved</option><option>Rejected</option><option>Converted</option>
+    <option value="">Active Leads (Lead + Pending)</option><option value="ALL">All files</option>
+    <option>Lead</option><option>Login</option><option>Approved</option><option>Rejected</option><option>Disbursed</option><option>Pending</option>
   </select>
   <select id="productFilter" aria-label="Filter by loan type" onchange="filterChanged('leads')" data-sig="Personal Loan|Business Loan|Home Loan|Loan Against Property|Car Loan|Gold Loan|Microfinance|Working Capital|Vehicle Loan|Insurance Loan|Overdraft (OD)|Cash Credit (CC)|Balance Transfer|Commercial Property Purchase Loan|Construction Loan"><option value="">All Loan Types</option><option>Personal Loan</option><option>Business Loan</option><option>Home Loan</option><option>Loan Against Property</option><option>Car Loan</option><option>Gold Loan</option><option>Microfinance</option><option>Working Capital</option><option>Vehicle Loan</option><option>Insurance Loan</option><option>Overdraft (OD)</option><option>Cash Credit (CC)</option><option>Balance Transfer</option><option>Commercial Property Purchase Loan</option><option>Construction Loan</option></select>
 </div>
@@ -405,6 +453,11 @@ tr.flag td{background:#fff8eb}
 <div class="pager" id="pipePager"></div>
 </section>
 
+<section id="connectors" class="page">
+<div class="top"><div class="title">🤝 Connectors</div><button class="btn" onclick="cnForm()">+ Add Connector</button></div>
+<div id="connectorsBody"></div>
+</section>
+
 <!-- Disbursement -->
 <section id="disb" class="page">
 <div class="top">
@@ -412,14 +465,14 @@ tr.flag td{background:#fff8eb}
   <button class="btn green" onclick="openForm('disb')">+ Add Disbursement</button>
 </div>
 <div class="cards c3">
-  <div class="card"><div class="label">Total Disbursed</div><div class="num" id="dTotal">₹1,10,62,000</div></div>
+  <div class="card"><div class="label">Total Disbursed</div><div class="num" id="dTotal">₹90,62,000</div></div>
   <div class="card"><div class="label">Total Files</div><div class="num" id="dFiles">8</div></div>
 </div>
 <div class="toolbar">
   <input id="disbSearch" aria-label="Filter disbursements" placeholder="🔎 Filter Disbursements (Name / Loan / Lender / Connector / Date)" oninput="filterChanged('disb')">
-  <select id="disbProductFilter" aria-label="Filter by loan type" onchange="filterChanged('disb')"><option value="">All Loan Types</option></select>
-  <select id="disbConnectorFilter" aria-label="Filter by connector" onchange="filterChanged('disb')"><option value="">All Connectors</option></select>
-  <select id="disbMonthFilter" aria-label="Filter by month" onchange="filterChanged('disb')"><option value="">All Months</option></select>
+  <select id="disbProductFilter" aria-label="Filter by loan type" onchange="filterChanged('disb')" data-sig="Personal Loan|Business Loan|Home Loan|Loan Against Property|Car Loan|Gold Loan|Microfinance|Working Capital|Vehicle Loan|Insurance Loan|Overdraft (OD)|Cash Credit (CC)|Balance Transfer|Commercial Property Purchase Loan|Construction Loan"><option value="">All Loan Types</option><option value="Personal Loan">Personal Loan</option><option value="Business Loan">Business Loan</option><option value="Home Loan">Home Loan</option><option value="Loan Against Property">Loan Against Property</option><option value="Car Loan">Car Loan</option><option value="Gold Loan">Gold Loan</option><option value="Microfinance">Microfinance</option><option value="Working Capital">Working Capital</option><option value="Vehicle Loan">Vehicle Loan</option><option value="Insurance Loan">Insurance Loan</option><option value="Overdraft (OD)">Overdraft (OD)</option><option value="Cash Credit (CC)">Cash Credit (CC)</option><option value="Balance Transfer">Balance Transfer</option><option value="Commercial Property Purchase Loan">Commercial Property Purchase Loan</option><option value="Construction Loan">Construction Loan</option></select>
+  <select id="disbConnectorFilter" aria-label="Filter by connector" onchange="filterChanged('disb')" data-sig="Moneylight|Pawar|Trushal|Vaishu"><option value="">All Connectors</option><option value="Moneylight">Moneylight</option><option value="Pawar">Pawar</option><option value="Trushal">Trushal</option><option value="Vaishu">Vaishu</option></select>
+  <select id="disbMonthFilter" aria-label="Filter by month" onchange="filterChanged('disb')" data-sig="2026-10|2026-09|2026-08"><option value="">All Months</option><option value="2026-10">Oct 2026</option><option value="2026-09">Sep 2026</option><option value="2026-08">Aug 2026</option></select>
   <select id="disbPayoutFilter" aria-label="Filter by payout status" onchange="filterChanged('disb')">
     <option value="">All Payout Status</option><option>Pending</option><option>Partial</option><option>Clear</option><option value="none">No payout record</option>
   </select>
@@ -554,7 +607,7 @@ tr.flag td{background:#fff8eb}
 </section>
 
 <!-- Re-engagement -->
-<section id="nurture" class="page">
+<section id="nurture" class="page active">
 <div class="title">🔄 Lead Re-engagement &amp; Nurturing Engine</div>
 <div class="notice" style="margin:12px 0">Automated WhatsApp &amp; Message scripts for Cold, Rejected, or Dormant Leads.</div>
 <div class="panel">
@@ -580,19 +633,19 @@ tr.flag td{background:#fff8eb}
 <section id="calculators" class="page">
 <div class="title">🧮 Calculators</div>
 <div class="calc-shell">
-  <nav class="calc-side" id="cxSide" aria-label="Calculator type"></nav>
+  <nav class="calc-side" id="cxSide" aria-label="Calculator type"><h4>Calculators</h4><button type="button" data-k="std" onclick="cxShow('std')" class="active" aria-current="page"><span aria-hidden="true">🔢</span>Standard</button><button type="button" data-k="sci" onclick="cxShow('sci')"><span aria-hidden="true">🧪</span>Scientific</button><h4>Finance</h4><button type="button" data-k="emi" onclick="cxShow('emi')"><span aria-hidden="true">🏦</span>Loan EMI</button><button type="button" data-k="pct" onclick="cxShow('pct')"><span aria-hidden="true">％</span>Percentage &amp; Commission</button><h4>Unit converters</h4><button type="button" data-k="length" onclick="cxShow('length')"><span aria-hidden="true">📏</span>Length</button><button type="button" data-k="mass" onclick="cxShow('mass')"><span aria-hidden="true">⚖️</span>Mass / Weight</button><button type="button" data-k="area" onclick="cxShow('area')"><span aria-hidden="true">⬛</span>Area (incl. gaj, guntha)</button><button type="button" data-k="volume" onclick="cxShow('volume')"><span aria-hidden="true">🧪</span>Volume</button><button type="button" data-k="temp" onclick="cxShow('temp')"><span aria-hidden="true">🌡️</span>Temperature</button><button type="button" data-k="speed" onclick="cxShow('speed')"><span aria-hidden="true">🚗</span>Speed</button><button type="button" data-k="time" onclick="cxShow('time')"><span aria-hidden="true">⏱️</span>Time</button><button type="button" data-k="data" onclick="cxShow('data')"><span aria-hidden="true">💾</span>Data Size</button><button type="button" data-k="angle" onclick="cxShow('angle')"><span aria-hidden="true">📐</span>Angle</button><button type="button" data-k="pressure" onclick="cxShow('pressure')"><span aria-hidden="true">🎈</span>Pressure</button><button type="button" data-k="energy" onclick="cxShow('energy')"><span aria-hidden="true">⚡</span>Energy</button><button type="button" data-k="power" onclick="cxShow('power')"><span aria-hidden="true">🔌</span>Power</button></nav>
   <div class="calc-main">
 
-    <div class="cx-pane" id="cxp-std">
+    <div class="cx-pane active" id="cxp-std">
       <div class="panel">
         <h3>🔢 Standard Calculator</h3>
         <div class="cx-grid">
           <div>
-            <div class="cx-display" aria-live="polite"><div class="cx-expr" id="cxstdExpr">&nbsp;</div><div class="cx-res" id="cxstdRes">0</div><span class="cx-mem" id="cxstdMem" hidden>M</span></div>
-            <div class="cx-keys k4" id="cxKeysStd"></div>
+            <div class="cx-display" aria-live="polite"><div class="cx-expr" id="cxstdExpr">&nbsp;</div><div class="cx-res" id="cxstdRes" data-keep="0">0</div><span class="cx-mem" id="cxstdMem" hidden="">M</span></div>
+            <div class="cx-keys k4" id="cxKeysStd"><button type="button" class="fn" data-k="MC" onclick="cxPress('std',this.dataset.k)" aria-label="MC">MC</button><button type="button" class="fn" data-k="MR" onclick="cxPress('std',this.dataset.k)" aria-label="MR">MR</button><button type="button" class="fn" data-k="M+" onclick="cxPress('std',this.dataset.k)" aria-label="M+">M+</button><button type="button" class="fn" data-k="M−" onclick="cxPress('std',this.dataset.k)" aria-label="M−">M−</button><button type="button" class="ac" data-k="AC" onclick="cxPress('std',this.dataset.k)" aria-label="AC">AC</button><button type="button" class="fn" data-k="(" onclick="cxPress('std',this.dataset.k)" aria-label="(">(</button><button type="button" class="fn" data-k=")" onclick="cxPress('std',this.dataset.k)" aria-label=")">)</button><button type="button" class="fn" data-k="⌫" onclick="cxPress('std',this.dataset.k)" aria-label="⌫">⌫</button><button type="button" class="" data-k="7" onclick="cxPress('std',this.dataset.k)" aria-label="7">7</button><button type="button" class="" data-k="8" onclick="cxPress('std',this.dataset.k)" aria-label="8">8</button><button type="button" class="" data-k="9" onclick="cxPress('std',this.dataset.k)" aria-label="9">9</button><button type="button" class="op" data-k="÷" onclick="cxPress('std',this.dataset.k)" aria-label="÷">÷</button><button type="button" class="" data-k="4" onclick="cxPress('std',this.dataset.k)" aria-label="4">4</button><button type="button" class="" data-k="5" onclick="cxPress('std',this.dataset.k)" aria-label="5">5</button><button type="button" class="" data-k="6" onclick="cxPress('std',this.dataset.k)" aria-label="6">6</button><button type="button" class="op" data-k="×" onclick="cxPress('std',this.dataset.k)" aria-label="×">×</button><button type="button" class="" data-k="1" onclick="cxPress('std',this.dataset.k)" aria-label="1">1</button><button type="button" class="" data-k="2" onclick="cxPress('std',this.dataset.k)" aria-label="2">2</button><button type="button" class="" data-k="3" onclick="cxPress('std',this.dataset.k)" aria-label="3">3</button><button type="button" class="op" data-k="−" onclick="cxPress('std',this.dataset.k)" aria-label="−">−</button><button type="button" class="fn" data-k="±" onclick="cxPress('std',this.dataset.k)" aria-label="±">±</button><button type="button" class="" data-k="0" onclick="cxPress('std',this.dataset.k)" aria-label="0">0</button><button type="button" class="" data-k="." onclick="cxPress('std',this.dataset.k)" aria-label=".">.</button><button type="button" class="op" data-k="+" onclick="cxPress('std',this.dataset.k)" aria-label="+">+</button><button type="button" class="fn" data-k="%" onclick="cxPress('std',this.dataset.k)" aria-label="%">%</button><button type="button" class="eq wide" data-k="=" onclick="cxPress('std',this.dataset.k)" aria-label="=">=</button></div>
             <div class="hint" style="margin-top:8px">Keyboard works too: 0-9 . + − × ÷ ( ) %, Enter (=), Backspace, Esc (clear).</div>
           </div>
-          <div class="cx-hist"><div class="cx-hist-h"><b>History</b><button class="btn light btn-sm" onclick="cxHistClear()">Clear</button></div><div id="cxHistStd"></div></div>
+          <div class="cx-hist"><div class="cx-hist-h"><b>History</b><button class="btn light btn-sm" onclick="cxHistClear()">Clear</button></div><div id="cxHistStd"><div class="hint">No calculations yet.</div></div></div>
         </div>
       </div>
     </div>
@@ -602,11 +655,11 @@ tr.flag td{background:#fff8eb}
         <h3>🧪 Scientific Calculator</h3>
         <div class="cx-grid">
           <div>
-            <div class="cx-display" aria-live="polite"><div class="cx-expr" id="cxsciExpr">&nbsp;</div><div class="cx-res" id="cxsciRes">0</div><span class="cx-mode" id="cxsciMode">DEG</span></div>
-            <div class="cx-keys k5" id="cxKeysSci"></div>
+            <div class="cx-display" aria-live="polite"><div class="cx-expr" id="cxsciExpr">&nbsp;</div><div class="cx-res" id="cxsciRes" data-keep="0">0</div><span class="cx-mode" id="cxsciMode">DEG</span></div>
+            <div class="cx-keys k5" id="cxKeysSci"><button type="button" class="fn" data-k="DEG" onclick="cxPress('sci',this.dataset.k)" aria-label="DEG">DEG</button><button type="button" class="fn" data-k="sin" onclick="cxPress('sci',this.dataset.k)" aria-label="sin">sin</button><button type="button" class="fn" data-k="cos" onclick="cxPress('sci',this.dataset.k)" aria-label="cos">cos</button><button type="button" class="fn" data-k="tan" onclick="cxPress('sci',this.dataset.k)" aria-label="tan">tan</button><button type="button" class="fn" data-k="⌫" onclick="cxPress('sci',this.dataset.k)" aria-label="⌫">⌫</button><button type="button" class="fn" data-k="π" onclick="cxPress('sci',this.dataset.k)" aria-label="π">π</button><button type="button" class="fn" data-k="asin" onclick="cxPress('sci',this.dataset.k)" aria-label="asin">asin</button><button type="button" class="fn" data-k="acos" onclick="cxPress('sci',this.dataset.k)" aria-label="acos">acos</button><button type="button" class="fn" data-k="atan" onclick="cxPress('sci',this.dataset.k)" aria-label="atan">atan</button><button type="button" class="ac" data-k="AC" onclick="cxPress('sci',this.dataset.k)" aria-label="AC">AC</button><button type="button" class="fn" data-k="e" onclick="cxPress('sci',this.dataset.k)" aria-label="e">e</button><button type="button" class="fn" data-k="ln" onclick="cxPress('sci',this.dataset.k)" aria-label="ln">ln</button><button type="button" class="fn" data-k="log" onclick="cxPress('sci',this.dataset.k)" aria-label="log">log</button><button type="button" class="fn" data-k="√" onclick="cxPress('sci',this.dataset.k)" aria-label="√">√</button><button type="button" class="fn" data-k="x!" onclick="cxPress('sci',this.dataset.k)" aria-label="x!">x!</button><button type="button" class="fn" data-k="(" onclick="cxPress('sci',this.dataset.k)" aria-label="(">(</button><button type="button" class="fn" data-k=")" onclick="cxPress('sci',this.dataset.k)" aria-label=")">)</button><button type="button" class="fn" data-k="x²" onclick="cxPress('sci',this.dataset.k)" aria-label="x²">x²</button><button type="button" class="fn" data-k="xʸ" onclick="cxPress('sci',this.dataset.k)" aria-label="xʸ">xʸ</button><button type="button" class="fn" data-k="1/x" onclick="cxPress('sci',this.dataset.k)" aria-label="1/x">1/x</button><button type="button" class="" data-k="7" onclick="cxPress('sci',this.dataset.k)" aria-label="7">7</button><button type="button" class="" data-k="8" onclick="cxPress('sci',this.dataset.k)" aria-label="8">8</button><button type="button" class="" data-k="9" onclick="cxPress('sci',this.dataset.k)" aria-label="9">9</button><button type="button" class="op" data-k="÷" onclick="cxPress('sci',this.dataset.k)" aria-label="÷">÷</button><button type="button" class="fn" data-k="%" onclick="cxPress('sci',this.dataset.k)" aria-label="%">%</button><button type="button" class="" data-k="4" onclick="cxPress('sci',this.dataset.k)" aria-label="4">4</button><button type="button" class="" data-k="5" onclick="cxPress('sci',this.dataset.k)" aria-label="5">5</button><button type="button" class="" data-k="6" onclick="cxPress('sci',this.dataset.k)" aria-label="6">6</button><button type="button" class="op" data-k="×" onclick="cxPress('sci',this.dataset.k)" aria-label="×">×</button><button type="button" class="fn" data-k="Ans" onclick="cxPress('sci',this.dataset.k)" aria-label="Ans">Ans</button><button type="button" class="" data-k="1" onclick="cxPress('sci',this.dataset.k)" aria-label="1">1</button><button type="button" class="" data-k="2" onclick="cxPress('sci',this.dataset.k)" aria-label="2">2</button><button type="button" class="" data-k="3" onclick="cxPress('sci',this.dataset.k)" aria-label="3">3</button><button type="button" class="op" data-k="−" onclick="cxPress('sci',this.dataset.k)" aria-label="−">−</button><button type="button" class="fn" data-k="M+" onclick="cxPress('sci',this.dataset.k)" aria-label="M+">M+</button><button type="button" class="fn" data-k="±" onclick="cxPress('sci',this.dataset.k)" aria-label="±">±</button><button type="button" class="" data-k="0" onclick="cxPress('sci',this.dataset.k)" aria-label="0">0</button><button type="button" class="" data-k="." onclick="cxPress('sci',this.dataset.k)" aria-label=".">.</button><button type="button" class="op" data-k="+" onclick="cxPress('sci',this.dataset.k)" aria-label="+">+</button><button type="button" class="eq" data-k="=" onclick="cxPress('sci',this.dataset.k)" aria-label="=">=</button></div>
             <div class="hint" style="margin-top:8px">Trig functions follow the DEG / RAD switch. Use ( ) freely, 2π and 3(4+1) multiply automatically, % works like a phone calculator (200 + 10% = 220).</div>
           </div>
-          <div class="cx-hist"><div class="cx-hist-h"><b>History</b><button class="btn light btn-sm" onclick="cxHistClear()">Clear</button></div><div id="cxHistSci"></div></div>
+          <div class="cx-hist"><div class="cx-hist-h"><b>History</b><button class="btn light btn-sm" onclick="cxHistClear()">Clear</button></div><div id="cxHistSci"><div class="hint">No calculations yet.</div></div></div>
         </div>
       </div>
     </div>
@@ -711,7 +764,7 @@ tr.flag td{background:#fff8eb}
   </div>
 </div>
 <div id="toasts" aria-live="polite"></div>
-<script type="application/json" id="embeddedBackupData">{"leads":[{"amount":1000000,"approvalNote":"","cibil":"750","connector":"Adesh","createdAt":1792056390435,"date":"2026-10-16","id":1792056391310,"inc":100000,"loginId":1792136214730,"mobile":"7798891882","name":"Pratik Nilopant","note":"Garanter cibil isue sachin kad dilay check karayla","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Adesh","rejectReason":"","status":"Login","updatedAt":1792136214397},{"amount":300000,"approvalNote":"","cibil":"700","connector":"Kuntiram","createdAt":1792057432161,"date":"2026-10-16","id":1792057433036,"inc":19000,"mobile":"","name":"Harshad Rokade Mother","note":"","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Kuntiram","rejectReason":"","status":"New","updatedAt":1792057432161},{"amount":500000,"approvalNote":"","cibil":"700","connector":"Trushal","createdAt":1791975857159,"date":"","id":1791975857859,"inc":500000,"mobile":"","name":"Aksahy Sawant","note":"","payoutPct":0,"product":"Business Loan","prof":"Business","ref":"Trushal","rejectReason":"","status":"New","updatedAt":1791975857159},{"amount":2500000,"approvalNote":"","cibil":"700","connector":"Rahul","createdAt":1790230454669,"date":"2026-09-27","id":1790230455484,"inc":50000,"mobile":"7773943077","name":"Anita Borawake","note":"Ujjivan La process Chalu ahe home loan sathi\n\njhali process tikadun no need","payoutPct":0,"product":"Home Loan","prof":"Job","ref":"Rahul","rejectReason":"","status":"New","updatedAt":1791882034587},{"amount":0,"approvalNote":"","cibil":"700","connector":"Rahul","createdAt":1790242896038,"date":"2026-10-15","id":1790242896214,"inc":5000000,"mobile":"9370382187","name":"Joseph Lawrence","note":"2 divsat final honar jahlyavar sangto","payoutPct":0,"product":"Home Loan","prof":"Business","ref":"Rahul","rejectReason":"","status":"Follow-up","updatedAt":1791881994160},{"amount":2500000,"approvalNote":"","cibil":"700","connector":"Kuntiram","createdAt":1790763898756,"date":"2026-10-03","id":1790763898822,"inc":25000,"mobile":"9764073372","name":"Nitin Thape","note":"Gharavarti polyhouse karat loan pahije 25 lakh ghari vicharun sangto \nNot conform","payoutPct":0,"product":"Loan Against Property","prof":"Job","ref":"Kuntiram","rejectReason":"","status":"New","updatedAt":1791881712136},{"amount":3000000,"cibil":"","connector":"Viashu","createdAt":1791379194951,"date":"","id":1791379195722,"inc":500000,"mobile":"","name":"Sohel shaikh","note":"","payoutPct":0,"product":"Loan Against Property","prof":"bisiness","ref":"Vaishu","status":"New","updatedAt":1791379194951},{"amount":5000000,"cibil":"700","connector":"Kuntiram","createdAt":1791190211020,"date":"2026-01-08","id":1791190211120,"inc":45000,"mobile":"kolhapur","name":"Sachin Patil","note":"","payoutPct":0,"product":"Loan Against Property","prof":"Job","ref":"Kuntiram","status":"Follow-up","updatedAt":1791190211020},{"amount":500000,"cibil":"700","connector":"Kuntiram","createdAt":1791182643040,"date":"2026-10-06","id":1791182643069,"inc":80000,"mobile":"","name":"Amol Mohire","note":"Over obligation car varti bt tip up karaychay","payoutPct":0,"product":"Car Loan","prof":"Job","ref":"Kuntiram","status":"Follow-up","updatedAt":1791182643040},{"amount":1000000,"cibil":"700","connector":"Pawar","createdAt":1791004476521,"date":"2026-10-05","id":1791004476784,"inc":45000,"loginId":1791182512375,"mobile":"8999288896","name":"Santosh Karle","note":"","payoutPct":0,"product":"Loan Against Property","prof":"Job","ref":"Pawar","status":"Login","updatedAt":1791004476521},{"amount":3000000,"cibil":"700","connector":"Kartik Tata","createdAt":1791003989819,"date":"","id":1791003990585,"inc":100000,"mobile":"7666697108","name":"Dnyaneshwaer karhale","note":"","payoutPct":0,"product":"Home Loan","prof":"Business","ref":"Kartik Tata","status":"New","updatedAt":1791003989819},{"amount":1000000,"cibil":"700","connector":"Kuntiram","createdAt":1790840794784,"date":"2027-01-01","id":1790840795036,"inc":80000,"mobile":"","name":"Rahul Dashnam","note":"Job Join Karnar ani mag loan ghenar 10 klakh","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Kuntiram","status":"New","updatedAt":1790840794784},{"amount":500000,"cibil":"700","connector":"Kuntiram","createdAt":1790838616294,"date":"2026-12-01","id":1790838616844,"inc":3000000,"mobile":"7620969343","name":"Gulchand","note":"2 monthnantar bl lagnar 5 lakh","payoutPct":0,"product":"Personal Loan","prof":"Business","ref":"Kuntiram","status":"New","updatedAt":1790838616294},{"amount":500000,"cibil":"706","connector":"Kuntiram","createdAt":1790837855053,"date":"2026-10-06","id":1790837855759,"inc":60000,"mobile":"99211 80769","name":"Girish Hampe","note":"","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Kuntiram","status":"New","updatedAt":1790837855053},{"amount":8000000,"cibil":"700","connector":"Kuntiram","createdAt":1790762455756,"date":"2026-10-08","id":1790762456471,"inc":10000000,"mobile":"8208770593","name":"Nakul Khasre","note":"Sleeper Bus Search 80 lak Budget call back 8 days nantar","payoutPct":0,"product":"Car Loan","prof":"Business","ref":"Kuntiram","status":"New","updatedAt":1790762455756},{"amount":200000,"cibil":"750","connector":"Kuntiram","createdAt":1790760441540,"date":"","id":1790760441707,"inc":20000,"mobile":"9834490438","name":"Harshad Rokade","note":"","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Kuntiram","status":"New","updatedAt":1790760441540},{"amount":2500000,"cibil":"700","connector":"Rahul","createdAt":1790230253743,"date":"2026-09-27","id":1790230253974,"inc":1000000,"mobile":"9822986752","name":"Prafull Dhamage","note":"Property finalise jahalyvar","payoutPct":0,"product":"Home Loan","prof":"BUSINESS","ref":"Rahul","status":"New","updatedAt":1790418938003},{"amount":2000000,"cibil":"660","connector":"","createdAt":1789466365566,"date":"2026-12-01","id":1789466365566,"inc":78000,"mobile":"9082315551","name":"Amar Navle","note":"Over Obligation ,and cibli issue","payoutPct":0,"product":"Personal Loan","prof":"job","ref":"Vaishu","status":"Rejected","updatedAt":1790399017882},{"amount":200000,"cibil":"700","connector":"Nilam","createdAt":1790240964750,"date":"2026-09-27","id":1790240964857,"inc":50000,"mobile":"9834949392","name":"Motiram Poul","note":"Sonarakadl sodun tyavar loan karne","payoutPct":0,"product":"Gold Loan","prof":"Business","ref":"Nilam","status":"New","updatedAt":1790240995518},{"amount":800000,"cibil":"700","connector":"Nilam","createdAt":1789805746524,"date":"2026-09-27","id":1789805747432,"inc":21000,"mobile":"9822728062","name":"Kaluram Cholage","note":"Property Conformation\njhalyavar Thoda property issue","payoutPct":0,"product":"Home Loan","prof":"Job","ref":"Nilam","status":"Follow-up","updatedAt":1790231064196},{"amount":2000000,"cibil":"700","connector":"Kartik","createdAt":1790230865950,"date":"2026-09-27","id":1790230866279,"inc":30000,"mobile":"82755 28041","name":"Ajay Shirke","note":"20 lakh pahij without co aplicant Charoli location property","payoutPct":0,"product":"Home Loan","prof":"Job","ref":"Kartik Navarange","status":"New","updatedAt":1790230865950},{"amount":1300000,"cibil":"700","connector":"Rahul","createdAt":1790230354625,"date":"2026-09-27","id":1790230354704,"inc":500000,"mobile":"9527901877","name":"Haribhau Tekale","note":"Bada dost purchase Loan Required","payoutPct":0,"product":"Car Loan","prof":"Business","ref":"Rahul","status":"New","updatedAt":1790230354625},{"amount":700000,"cibil":"700","connector":"Rahul","createdAt":1790230038447,"date":"2026-09-27","id":1790230038472,"inc":50000,"mobile":"9881010270","name":"Mr.Shankar Bodare","note":"CUNSTRUCTION SATHI LOAN PAHIJ DOCUMENTS PATHVUN DENAR","payoutPct":0,"product":"Loan Against Property","prof":"Business","ref":"Rahul","status":"New","updatedAt":1790230112776},{"amount":500000,"cibil":"700","connector":"Rahul","createdAt":1790229965682,"date":"2026-10-01","id":1790229965868,"inc":60000,"mobile":"8766582902","name":".Nutun Shinde","note":"Cunstruction Loan Requird ,mulashi bolun sangnar","payoutPct":0,"product":"Home Loan","prof":"Job\\ RENT","ref":"Rahul","status":"New","updatedAt":1790229965682},{"amount":300000,"cibil":"750","connector":"Kuntiram","createdAt":1789714002017,"date":"2026-09-18","id":1789714002711,"inc":15000,"loginId":1789714026748,"mobile":"98223 52581","name":"Suraj Sanjay Vala","note":"","payoutPct":2,"product":"Personal Loan","prof":"Job","ref":"Aniket Solunke","status":"Login","updatedAt":1789714026527},{"amount":200000,"cibil":"750","connector":"mandlik","createdAt":1789660013396,"date":"2026-09-18","id":1789660013836,"inc":15000,"mobile":"8805625961","name":"Jafar Shaikh","note":"","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"mandlik","status":"New","updatedAt":1789660013396},{"amount":200000,"cibil":"779","connector":"","createdAt":1789625802900,"date":"2026-09-18","id":1789625802932,"inc":20000,"loginId":1790231078871,"mobile":"94031 77658","name":"Suvarna Sonke","note":"","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Mahesh Potdar","status":"Login","updatedAt":1789625802900},{"amount":3000000,"cibil":"800","connector":"Nilam","createdAt":1789625682740,"date":"2026-09-20","id":1789625683160,"inc":40000,"mobile":"9604922963","name":"Bhagvat Garad","note":"meting la yenar","payoutPct":0,"product":"Home Loan","prof":"Job","ref":"Nilam","status":"New","updatedAt":1789625709759},{"amount":200000,"cibil":"750","connector":"","date":"2026-09-15","id":1789408432580,"inc":20000,"loginId":1789495042566,"mobile":"6299 629 707","name":"Govind Kumar","note":"Pl login werize low sallry ","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Akash patil","status":"Converted","updatedAt":1789495903941},{"amount":5000000,"cibil":"700","connector":"","createdAt":1789467104359,"date":"2026-09-16","id":1789467104359,"inc":5000000,"mobile":"7276537305","name":"Sachin Red Zone ","note":"","payoutPct":0,"product":"Home Loan","prof":"Business","ref":"Kuntiram","status":"Follow-up"},{"amount":2000000,"cibil":"700","connector":"","createdAt":1789466216084,"date":"2026-10-01","id":1789466216084,"inc":6000000,"mobile":"9011183488","name":"Sameer Shaikh ","note":"cst LOW ABB Solapur Location\n","payoutPct":0,"product":"Business Loan","prof":"Business","ref":"Vaishu","status":"Follow-up"},{"amount":200000,"cibil":"700","connector":"","createdAt":1789466079702,"date":"2026-10-01","id":1789466079702,"inc":20000,"mobile":"9811461582","name":"Nitesh  Kumar ","note":"cst did not responce\n","payoutPct":0,"product":"Personal Loan","prof":"Job ","ref":"Vaishu","status":"Rejected"},{"amount":1000000,"cibil":"700","connector":"","createdAt":1789465980428,"date":"2026-10-01","id":1789465980428,"inc":1000000,"mobile":"8888738169","name":"Neha Kamthe ","note":"low Abb Option Not Available \n","payoutPct":0,"product":"Business Loan","prof":"Busuness","ref":"Trushal","status":"Follow-up"},{"amount":150000000,"cibil":"700","connector":"","createdAt":1789465723503,"date":"2026-09-20","id":1789465723503,"inc":6000000,"mobile":"9763659966","name":"shubham Karande ","note":"Property Valuation Issue in proces","payoutPct":0,"product":"Loan Against Property","prof":"Bussiness","ref":"Kuntiram","status":"Follow-up"},{"amount":200000,"cibil":"700","connector":"","createdAt":1789465562230,"date":"2026-11-15","id":1789465562230,"inc":200000,"mobile":"7276482887","name":"Dinesh Kumar ","note":"mhada property document issue\n","payoutPct":0,"product":"Loan Against Property","prof":"Business","ref":"Kuntiram","status":"Follow-up"},{"amount":200000,"cibil":"","connector":"","date":"","id":1789053485922,"inc":20000,"mobile":"7499989440","name":"Rushikesh Udale","note":"\nDocuments Not Recived \n\n","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Kuntiram","status":"Follow-up"},{"amount":10000000,"cibil":"720","connector":"","date":"2026-12-09","id":1789053642086,"inc":5000000,"loginId":1790231117093,"mobile":"9172831515","name":"Shubham Rathod","note":"","payoutPct":0,"product":"Business Loan","prof":"Business ","ref":"Kuntiram","status":"Login"},{"amount":120000000,"cibil":"750","connector":"","date":"2026-12-09","id":1789053807285,"inc":5000000,"mobile":"8605313445","name":"Ashwini More","note":"","payoutPct":0,"product":"Loan Against Property","prof":"Business Cloth Shop","ref":"Ayush","status":"Follow-up"},{"amount":0,"cibil":"","connector":"","date":"2026-09-15","id":1789054096361,"inc":5000000,"mobile":"9890769346","name":"Vinay Bahirat","note":"infuture sangnar\n","payoutPct":0,"product":"Loan Against Property","prof":"Business","ref":"Kuntiram","status":"Follow-up"},{"amount":5000000,"cibil":"650","connector":"","date":"2026-10-15","id":1789054198218,"inc":200000,"mobile":"9922602227","name":"Mahadev kambale ","note":"Not Respond\n\n","payoutPct":0,"product":"Loan Against Property","prof":"caterars business","ref":"shubham Rathod","status":"New"},{"amount":1000000,"cibil":"700","connector":"","date":"2026-10-15","id":1789054298350,"inc":45,"mobile":"8530242617","name":"suraj Bongale ","note":"","payoutPct":0,"product":"Personal Loan","prof":"Job ","ref":"Kuntiram","status":"Follow-up"}],"logins":[{"amount":3000000,"banker":"Pnkaj","connector":"Trushal","createdAt":1789496151502,"date":"2026-08-15","disbId":1792136624592,"id":1789496152211,"lender":"Bajaj","lid":"","name":"Vitthal Nivgune","payoutPct":0,"product":"Car Loan","ref":"Trushal","rejectReason":"","status":"Under Process","statusDates":{"disbursed":"2026-10-16"},"updatedAt":1792136635451},{"amount":1000000,"banker":"","connector":"Adesh","createdAt":1792136214398,"date":"2026-10-16","id":1792136214730,"lender":"","lid":"","name":"Pratik Nilopant","payoutPct":0,"product":"Personal Loan","ref":"Adesh","rejectReason":"","sourceLeadId":1792056391310,"status":"Under Process","updatedAt":1792136227990},{"amount":2000000,"banker":"Kishor","connector":"Chandrahans","createdAt":1792136068593,"date":"2026-10-10","id":1792136069158,"lender":"Motiwal Oswal","lid":"","name":"Nivrutti Dhakne","payoutPct":0,"product":"Construction Loan","ref":"Chandrahans","rejectReason":"","status":"Under Process","updatedAt":1792136077460},{"amount":5000000,"banker":"Mayur Galande","connector":"Pawar","date":"2026-09-15","id":1789466904892,"lender":"Easy Home Fin","lid":"","name":"Majhmul Haq","payoutPct":0,"product":"Loan Against Property","ref":"Pawar","rejectReason":"","status":"Under Process","statusDates":{"approved":"2026-10-13"},"updatedAt":1792062459608},{"amount":1500000,"banker":"","connector":"Trushal","createdAt":1791975797304,"date":"2026-10-14","id":1791975798124,"lender":"","lid":"","name":"Navnath Shelar","payoutPct":0,"product":"Business Loan","ref":"Trushal","rejectReason":"","status":"Login","updatedAt":1791975797304},{"amount":1000000,"banker":"Kudale","connector":"Kuntiram","createdAt":1791975716975,"date":"2026-10-14","id":1791975717136,"lender":"Protium","lid":"","name":"Kaillas Gadhe","payoutPct":0,"product":"Loan Against Property","ref":"Kuntiram","rejectReason":"","status":"Login","updatedAt":1791975716975},{"amount":1000000,"banker":"Sachin","connector":"Vaishu","createdAt":1791975659570,"date":"2026-10-14","id":1791975659770,"lender":"Idfc / Kotak","lid":"","name":"Santosh Pawal","payoutPct":0,"product":"Overdraft (OD)","ref":"Vaishu","rejectReason":"","status":"Under Process","updatedAt":1791975659571},{"amount":7000000,"banker":"","connector":"","date":"2026-09-15","id":1789466938983,"lender":"Icici Home Fin","lid":"","name":"Senthil Pillai","payoutPct":0,"product":"Balance Transfer","ref":"Kuntiram","rejectReason":"","status":"Under Process","updatedAt":1791975528100},{"amount":2000000,"banker":"Pawan Survanshi","connector":"Kuntiram","date":"2026-09-15","id":1789466643017,"lender":"Hero Housing","lid":"","name":"Krushna Londhe","payoutPct":0,"product":"Loan Against Property","ref":"Pawar","rejectReason":"","status":"Under Process","updatedAt":1791975499102},{"amount":9000000,"banker":"Pawan Survanshi","connector":"Kuntiram","date":"2026-09-15","id":1789466476813,"lender":"Hero Housing","lid":"","name":"Sumit Shah","payoutPct":0,"product":"Loan Against Property","ref":"Kuntiram","rejectReason":"","status":"Under Process","updatedAt":1791975462240},{"amount":3000000,"banker":"Nilima","connector":"Rutuja","createdAt":1789496212195,"date":"2026-08-15","id":1789496212313,"lender":"SMFG","lid":"","name":"Imran Pirjade","payoutPct":0,"product":"Loan Against Property","ref":"Rutuja","rejectReason":"","status":"Under Process","updatedAt":1791975440682},{"amount":10000000,"banker":"Nikhil","connector":"Kuntiram","createdAt":1790231116728,"date":"2026-09-24","id":1790231117093,"lender":"Mahindra Fin","lid":"","name":"Shubham Rathod","payoutPct":0,"product":"Commercial Property Purchase Loan","ref":"Kuntiram","rejectReason":"","sourceLeadId":1789053642086,"status":"Under Process","updatedAt":1791975391520},{"amount":300000,"banker":"","connector":"Aditya","createdAt":1791379141394,"date":"2026-10-08","id":1791379142296,"lender":"Increde/ Finable","lid":"","name":"Kishor Magar","payoutPct":0,"product":"","ref":"Aditya","rejectReason":"Cibil Issue","status":"Rejected","statusDates":{"rejected":"2026-10-13"},"updatedAt":1791887077481},{"amount":2800000,"banker":"Dhamne","connector":"Nilam","createdAt":1791887044543,"date":"2026-10-13","id":1791887044939,"lender":"Saraswat","lid":"","name":"Kisan chavhan","payoutPct":0,"product":"Home Loan","ref":"Kuntiram","rejectReason":"","status":"Login","updatedAt":1791887044543},{"amount":1000000,"banker":"","connector":"Pawar","createdAt":1791182511675,"date":"2026-10-05","id":1791182512375,"lender":"","lid":"","name":"Santosh Karle","payoutPct":0,"product":"Loan Against Property","ref":"Pawar","rejectReason":"Rate Issue","sourceLeadId":1791004476784,"status":"Rejected","statusDates":{"rejected":"2026-10-13"},"updatedAt":1791882413540},{"amount":1000000,"banker":"Sachin","connector":"pooja","createdAt":1789496265696,"date":"2026-08-15","id":1789496266348,"lender":"Increde","lid":"","lidBeforeMigration":"Not agree rate","name":"Rohit Sakure","payoutPct":0,"ref":"Pooja","rejectReason":"Not agree rate","status":"Rejected","updatedAt":1791618247900},{"amount":800000,"banker":"Pankaj","connector":"Vaishu","createdAt":1789496506096,"date":"2026-08-15","id":1789496506188,"lender":"Piramal/Equitas","lid":"","lidBeforeMigration":"Not eligible cibil issue","name":"Nishant Gadekar","payoutPct":0,"ref":"vaishu","rejectReason":"Not eligible cibil issue","status":"Rejected","updatedAt":1791618227560},{"amount":500000,"banker":"Manisha","connector":"Adesh","createdAt":1789496395870,"date":"2026-05-15","id":1789496396758,"lender":"Neogroth","lid":"","lidBeforeMigration":"Not eligible","name":"Santosh Tupe","payoutPct":0,"ref":"Adesh","rejectReason":"Not eligible","status":"Rejected","updatedAt":1791618201452},{"amount":500000,"banker":"Manisha","connector":"Pawar","createdAt":1789496438688,"date":"2026-08-15","id":1789496439650,"lender":"Neogroth","lid":"","lidBeforeMigration":"Not Eligible","name":"Mahesh Rajput","payoutPct":0,"ref":"Pawar","rejectReason":"Not Eligible","status":"Rejected","updatedAt":1791618191704},{"amount":120000,"banker":"Nilam","connector":"Mandlik","createdAt":1789659907928,"date":"2026-09-17","id":1789659908235,"lender":"Bajaj","lid":"","lidBeforeMigration":"Csst Not Agrre For Rate","name":"Mehraj Jafar Shaikh","payoutPct":0,"ref":"Mandlik","rejectReason":"Csst Not Agrre For Rate","status":"Rejected","updatedAt":1791618181175},{"amount":2000000,"banker":"Rushikesh Raut","connector":"","date":"2026-09-12","id":1789466546590,"lender":"Hero Fincorp","lid":"","lidBeforeMigration":"Legal Issue","name":"Mahesh Potdar","payoutPct":0,"ref":"Kuntiram","rejectReason":"Legal Issue","status":"Rejected","updatedAt":1791618169958},{"amount":100000,"banker":"Sammer Paygude","connector":"Vishu","createdAt":1789536046115,"date":"2026-09-16","id":1789536047083,"lender":"Swami samarth fin","lid":"","lidBeforeMigration":"Konich Nahi bhetal","name":"Rohit Pati","payoutPct":3,"ref":"Vaishu","rejectReason":"Konich Nahi bhetal","status":"Rejected","updatedAt":1791618153592},{"amount":2000000,"banker":"Ashish Satarkar","connector":"","date":"2026-09-15","id":1789466846491,"lender":"Hero Housing","lid":"","lidBeforeMigration":"Not Eligible property doc nahi","name":"Ramdas Landge","payoutPct":0,"ref":"Kuntiram","rejectReason":"Not Eligible property doc nahi","status":"Rejected","updatedAt":1791618135929},{"amount":300000,"banker":"sachin","connector":"Adesh","createdAt":1791442536813,"date":"2026-10-08","id":1791442537520,"lender":"increde","lid":"","lidBeforeMigration":"Dusikadun Ghetal","name":"Poonam Girigosavi","payoutPct":0,"ref":"Adesh","rejectReason":"Dusikadun Ghetal","status":"Rejected","updatedAt":1791618109537},{"amount":200000,"banker":"","connector":"","createdAt":1790231078143,"date":"2026-09-24","id":1790231078871,"lender":"","lid":"","lidBeforeMigration":"Over Obligation","name":"Suvarna Sonke","payoutPct":0,"product":"Personal Loan","ref":"Mahesh Potdar","rejectReason":"Over Obligation","sourceLeadId":1789625802932,"status":"Rejected","updatedAt":1791184821798},{"amount":1500000,"banker":"Pankaj","connector":"Trushal","createdAt":1790849345681,"date":"2026-10-01","id":1790849345796,"lender":"Bajaj","lid":"","name":"Akshay Raykar","payoutPct":0,"ref":"Trushal","status":"Login","updatedAt":1790849345681},{"amount":232000,"banker":"Sachin","connector":"Kuntiram","createdAt":1790581714199,"date":"2026-09-28","disbId":1790581724598,"id":1790581715006,"lender":"Werize","lid":"","name":"Dimple Kumar","payoutPct":2.16,"ref":"Kuntiram","status":"Disbursed","updatedAt":1790581714199},{"amount":100000,"banker":"","connector":"","createdAt":1789495041686,"date":"2026-09-15","disbId":1790231532888,"id":1789495042566,"lender":"Akash patil","lid":"","name":"Govind Kumar","payoutPct":5,"product":"Personal Loan","ref":"Akash patil","sourceLeadId":1789408432580,"status":"Disbursed","updatedAt":1790231532085},{"amount":400000,"banker":"","connector":"Kuntiram","createdAt":1789970642005,"date":"2026-09-21","id":1789970642439,"lender":"Bajaj","lid":"","name":"Aniket Solunke","payoutPct":2,"ref":"Kuntiram","status":"Rejected","updatedAt":1790231159212},{"amount":300000,"banker":"","connector":"Kuntiram","createdAt":1789714026527,"date":"2026-09-18","id":1789714026748,"lender":"","lid":"","name":"Suraj Sanjay Vala","payoutPct":2,"product":"Personal Loan","ref":"Aniket Solunke","sourceLeadId":1789714002711,"status":"Rejected","updatedAt":1789714026527},{"amount":500000,"banker":"Sachin","connector":"Vaishu","createdAt":1789496311696,"date":"2026-08-15","id":1789496312182,"lender":"Increde","lid":"","name":"Rameshwar Sable","payoutPct":0,"ref":"Vaishu","status":"Rejected","updatedAt":1789496311696}],"disb":[{"amount":3000000,"connector":"Trushal","createdAt":1792136623766,"date":"2026-10-16","id":1792136624592,"name":"Vitthal Nivgune","payoutId":1792136624626,"payoutPct":0,"product":"Car Loan","ref":"Trushal","sourceLoginId":1789496152211,"updatedAt":1792136623766},{"amount":30000,"connector":"Kuntiram","date":"2026-08-25","id":1789408603269,"name":"Sayli Lagad","payoutId":1789495041791,"payoutPct":2.3,"pct":"2.00","product":"Personal Loan","ref":"Kuntiram","updatedAt":1792136578244},{"amount":5700000,"connector":"Vaishu","date":"2026-08-10","id":1789467354351,"name":"Santosh Pawal","payoutId":1789495042531,"payoutPct":1,"pct":"1.10","product":"Loan Against Property","ref":"Vaishu","updatedAt":1792062435391},{"amount":500000,"connector":"Kuntiram","createdAt":1792055772821,"date":"2026-10-15","id":1792055772822,"name":"Krushna Pawar","payoutId":1792055773339,"payoutPct":100,"product":"Personal Loan","ref":"Kuntiram","updatedAt":1792055772821},{"amount":232000,"connector":"Kuntiram","createdAt":1790581723773,"date":"2026-09-28","id":1790581724598,"name":"Dimple Kumar","payoutId":1790581724270,"payoutPct":2.16,"product":"Personal Loan","ref":"Kuntiram","sourceLoginId":1790581715006,"updatedAt":1791618804014},{"amount":100000,"connector":"","createdAt":1790231532085,"date":"2026-09-24","id":1790231532888,"name":"Govind Kumar","payoutId":1790231533010,"payoutPct":5,"product":"Personal Loan","ref":"Akash patil","sourceLoginId":1789495042566,"updatedAt":1790231532085},{"amount":500000,"connector":"Pawar","date":"2026-08-21","id":1789467271587,"name":"Anis Sayyad","payoutId":1789495042395,"payoutPct":2,"pct":"2","product":"Personal Loan","ref":"Pawar","updatedAt":1789496506096},{"amount":1000000,"connector":"","date":"2026-09-01","id":1789467467188,"name":"Kunal Ghodke ","payoutId":1789495042379,"payoutPct":0,"pct":"2.50","product":"Car Loan","ref":"Ayush","updatedAt":1789496506096}],"payouts":[{"connector":"Trushal","createdAt":1792136623766,"custCommissionAmount":0,"custCommissionPct":0,"customer":"Vitthal Nivgune","date":"2026-10-16","disbAmount":3000000,"expected":0,"id":1792136624626,"lender":"Trushal","pct":0,"received":0,"ref":"Trushal","sourceDisbId":1792136624592,"status":"Pending","updatedAt":1792136623766},{"connector":"Moneylight","createdAt":1792055772821,"custCommissionAmount":0,"custCommissionPct":0,"customer":"Krushna Pawar","date":"2026-10-15","disbAmount":500000,"expected":5000,"id":1792055773339,"lender":"Kuntiram","pct":1,"received":0,"ref":"Kuntiram","sourceDisbId":1792055772822,"status":"Pending","updatedAt":1792056803761},{"connector":"Moneylight","createdAt":1790581723774,"custCommissionAmount":0,"custCommissionPct":0,"customer":"Dimple Kumar","date":"2026-09-30","disbAmount":232000,"expected":4988,"id":1790581724270,"lender":"Kuntiram","pct":2.15,"received":4988,"ref":"2000 pending","sourceDisbId":1790581724598,"status":"Clear","updatedAt":1790760694676},{"connector":"Vaishu","createdAt":1789495041686,"custCommissionAmount":0,"custCommissionPct":0,"customer":"Santosh Pawal","date":"2026-08-10","disbAmount":5700000,"expected":57000,"id":1789495042531,"lender":"Aditya Birla","pct":1,"received":57000,"ref":"Vaishu","sourceDisbId":1789467354351,"status":"Clear","updatedAt":1790232956558},{"connector":"Pawar","createdAt":1789495041686,"custCommissionAmount":0,"custCommissionPct":0,"customer":"Anis Sayyad","date":"2026-08-21","disbAmount":500000,"expected":10000,"id":1789495042395,"lender":"Increde","pct":2,"received":10000,"ref":"Pawar","sourceDisbId":1789467271587,"status":"Clear","updatedAt":1790232834110},{"connector":"Ayush Kadam","createdAt":1789495041686,"custCommissionAmount":0,"custCommissionPct":0,"customer":"Kunal Ghodke","date":"2026-09-01","disbAmount":1000000,"expected":0,"id":1789495042379,"lender":"IDFC","pct":0,"received":0,"ref":"","sourceDisbId":1789467467188,"status":"Pending","updatedAt":1790232795548},{"connector":"Moneylight","createdAt":1790231532085,"custCommissionAmount":0,"custCommissionPct":0,"customer":"Govind Kumar","date":"2026-09-24","disbAmount":100000,"expected":5000,"id":1790231533010,"lender":"Akash patil","pct":5,"received":0,"ref":"Akash patil","sourceDisbId":1790231532888,"status":"Pending","updatedAt":1790231532085},{"connector":"Moneylight","createdAt":1789495041686,"custCommissionAmount":0,"custCommissionPct":0,"customer":"Sayli Lagad","date":"2026-09-16","disbAmount":30000,"expected":690,"id":1789495041791,"lender":"Kuntiram","pct":2.3,"received":690,"ref":"Kuntiram","sourceDisbId":1789408603269,"status":"Clear","updatedAt":1789794972444}],"deleted":{"leads":{"1789401777383":1792057444207},"logins":{"1789024329562":1791882329332,"1789465899535":1791882382194,"1789732082176":1791882334074,"1789732090995":1791882307070,"1791184841104":1791882297648,"1791202483197":1791882322186,"1791618161498":1791882293133},"disb":{},"payouts":{}}}</script><script>
+<script type="application/json" id="embeddedBackupData">{"leads":[{"amount":500000,"approvalNote":"","cibil":"700","connector":"Vaishu","createdAt":1795603397263,"date":"","id":1795603397279,"inc":80000,"mobile":"8999022644","name":"Athrv Khapre","note":"","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Vaishu","rejectReason":"","status":"New","updatedAt":1795603397263},{"amount":300000,"approvalNote":"","cibil":"800","connector":"pritam Parwate","createdAt":1794985033894,"date":"","id":1794985034356,"inc":88000,"loginId":1795243332290,"mobile":"9225103718","name":"shubham hiren","note":"No need infuture kam jhal paishch","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Pritam Parwate","rejectReason":"No need infuture kam jhal paishch","status":"Login","updatedAt":1795243331595},{"amount":10000000,"approvalNote":"","cibil":"700","connector":"Kuntiram","createdAt":1795242818130,"date":"","id":1795242818487,"inc":500000,"mobile":"","name":"Ganesh Shedge","note":"","payoutPct":0,"product":"Construction Loan","prof":"Business","ref":"Kuntiram","rejectReason":"","status":"New","updatedAt":1795242818130},{"amount":700000,"approvalNote":"","cibil":"750","connector":"Kuntiram","createdAt":1794900835769,"date":"2027-01-01","id":1794900835888,"inc":40000,"mobile":"","name":"Zakiya mohammad","note":"2 month later","payoutPct":0,"product":"Personal Loan","prof":"job","ref":"Mohseen khan","rejectReason":"","status":"New","updatedAt":1794900835769},{"amount":500000,"approvalNote":"","cibil":"700","connector":"Rahul","createdAt":1790229965682,"date":"2026-12-15","id":1790229965868,"inc":60000,"mobile":"8766582902","name":"Nutun Shinde","note":"Cunstruction Loan Requird ,mulashi bolun sangnar\najun final nahi jhal","payoutPct":0,"product":"Home Loan","prof":"Job\\ RENT","ref":"Rahul","rejectReason":"","status":"New","updatedAt":1794895688241},{"amount":0,"approvalNote":"","cibil":"700","connector":"Rahul","createdAt":1790242896038,"date":"2026-12-01","id":1790242896214,"inc":5000000,"mobile":"9370382187","name":"Joseph Lawrence","note":"2 divsat final honar jahlyavar sangto\najun fix nahi next month","payoutPct":0,"product":"Home Loan","prof":"Business","ref":"Rahul","rejectReason":"","status":"Follow-up","updatedAt":1794895502081},{"amount":2500000,"approvalNote":"","cibil":"700","connector":"Rahul","createdAt":1790230454669,"date":"2026-09-27","id":1790230455484,"inc":50000,"mobile":"7773943077","name":"Anita Borawake","note":"Ujjivan La process Chalu ahe home loan sathi\n\njhali process tikadun no need","payoutPct":0,"product":"Home Loan","prof":"Job","ref":"Rahul","rejectReason":"","status":"New","updatedAt":1794895354741},{"amount":1000000,"approvalNote":"","cibil":"700","connector":"Vaishu","createdAt":1792409989321,"date":"","id":1792409989516,"inc":95000,"mobile":"","name":"Piyush ghigari","note":"","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Vaishu","rejectReason":"Cibil isssue","status":"Rejected","updatedAt":1793779355994},{"amount":2500000,"approvalNote":"","cibil":"700","connector":"Aditya","createdAt":1793683831117,"date":"2026-11-04","id":1793683832067,"inc":500000,"mobile":"8600792301","name":"Akshay Thorat","note":"","payoutPct":0,"product":"Loan Against Property","prof":"Business","ref":"Aditya","rejectReason":"","status":"New","updatedAt":1793683831117},{"amount":5000000,"approvalNote":"","cibil":"700","connector":"Trushal","createdAt":1792399446082,"date":"2026-10-20","id":1792399446387,"inc":500000,"mobile":"9960968940","name":"Yogesh Kale","note":"Over obligation AND garanter cibil issue","payoutPct":0,"product":"Balance Transfer","prof":"Business","ref":"Trushl","rejectReason":"","status":"Follow-up","updatedAt":1792399446082},{"amount":200000,"approvalNote":"","cibil":"700","connector":"Kuntiram","createdAt":1792057432161,"date":"2026-10-16","id":1792057433036,"inc":19000,"loginId":1792399194205,"mobile":"","name":"Harshad Rokade Mother","note":"","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Kuntiram","rejectReason":"","status":"Login","updatedAt":1792399193705},{"amount":1000000,"approvalNote":"","cibil":"750","connector":"Adesh","createdAt":1792056390435,"date":"2026-10-16","id":1792056391310,"inc":100000,"loginId":1792136214730,"mobile":"7798891882","name":"Pratik Nilopant","note":"Garanter cibil isue sachin kad dilay check karayla","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Adesh","rejectReason":"","status":"Login","updatedAt":1792136214397},{"amount":500000,"approvalNote":"","cibil":"700","connector":"Trushal","createdAt":1791975857159,"date":"","id":1791975857859,"inc":500000,"mobile":"","name":"Aksahy Sawant","note":"","payoutPct":0,"product":"Business Loan","prof":"Business","ref":"Trushal","rejectReason":"","status":"New","updatedAt":1791975857159},{"amount":2500000,"approvalNote":"","cibil":"700","connector":"Kuntiram","createdAt":1790763898756,"date":"2026-10-03","id":1790763898822,"inc":25000,"mobile":"9764073372","name":"Nitin Thape","note":"Gharavarti polyhouse karat loan pahije 25 lakh ghari vicharun sangto \nNot conform","payoutPct":0,"product":"Loan Against Property","prof":"Job","ref":"Kuntiram","rejectReason":"","status":"New","updatedAt":1791881712136},{"amount":3000000,"cibil":"","connector":"Viashu","createdAt":1791379194951,"date":"","id":1791379195722,"inc":500000,"mobile":"","name":"Sohel shaikh","note":"","payoutPct":0,"product":"Loan Against Property","prof":"bisiness","ref":"Vaishu","status":"New","updatedAt":1791379194951},{"amount":5000000,"cibil":"700","connector":"Kuntiram","createdAt":1791190211020,"date":"2026-01-08","id":1791190211120,"inc":45000,"mobile":"kolhapur","name":"Sachin Patil","note":"","payoutPct":0,"product":"Loan Against Property","prof":"Job","ref":"Kuntiram","status":"Follow-up","updatedAt":1791190211020},{"amount":500000,"cibil":"700","connector":"Kuntiram","createdAt":1791182643040,"date":"2026-10-06","id":1791182643069,"inc":80000,"mobile":"","name":"Amol Mohire","note":"Over obligation car varti bt tip up karaychay","payoutPct":0,"product":"Car Loan","prof":"Job","ref":"Kuntiram","status":"Follow-up","updatedAt":1791182643040},{"amount":1000000,"cibil":"700","connector":"Pawar","createdAt":1791004476521,"date":"2026-10-05","id":1791004476784,"inc":45000,"loginId":1791182512375,"mobile":"8999288896","name":"Santosh Karle","note":"","payoutPct":0,"product":"Loan Against Property","prof":"Job","ref":"Pawar","status":"Login","updatedAt":1791004476521},{"amount":3000000,"cibil":"700","connector":"Kartik Tata","createdAt":1791003989819,"date":"","id":1791003990585,"inc":100000,"mobile":"7666697108","name":"Dnyaneshwaer karhale","note":"","payoutPct":0,"product":"Home Loan","prof":"Business","ref":"Kartik Tata","status":"New","updatedAt":1791003989819},{"amount":1000000,"cibil":"700","connector":"Kuntiram","createdAt":1790840794784,"date":"2027-01-01","id":1790840795036,"inc":80000,"mobile":"","name":"Rahul Dashnam","note":"Job Join Karnar ani mag loan ghenar 10 klakh","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Kuntiram","status":"New","updatedAt":1790840794784},{"amount":500000,"cibil":"700","connector":"Kuntiram","createdAt":1790838616294,"date":"2026-12-01","id":1790838616844,"inc":3000000,"mobile":"7620969343","name":"Gulchand","note":"2 monthnantar bl lagnar 5 lakh","payoutPct":0,"product":"Personal Loan","prof":"Business","ref":"Kuntiram","status":"New","updatedAt":1790838616294},{"amount":500000,"cibil":"706","connector":"Kuntiram","createdAt":1790837855053,"date":"2026-10-06","id":1790837855759,"inc":60000,"mobile":"99211 80769","name":"Girish Hampe","note":"","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Kuntiram","status":"New","updatedAt":1790837855053},{"amount":8000000,"cibil":"700","connector":"Kuntiram","createdAt":1790762455756,"date":"2026-10-08","id":1790762456471,"inc":10000000,"mobile":"8208770593","name":"Nakul Khasre","note":"Sleeper Bus Search 80 lak Budget call back 8 days nantar","payoutPct":0,"product":"Car Loan","prof":"Business","ref":"Kuntiram","status":"New","updatedAt":1790762455756},{"amount":200000,"cibil":"750","connector":"Kuntiram","createdAt":1790760441540,"date":"","id":1790760441707,"inc":20000,"mobile":"9834490438","name":"Harshad Rokade","note":"","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Kuntiram","status":"New","updatedAt":1790760441540},{"amount":2500000,"cibil":"700","connector":"Rahul","createdAt":1790230253743,"date":"2026-09-27","id":1790230253974,"inc":1000000,"mobile":"9822986752","name":"Prafull Dhamage","note":"Property finalise jahalyvar","payoutPct":0,"product":"Home Loan","prof":"BUSINESS","ref":"Rahul","status":"New","updatedAt":1790418938003},{"amount":2000000,"cibil":"660","connector":"","createdAt":1789466365566,"date":"2026-12-01","id":1789466365566,"inc":78000,"mobile":"9082315551","name":"Amar Navle","note":"Over Obligation ,and cibli issue","payoutPct":0,"product":"Personal Loan","prof":"job","ref":"Vaishu","status":"Rejected","updatedAt":1790399017882},{"amount":200000,"cibil":"700","connector":"Nilam","createdAt":1790240964750,"date":"2026-09-27","id":1790240964857,"inc":50000,"mobile":"9834949392","name":"Motiram Poul","note":"Sonarakadl sodun tyavar loan karne","payoutPct":0,"product":"Gold Loan","prof":"Business","ref":"Nilam","status":"New","updatedAt":1790240995518},{"amount":800000,"cibil":"700","connector":"Nilam","createdAt":1789805746524,"date":"2026-09-27","id":1789805747432,"inc":21000,"mobile":"9822728062","name":"Kaluram Cholage","note":"Property Conformation\njhalyavar Thoda property issue","payoutPct":0,"product":"Home Loan","prof":"Job","ref":"Nilam","status":"Follow-up","updatedAt":1790231064196},{"amount":2000000,"cibil":"700","connector":"Kartik","createdAt":1790230865950,"date":"2026-09-27","id":1790230866279,"inc":30000,"mobile":"82755 28041","name":"Ajay Shirke","note":"20 lakh pahij without co aplicant Charoli location property","payoutPct":0,"product":"Home Loan","prof":"Job","ref":"Kartik Navarange","status":"New","updatedAt":1790230865950},{"amount":1300000,"cibil":"700","connector":"Rahul","createdAt":1790230354625,"date":"2026-09-27","id":1790230354704,"inc":500000,"mobile":"9527901877","name":"Haribhau Tekale","note":"Bada dost purchase Loan Required","payoutPct":0,"product":"Car Loan","prof":"Business","ref":"Rahul","status":"New","updatedAt":1790230354625},{"amount":700000,"cibil":"700","connector":"Rahul","createdAt":1790230038447,"date":"2026-09-27","id":1790230038472,"inc":50000,"mobile":"9881010270","name":"Mr.Shankar Bodare","note":"CUNSTRUCTION SATHI LOAN PAHIJ DOCUMENTS PATHVUN DENAR","payoutPct":0,"product":"Loan Against Property","prof":"Business","ref":"Rahul","status":"New","updatedAt":1790230112776},{"amount":300000,"cibil":"750","connector":"Kuntiram","createdAt":1789714002017,"date":"2026-09-18","id":1789714002711,"inc":15000,"loginId":1789714026748,"mobile":"98223 52581","name":"Suraj Sanjay Vala","note":"","payoutPct":2,"product":"Personal Loan","prof":"Job","ref":"Aniket Solunke","status":"Login","updatedAt":1789714026527},{"amount":200000,"cibil":"750","connector":"mandlik","createdAt":1789660013396,"date":"2026-09-18","id":1789660013836,"inc":15000,"mobile":"8805625961","name":"Jafar Shaikh","note":"","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"mandlik","status":"New","updatedAt":1789660013396},{"amount":200000,"cibil":"779","connector":"","createdAt":1789625802900,"date":"2026-09-18","id":1789625802932,"inc":20000,"loginId":1790231078871,"mobile":"94031 77658","name":"Suvarna Sonke","note":"","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Mahesh Potdar","status":"Login","updatedAt":1789625802900},{"amount":3000000,"cibil":"800","connector":"Nilam","createdAt":1789625682740,"date":"2026-09-20","id":1789625683160,"inc":40000,"mobile":"9604922963","name":"Bhagvat Garad","note":"meting la yenar","payoutPct":0,"product":"Home Loan","prof":"Job","ref":"Nilam","status":"New","updatedAt":1789625709759},{"amount":200000,"cibil":"750","connector":"","date":"2026-09-15","id":1789408432580,"inc":20000,"loginId":1789495042566,"mobile":"6299 629 707","name":"Govind Kumar","note":"Pl login werize low sallry ","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Akash patil","status":"Converted","updatedAt":1789495903941},{"amount":5000000,"cibil":"700","connector":"","createdAt":1789467104359,"date":"2026-09-16","id":1789467104359,"inc":5000000,"mobile":"7276537305","name":"Sachin Red Zone ","note":"","payoutPct":0,"product":"Home Loan","prof":"Business","ref":"Kuntiram","status":"Follow-up"},{"amount":2000000,"cibil":"700","connector":"","createdAt":1789466216084,"date":"2026-10-01","id":1789466216084,"inc":6000000,"mobile":"9011183488","name":"Sameer Shaikh ","note":"cst LOW ABB Solapur Location\n","payoutPct":0,"product":"Business Loan","prof":"Business","ref":"Vaishu","status":"Follow-up"},{"amount":200000,"cibil":"700","connector":"","createdAt":1789466079702,"date":"2026-10-01","id":1789466079702,"inc":20000,"mobile":"9811461582","name":"Nitesh  Kumar ","note":"cst did not responce\n","payoutPct":0,"product":"Personal Loan","prof":"Job ","ref":"Vaishu","status":"Rejected"},{"amount":1000000,"cibil":"700","connector":"","createdAt":1789465980428,"date":"2026-10-01","id":1789465980428,"inc":1000000,"mobile":"8888738169","name":"Neha Kamthe ","note":"low Abb Option Not Available \n","payoutPct":0,"product":"Business Loan","prof":"Busuness","ref":"Trushal","status":"Follow-up"},{"amount":150000000,"cibil":"700","connector":"","createdAt":1789465723503,"date":"2026-09-20","id":1789465723503,"inc":6000000,"mobile":"9763659966","name":"shubham Karande ","note":"Property Valuation Issue in proces","payoutPct":0,"product":"Loan Against Property","prof":"Bussiness","ref":"Kuntiram","status":"Follow-up"},{"amount":200000,"cibil":"700","connector":"","createdAt":1789465562230,"date":"2026-11-15","id":1789465562230,"inc":200000,"mobile":"7276482887","name":"Dinesh Kumar ","note":"mhada property document issue\n","payoutPct":0,"product":"Loan Against Property","prof":"Business","ref":"Kuntiram","status":"Follow-up"},{"amount":200000,"cibil":"","connector":"","date":"","id":1789053485922,"inc":20000,"mobile":"7499989440","name":"Rushikesh Udale","note":"\nDocuments Not Recived \n\n","payoutPct":0,"product":"Personal Loan","prof":"Job","ref":"Kuntiram","status":"Follow-up"},{"amount":10000000,"cibil":"720","connector":"","date":"2026-12-09","id":1789053642086,"inc":5000000,"loginId":1790231117093,"mobile":"9172831515","name":"Shubham Rathod","note":"","payoutPct":0,"product":"Business Loan","prof":"Business ","ref":"Kuntiram","status":"Login"},{"amount":120000000,"cibil":"750","connector":"","date":"2026-12-09","id":1789053807285,"inc":5000000,"mobile":"8605313445","name":"Ashwini More","note":"","payoutPct":0,"product":"Loan Against Property","prof":"Business Cloth Shop","ref":"Ayush","status":"Follow-up"},{"amount":0,"cibil":"","connector":"","date":"2026-09-15","id":1789054096361,"inc":5000000,"mobile":"9890769346","name":"Vinay Bahirat","note":"infuture sangnar\n","payoutPct":0,"product":"Loan Against Property","prof":"Business","ref":"Kuntiram","status":"Follow-up"},{"amount":5000000,"cibil":"650","connector":"","date":"2026-10-15","id":1789054198218,"inc":200000,"mobile":"9922602227","name":"Mahadev kambale ","note":"Not Respond\n\n","payoutPct":0,"product":"Loan Against Property","prof":"caterars business","ref":"shubham Rathod","status":"New"},{"amount":1000000,"cibil":"700","connector":"","date":"2026-10-15","id":1789054298350,"inc":45,"mobile":"8530242617","name":"suraj Bongale ","note":"","payoutPct":0,"product":"Personal Loan","prof":"Job ","ref":"Kuntiram","status":"Follow-up"}],"logins":[{"amount":300000,"banker":"","connector":"pritam Parwate","createdAt":1795243331596,"date":"2026-11-21","id":1795243332290,"lender":"","lid":"","name":"shubham hiren","payoutPct":0,"product":"Personal Loan","ref":"Pritam Parwate","rejectReason":"No need infuture kam jhal paishch","sourceLeadId":1794985034356,"status":"Rejected","statusDates":{"rejected":"2026-11-21"},"updatedAt":1795243345266},{"amount":2000000,"banker":"Kishor","connector":"Chandrahans","createdAt":1792136068593,"date":"2026-10-10","id":1792136069158,"lender":"Motiwal Oswal","lid":"","name":"Nivrutti Dhakne","payoutPct":0,"product":"Construction Loan","ref":"Chandrahans","rejectReason":"Cst not responce & cibil Issue","status":"Rejected","statusDates":{"rejected":"2026-11-17"},"updatedAt":1794895941243},{"amount":100000,"banker":"Akshay","connector":"Kuntiram","createdAt":1793683920396,"date":"2026-11-03","id":1793683920596,"lender":"Oro maoney","lid":"","name":"Prem Rokade","payoutPct":0,"product":"Gold Loan","ref":"Kuntiram","rejectReason":"Not duable","status":"Rejected","statusDates":{"rejected":"2026-11-17"},"updatedAt":1794895908863},{"amount":2800000,"banker":"Dhamne","connector":"Nilam","createdAt":1791887044543,"date":"2026-10-13","id":1791887044939,"lender":"Saraswat","lid":"","name":"Kisan chavhan","payoutPct":0,"product":"Home Loan","ref":"Kuntiram","rejectReason":"No Response from Cst","status":"Rejected","statusDates":{"rejected":"2026-11-17"},"updatedAt":1794895893513},{"amount":1500000,"banker":"","connector":"Trushal","createdAt":1791975797304,"date":"2026-10-14","id":1791975798124,"lender":"","lid":"","name":"Navnath Shelar","payoutPct":0,"product":"Business Loan","ref":"Trushal","rejectReason":"fake bussines ssetup","status":"Rejected","statusDates":{"rejected":"2026-11-06"},"updatedAt":1793947754046},{"amount":1500000,"banker":"Pankaj","connector":"Trushal","createdAt":1790849345681,"date":"2026-10-01","id":1790849345796,"lender":"Bajaj","lid":"","name":"Akshay Raykar","payoutPct":0,"product":"","ref":"Trushal","rejectReason":"multyple login","status":"Rejected","statusDates":{"rejected":"2026-11-06"},"updatedAt":1793947731920},{"amount":200000,"banker":"Sachin","connector":"Kuntiram","createdAt":1792399193706,"date":"2026-10-19","id":1792399194205,"lender":"Increde","lid":"","name":"Harshad Rokade Mother","payoutPct":0,"product":"Personal Loan","ref":"Kuntiram","rejectReason":"Low Amount bastiye","sourceLeadId":1792057433036,"status":"Rejected","statusDates":{"approved":"2026-10-19","rejected":"2026-11-04"},"updatedAt":1793779494175},{"amount":3000000,"banker":"Pnkaj","connector":"Trushal","createdAt":1789496151502,"date":"2026-08-15","disbId":1792136624592,"id":1789496152211,"lender":"Bajaj","lid":"","name":"Vitthal Nivgune","payoutPct":0,"product":"Car Loan","ref":"Trushal","rejectReason":"Amount bast nahi","status":"Rejected","statusDates":{"disbursed":"2026-10-16","rejected":"2026-11-04"},"updatedAt":1793779478078},{"amount":1000000,"banker":"","connector":"Adesh","createdAt":1792136214398,"date":"2026-10-16","id":1792136214730,"lender":"","lid":"","name":"Pratik Nilopant","payoutPct":0,"product":"Personal Loan","ref":"Adesh","rejectReason":"Cibil Issue","sourceLeadId":1792056391310,"status":"Rejected","statusDates":{"rejected":"2026-11-04"},"updatedAt":1793779465406},{"amount":2000000,"banker":"Pawan Survanshi","connector":"Kuntiram","date":"2026-09-15","id":1789466643017,"lender":"Hero Housing","lid":"","name":"Krushna Londhe","payoutPct":0,"product":"Loan Against Property","ref":"Pawar","rejectReason":"not intrsted","status":"Rejected","statusDates":{"rejected":"2026-11-04"},"updatedAt":1793779446350},{"amount":500000,"banker":"Sachin","connector":"Trushal","createdAt":1792399312279,"date":"2026-10-19","id":1792399312435,"lender":"SMFG","lid":"","name":"Yogesh Bhokre","payoutPct":0,"product":"Personal Loan","ref":"Trushal","rejectReason":"dusrikadun ghetl","status":"Rejected","statusDates":{"rejected":"2026-11-04"},"updatedAt":1793779412644},{"amount":1000000,"banker":"Dipak jagtap","connector":"Adesh","createdAt":1793430265472,"date":"2026-10-31","id":1793430265844,"lender":"bajaj","lid":"","name":"Vikram More","payoutPct":0,"product":"Business Loan","ref":"Adesh","rejectReason":"letest 2 Bounce","status":"Rejected","statusDates":{"rejected":"2026-11-04"},"updatedAt":1793779394005},{"amount":1800000,"banker":"Akshay Swami","connector":"Trushal","createdAt":1792569729231,"date":"2026-10-21","disbId":1793430285563,"id":1792569729637,"lender":"Oro Money","lid":"","name":"Rohan Kamble","payoutPct":1.5,"product":"Gold Loan","ref":"Trushal","rejectReason":"","status":"Disbursed","statusDates":{"disbursed":"2026-10-31"},"updatedAt":1793430284738},{"amount":3300000,"banker":"Mayur Galande","connector":"Pawar","date":"2026-09-15","id":1789466904892,"lender":"Easy Home Fin","lid":"","name":"Majhmul Haq","payoutPct":0.8,"product":"Loan Against Property","ref":"Pawar","rejectReason":"","status":"Approved","statusDates":{"approved":"2026-10-17"},"updatedAt":1792399229298},{"amount":232000,"banker":"Sachin","connector":"Kuntiram","createdAt":1790581714199,"date":"2026-09-28","disbId":1790581724598,"id":1790581715006,"lender":"Werize","lid":"","name":"Dimple Kumar","payoutPct":2.16,"product":"","ref":"Kuntiram","rejectReason":"","status":"Disbursed","updatedAt":1792213803836},{"amount":1000000,"banker":"Kudale","connector":"Kuntiram","createdAt":1791975716975,"date":"2026-10-14","id":1791975717136,"lender":"Protium","lid":"","name":"Kaillas Gadhe","payoutPct":0,"product":"Loan Against Property","ref":"Kuntiram","rejectReason":"","status":"Login","updatedAt":1791975716975},{"amount":1000000,"banker":"Sachin","connector":"Vaishu","createdAt":1791975659570,"date":"2026-10-14","id":1791975659770,"lender":"Idfc / Kotak","lid":"","name":"Santosh Pawal","payoutPct":0,"product":"Overdraft (OD)","ref":"Vaishu","rejectReason":"","status":"Under Process","updatedAt":1791975659571},{"amount":7000000,"banker":"","connector":"","date":"2026-09-15","id":1789466938983,"lender":"Icici Home Fin","lid":"","name":"Senthil Pillai","payoutPct":0,"product":"Balance Transfer","ref":"Kuntiram","rejectReason":"","status":"Under Process","updatedAt":1791975528100},{"amount":9000000,"banker":"Pawan Survanshi","connector":"Kuntiram","date":"2026-09-15","id":1789466476813,"lender":"Hero Housing","lid":"","name":"Sumit Shah","payoutPct":0,"product":"Loan Against Property","ref":"Kuntiram","rejectReason":"","status":"Under Process","updatedAt":1791975462240},{"amount":3000000,"banker":"Nilima","connector":"Rutuja","createdAt":1789496212195,"date":"2026-08-15","id":1789496212313,"lender":"SMFG","lid":"","name":"Imran Pirjade","payoutPct":0,"product":"Loan Against Property","ref":"Rutuja","rejectReason":"","status":"Under Process","updatedAt":1791975440682},{"amount":10000000,"banker":"Nikhil","connector":"Kuntiram","createdAt":1790231116728,"date":"2026-09-24","id":1790231117093,"lender":"Mahindra Fin","lid":"","name":"Shubham Rathod","payoutPct":0,"product":"Commercial Property Purchase Loan","ref":"Kuntiram","rejectReason":"","sourceLeadId":1789053642086,"status":"Under Process","updatedAt":1791975391520},{"amount":300000,"banker":"","connector":"Aditya","createdAt":1791379141394,"date":"2026-10-08","id":1791379142296,"lender":"Increde/ Finable","lid":"","name":"Kishor Magar","payoutPct":0,"product":"","ref":"Aditya","rejectReason":"Cibil Issue","status":"Rejected","statusDates":{"rejected":"2026-10-13"},"updatedAt":1791887077481},{"amount":1000000,"banker":"","connector":"Pawar","createdAt":1791182511675,"date":"2026-10-05","id":1791182512375,"lender":"","lid":"","name":"Santosh Karle","payoutPct":0,"product":"Loan Against Property","ref":"Pawar","rejectReason":"Rate Issue","sourceLeadId":1791004476784,"status":"Rejected","statusDates":{"rejected":"2026-10-13"},"updatedAt":1791882413540},{"amount":1000000,"banker":"Sachin","connector":"pooja","createdAt":1789496265696,"date":"2026-08-15","id":1789496266348,"lender":"Increde","lid":"","lidBeforeMigration":"Not agree rate","name":"Rohit Sakure","payoutPct":0,"ref":"Pooja","rejectReason":"Not agree rate","status":"Rejected","updatedAt":1791618247900},{"amount":800000,"banker":"Pankaj","connector":"Vaishu","createdAt":1789496506096,"date":"2026-08-15","id":1789496506188,"lender":"Piramal/Equitas","lid":"","lidBeforeMigration":"Not eligible cibil issue","name":"Nishant Gadekar","payoutPct":0,"ref":"vaishu","rejectReason":"Not eligible cibil issue","status":"Rejected","updatedAt":1791618227560},{"amount":500000,"banker":"Manisha","connector":"Adesh","createdAt":1789496395870,"date":"2026-05-15","id":1789496396758,"lender":"Neogroth","lid":"","lidBeforeMigration":"Not eligible","name":"Santosh Tupe","payoutPct":0,"ref":"Adesh","rejectReason":"Not eligible","status":"Rejected","updatedAt":1791618201452},{"amount":500000,"banker":"Manisha","connector":"Pawar","createdAt":1789496438688,"date":"2026-08-15","id":1789496439650,"lender":"Neogroth","lid":"","lidBeforeMigration":"Not Eligible","name":"Mahesh Rajput","payoutPct":0,"ref":"Pawar","rejectReason":"Not Eligible","status":"Rejected","updatedAt":1791618191704},{"amount":120000,"banker":"Nilam","connector":"Mandlik","createdAt":1789659907928,"date":"2026-09-17","id":1789659908235,"lender":"Bajaj","lid":"","lidBeforeMigration":"Csst Not Agrre For Rate","name":"Mehraj Jafar Shaikh","payoutPct":0,"ref":"Mandlik","rejectReason":"Csst Not Agrre For Rate","status":"Rejected","updatedAt":1791618181175},{"amount":2000000,"banker":"Rushikesh Raut","connector":"","date":"2026-09-12","id":1789466546590,"lender":"Hero Fincorp","lid":"","lidBeforeMigration":"Legal Issue","name":"Mahesh Potdar","payoutPct":0,"ref":"Kuntiram","rejectReason":"Legal Issue","status":"Rejected","updatedAt":1791618169958},{"amount":100000,"banker":"Sammer Paygude","connector":"Vishu","createdAt":1789536046115,"date":"2026-09-16","id":1789536047083,"lender":"Swami samarth fin","lid":"","lidBeforeMigration":"Konich Nahi bhetal","name":"Rohit Pati","payoutPct":3,"ref":"Vaishu","rejectReason":"Konich Nahi bhetal","status":"Rejected","updatedAt":1791618153592},{"amount":2000000,"banker":"Ashish Satarkar","connector":"","date":"2026-09-15","id":1789466846491,"lender":"Hero Housing","lid":"","lidBeforeMigration":"Not Eligible property doc nahi","name":"Ramdas Landge","payoutPct":0,"ref":"Kuntiram","rejectReason":"Not Eligible property doc nahi","status":"Rejected","updatedAt":1791618135929},{"amount":300000,"banker":"sachin","connector":"Adesh","createdAt":1791442536813,"date":"2026-10-08","id":1791442537520,"lender":"increde","lid":"","lidBeforeMigration":"Dusikadun Ghetal","name":"Poonam Girigosavi","payoutPct":0,"ref":"Adesh","rejectReason":"Dusikadun Ghetal","status":"Rejected","updatedAt":1791618109537},{"amount":200000,"banker":"","connector":"","createdAt":1790231078143,"date":"2026-09-24","id":1790231078871,"lender":"","lid":"","lidBeforeMigration":"Over Obligation","name":"Suvarna Sonke","payoutPct":0,"product":"Personal Loan","ref":"Mahesh Potdar","rejectReason":"Over Obligation","sourceLeadId":1789625802932,"status":"Rejected","updatedAt":1791184821798},{"amount":100000,"banker":"","connector":"","createdAt":1789495041686,"date":"2026-09-15","disbId":1790231532888,"id":1789495042566,"lender":"Akash patil","lid":"","name":"Govind Kumar","payoutPct":5,"product":"Personal Loan","ref":"Akash patil","sourceLeadId":1789408432580,"status":"Disbursed","updatedAt":1790231532085},{"amount":400000,"banker":"","connector":"Kuntiram","createdAt":1789970642005,"date":"2026-09-21","id":1789970642439,"lender":"Bajaj","lid":"","name":"Aniket Solunke","payoutPct":2,"ref":"Kuntiram","status":"Rejected","updatedAt":1790231159212},{"amount":300000,"banker":"","connector":"Kuntiram","createdAt":1789714026527,"date":"2026-09-18","id":1789714026748,"lender":"","lid":"","name":"Suraj Sanjay Vala","payoutPct":2,"product":"Personal Loan","ref":"Aniket Solunke","sourceLeadId":1789714002711,"status":"Rejected","updatedAt":1789714026527},{"amount":500000,"banker":"Sachin","connector":"Vaishu","createdAt":1789496311696,"date":"2026-08-15","id":1789496312182,"lender":"Increde","lid":"","name":"Rameshwar Sable","payoutPct":0,"ref":"Vaishu","status":"Rejected","updatedAt":1789496311696}],"disb":[{"amount":1000000,"connector":"Trushal","createdAt":1793430284738,"date":"2026-10-31","id":1793430285563,"name":"Rohan Kamble","payoutId":1793430285578,"payoutPct":1,"product":"Gold Loan","ref":"Trushal","sourceLoginId":1792569729637,"updatedAt":1793430312940},{"amount":1000000,"connector":"","date":"2026-09-01","id":1789467467188,"name":"Kunal Ghodke","payoutId":1789495042379,"payoutPct":0,"pct":"2.50","product":"Car Loan","ref":"Ayush","updatedAt":1792662514916},{"amount":500000,"connector":"Kuntiram","createdAt":1792055772821,"date":"2026-10-15","id":1792055772822,"name":"Krushna Pawar","payoutId":1792055773339,"payoutPct":0.6,"product":"Personal Loan","ref":"Kuntiram","updatedAt":1792404144009},{"amount":30000,"connector":"Kuntiram","date":"2026-08-25","id":1789408603269,"name":"Sayli Lagad","payoutId":1789495041791,"payoutPct":2.3,"pct":"2.00","product":"Personal Loan","ref":"Kuntiram","updatedAt":1792136578244},{"amount":5700000,"connector":"Vaishu","date":"2026-08-10","id":1789467354351,"name":"Santosh Pawal","payoutId":1789495042531,"payoutPct":1,"pct":"1.10","product":"Loan Against Property","ref":"Vaishu","updatedAt":1792062435391},{"amount":232000,"connector":"Kuntiram","createdAt":1790581723773,"date":"2026-09-28","id":1790581724598,"name":"Dimple Kumar","payoutId":1790581724270,"payoutPct":2.16,"product":"Personal Loan","ref":"Kuntiram","sourceLoginId":1790581715006,"updatedAt":1791618804014},{"amount":100000,"connector":"","createdAt":1790231532085,"date":"2026-09-24","id":1790231532888,"name":"Govind Kumar","payoutId":1790231533010,"payoutPct":5,"product":"Personal Loan","ref":"Akash patil","sourceLoginId":1789495042566,"updatedAt":1790231532085},{"amount":500000,"connector":"Pawar","date":"2026-08-21","id":1789467271587,"name":"Anis Sayyad","payoutId":1789495042395,"payoutPct":2,"pct":"2","product":"Personal Loan","ref":"Pawar","updatedAt":1789496506096}],"payouts":[{"connector":"Trushal","createdAt":1793430284738,"custCommissionAmount":0,"custCommissionPct":0,"customer":"Rohan Kamble","date":"2026-10-31","disbAmount":1000000,"expected":10000,"id":1793430285578,"lender":"Trushal","pct":1,"received":10000,"ref":"Trushal","sourceDisbId":1793430285563,"status":"Clear","updatedAt":1793430395732},{"connector":"Ayush Kadam","createdAt":1789495041686,"custCommissionAmount":0,"custCommissionPct":0,"customer":"Kunal Ghodke","date":"2026-10-21","disbAmount":1000000,"expected":19000,"id":1789495042379,"lender":"IDFC","pct":1.9,"received":19000,"ref":"","sourceDisbId":1789467467188,"status":"Clear","updatedAt":1792662574038},{"connector":"Moneylight","createdAt":1792055772821,"custCommissionAmount":2900,"custCommissionPct":0.58,"customer":"Krushna Pawar","date":"2026-10-15","disbAmount":500000,"expected":3000,"id":1792055773339,"lender":"Kuntiram","pct":0.6,"received":3000,"ref":"Kuntiram","sourceDisbId":1792055772822,"status":"Clear","updatedAt":1792404238682},{"connector":"Moneylight","createdAt":1790581723774,"custCommissionAmount":0,"custCommissionPct":0,"customer":"Dimple Kumar","date":"2026-09-30","disbAmount":232000,"expected":4988,"id":1790581724270,"lender":"Kuntiram","pct":2.15,"received":4988,"ref":"2000 pending","sourceDisbId":1790581724598,"status":"Clear","updatedAt":1790760694676},{"connector":"Vaishu","createdAt":1789495041686,"custCommissionAmount":0,"custCommissionPct":0,"customer":"Santosh Pawal","date":"2026-08-10","disbAmount":5700000,"expected":57000,"id":1789495042531,"lender":"Aditya Birla","pct":1,"received":57000,"ref":"Vaishu","sourceDisbId":1789467354351,"status":"Clear","updatedAt":1790232956558},{"connector":"Pawar","createdAt":1789495041686,"custCommissionAmount":0,"custCommissionPct":0,"customer":"Anis Sayyad","date":"2026-08-21","disbAmount":500000,"expected":10000,"id":1789495042395,"lender":"Increde","pct":2,"received":10000,"ref":"Pawar","sourceDisbId":1789467271587,"status":"Clear","updatedAt":1790232834110},{"connector":"Moneylight","createdAt":1790231532085,"custCommissionAmount":0,"custCommissionPct":0,"customer":"Govind Kumar","date":"2026-09-24","disbAmount":100000,"expected":5000,"id":1790231533010,"lender":"Akash patil","pct":5,"received":0,"ref":"Akash patil","sourceDisbId":1790231532888,"status":"Pending","updatedAt":1790231532085},{"connector":"Moneylight","createdAt":1789495041686,"custCommissionAmount":0,"custCommissionPct":0,"customer":"Sayli Lagad","date":"2026-09-16","disbAmount":30000,"expected":690,"id":1789495041791,"lender":"Kuntiram","pct":2.3,"received":690,"ref":"Kuntiram","sourceDisbId":1789408603269,"status":"Clear","updatedAt":1789794972444}],"deleted":{"leads":{"1789401777383":1792057444207},"logins":{"1789024329562":1791882329332,"1789465899535":1791882382194,"1789732082176":1791882334074,"1789732090995":1791882307070,"1791184841104":1791882297648,"1791202483197":1791882322186,"1791618161498":1791882293133},"disb":{"1792136624592":1792213785736},"payouts":{"1792136624626":1792561739016}}}</script><script>
 /* ===== Statement analysis engine (pure functions — no DOM, no network) =====
    Input : array of text items {str,x,w,y,page} extracted from a PDF (or OCR)
    Output: {transactions, meta, warnings, summary...}
@@ -1230,7 +1283,7 @@ async function extractPdfItems(pdfjsLib, data, password, onProgress){
 const KEY='moneylight_crm_v1';
 const TRASH_KEY=KEY+'_trash';
 const PREMIG_KEY=KEY+'_premigration_backup';
-const COLLECTIONS=['leads','logins','disb','payouts'];
+const COLLECTIONS=['leads','logins','disb','payouts','connectors'];
 const PAGE_SIZE=50;
 const IDLE_MINUTES=60;                 // auto-logout after this much inactivity
 const CLEAR_LOCAL_CACHE_ON_LOGOUT=true; // only clears when everything is already safe in Firebase
@@ -1281,6 +1334,7 @@ function normalizeDb(value){
       connector:normalizeConnectorName(x.connector),
       custCommissionPct:Number(x.custCommissionPct||0),
       custCommissionAmount:Number(x.custCommissionAmount||0)})):[],
+    connectors:Array.isArray(src.connectors)?src.connectors.filter(x=>x&&typeof x==='object'&&x.id!=null):[],
     deleted:{}
   };
   COLLECTIONS.forEach(c=>{clean.deleted[c]=(del[c]&&typeof del[c]==='object')?{...del[c]}:{};});
@@ -1553,6 +1607,7 @@ function autoCreateOrUpdatePayoutFromDisb(disb,force){
   db.payouts.push(payout); disb.payoutId=payout.id; return payout;
 }
 function autoSyncPipeline(){
+  reconcileFiles();
   db.leads.forEach(x=>{ if(x.status==='Login') autoCreateOrUpdateLoginFromLead(x); });
   db.logins.forEach(x=>{ if(x.status==='Disbursed') autoCreateOrUpdateDisbFromLogin(x); });
   db.disb.forEach(x=>autoCreateOrUpdatePayoutFromDisb(x));
@@ -1575,8 +1630,109 @@ function setLoginStatus(login,val){
 }
 // What a record looks like after plain normalisation (no migration) — used to decide whether Firebase already has it
 function compareForm(col,x){
+  if(col==='connectors') return x;
   if(col==='payouts') return {...x,connector:normalizeConnectorName(x.connector),custCommissionPct:Number(x.custCommissionPct||0),custCommissionAmount:Number(x.custCommissionAmount||0)};
   return {...x,connector:x.connector||'',payoutPct:Number(x.payoutPct||0)};
+}
+
+
+/* =====================================================================
+   Central file model + automatic status engine
+   One file = lead + its linked login + its linked disbursement (all linked by id).
+   Changing the status updates those same records — nothing is copied or re-entered.
+   ===================================================================== */
+const FSTAT=['Lead','Login','Approved','Rejected','Disbursed','Pending'];
+const cKey=n=>String(n||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function loginOfLead(l){ return (l.loginId&&db.logins.find(x=>String(x.id)===String(l.loginId)))||findBySource(db.logins,'sourceLeadId',l.id)||null; }
+function disbOfLogin(g){ return g?((g.disbId&&db.disb.find(d=>String(d.id)===String(g.disbId)))||findBySource(db.disb,'sourceLoginId',g.id)||null):null; }
+function fileStatus(f){
+  if(f.login){ const s=canonStatus(f.login.status); return FSTAT.includes(s)?s:'Login'; }
+  if(f.lead) return ({'New':'Lead','Follow-up':'Pending',Login:'Login',Approved:'Approved',Rejected:'Rejected',Converted:'Disbursed'})[canonStatus(f.lead.status)]||'Lead';
+  return 'Disbursed';
+}
+function allFiles(){
+  const F=[],uL=new Set(),uD=new Set();
+  const lById=new Map(db.logins.map(x=>[String(x.id),x])), lBySrc=new Map(); db.logins.forEach(x=>{ if(x.sourceLeadId!=null&&!lBySrc.has(String(x.sourceLeadId))) lBySrc.set(String(x.sourceLeadId),x); });
+  const dById=new Map(db.disb.map(x=>[String(x.id),x])), dBySrc=new Map(); db.disb.forEach(x=>{ if(x.sourceLoginId!=null&&!dBySrc.has(String(x.sourceLoginId))) dBySrc.set(String(x.sourceLoginId),x); });
+  const loginOfLead=l=>(l.loginId!=null&&lById.get(String(l.loginId)))||lBySrc.get(String(l.id))||null;
+  const disbOfLogin=g=>g?((g.disbId!=null&&dById.get(String(g.disbId)))||dBySrc.get(String(g.id))||null):null;
+  db.leads.forEach(l=>{ const g=loginOfLead(l),d=disbOfLogin(g); if(g)uL.add(String(g.id)); if(d)uD.add(String(d.id)); F.push({key:'L'+l.id,lead:l,login:g,disb:d}); });
+  db.logins.forEach(g=>{ if(uL.has(String(g.id)))return; const d=disbOfLogin(g); if(d)uD.add(String(d.id)); F.push({key:'G'+g.id,login:g,disb:d}); });
+  db.disb.forEach(d=>{ if(!uD.has(String(d.id))) F.push({key:'D'+d.id,disb:d}); });
+  return F.map(f=>{
+    const a=f.lead||{},b=f.login||{},c=f.disb||{}, pick=k=>a[k]||b[k]||c[k]||'';
+    f.name=pick('name'); f.mobile=a.mobile||''; f.product=pick('product'); f.connector=pick('connector');
+    f.amount=Number(b.amount||a.amount||c.amount||0); f.bank=b.lender||b.banker||c.ref||'';
+    f.status=fileStatus(f);
+    f.reason=b.rejectReason||a.rejectReason||'';
+    f.dAmt=f.disb?Number(f.disb.amount||0):0;
+    const sd=b.statusDates||{};
+    f.date=(f.status==='Disbursed'&&(c.date||sd.disbursed))||(f.status==='Approved'&&sd.approved)||(f.status==='Rejected'&&sd.rejected)||b.date||c.date||tsToIso(a.createdAt)||a.date||'';
+    return f;
+  });
+}
+/* ONE place where a file's status changes */
+function setFileStatus(key,val){
+  const f=allFiles().find(x=>x.key===key); if(!f){ toast('That file no longer exists.','warn'); render(); return; }
+  if(!FSTAT.includes(val)||f.status===val){ render(); return; }
+  const today=todayISO(), nm=f.name||'this file';
+  let reason='',dAmt=0;
+  if(!f.login && !f.lead){ toast('This is a standalone disbursement record. Edit it from the Disbursement page.','warn'); render(); return; }
+  if(val==='Rejected'){ const r=prompt('Rejection reason for '+nm+':',f.reason||''); if(r===null){ render(); return; } reason=r.trim(); }
+  if(val==='Disbursed'){ const a=prompt('Disbursed amount (₹) for '+nm+':',String(f.dAmt||f.amount||'')); if(a===null){ render(); return; } dAmt=parseCurrencyNum(a)||f.dAmt||f.amount||0; }
+  let login=f.login;
+  if(!login && ['Login','Approved','Rejected','Disbursed'].includes(val)) login=autoCreateOrUpdateLoginFromLead(f.lead,true);
+  if(login){
+    login.statusDates=login.statusDates&&typeof login.statusDates==='object'?login.statusDates:{};
+    if(val==='Login'){ login.statusDates.login=today; login.date=login.date||today; }
+    setLoginStatus(login,val==='Lead'?'Pending':val);
+    if(canonStatus(login.status)!==(val==='Lead'?'Pending':val)){ login.status=val==='Lead'?'Pending':val; }
+    login.updatedAt=Date.now();
+    if(val==='Rejected'){ login.rejectReason=reason; }
+    if(val==='Disbursed'){
+      const d=disbOfLogin(login)||autoCreateOrUpdateDisbFromLogin(login,true);
+      if(d){ d.amount=dAmt; d.date=today; d.updatedAt=Date.now(); const p=payoutOfDisb(d); if(p&&!Number(p.received||0)){ p.disbAmount=dAmt; p.expected=dAmt*(Number(p.pct)||0)/100; p.updatedAt=Date.now(); } }
+    }
+  }
+  if(f.lead){
+    f.lead.status=({Lead:'New',Pending:'Follow-up',Login:'Login',Approved:'Approved',Rejected:'Rejected',Disbursed:'Converted'})[val]; f.lead.updatedAt=Date.now();
+    if(val==='Rejected') f.lead.rejectReason=reason;
+  }
+  if(save()){
+    toast(nm+' → '+val+(val==='Rejected'&&!reason?' (add a reason)':''),'ok');
+    if(val==='Rejected'&&!reason) toast('Rejection reason is empty — type it in the Rejected list.','warn');
+  }
+}
+/* keeps the lead mirror in line with its login, and moves leads that were set to Approved/Rejected into Pipeline automatically */
+function reconcileFiles(){
+  db.leads.forEach(x=>{
+    const s=canonStatus(x.status);
+    if(['Login','Approved','Rejected'].includes(s)){
+      const had=!!loginOfLead(x); const lg=autoCreateOrUpdateLoginFromLead(x);
+      if(lg&&!had&&s!=='Login'){ lg.status=s; lg.statusDates={[s.toLowerCase()]:todayISO()}; lg.rejectReason=s==='Rejected'?(x.rejectReason||''):''; }
+    }
+  });
+  db.leads.forEach(l=>{
+    const g=loginOfLead(l); if(!g) return;
+    const m=({Login:'Login','Under Process':'Login',Approved:'Approved',Rejected:'Rejected',Disbursed:'Converted',Pending:'Follow-up'})[canonStatus(g.status)];
+    if(m&&l.status!==m){ l.status=m; l.updatedAt=Date.now(); }
+    if(canonStatus(g.status)==='Rejected'){
+      if(g.rejectReason&&l.rejectReason!==g.rejectReason){ l.rejectReason=g.rejectReason; l.updatedAt=Date.now(); }
+      else if(!g.rejectReason&&l.rejectReason){ g.rejectReason=l.rejectReason; g.updatedAt=Date.now(); }
+    }
+  });
+}
+function updateLeadStatus(id,val){ setFileStatus('L'+id,val); }
+function updateLoginStatus(id,val){
+  const g=db.logins.find(x=>x.id===id); if(!g) return;
+  if(val==='Under Process'){ setLoginStatus(g,val); save(); return; }
+  const lead=db.leads.find(l=>(loginOfLead(l)||{}).id===g.id);
+  setFileStatus(lead?'L'+lead.id:'G'+g.id,val);
+}
+function statusSelect(f){
+  const opts=(f.lead&&!f.login)?FSTAT:FSTAT.filter(x=>x!=='Lead');
+  if(!f.lead&&!f.login) return `<span class="badge" title="Standalone disbursement record — edit it on the Disbursement page">Disbursed</span>`;
+  return `<select aria-label="Status for ${escapeHtml(f.name||'file')}" onchange="setFileStatus('${f.key}',this.value)" style="padding:3px;font-size:11px">${opts.map(o=>`<option ${f.status===o?'selected':''}>${o}</option>`).join('')}</select>`;
 }
 
 /* =====================================================================
@@ -1678,7 +1834,7 @@ function openForm(type,editId=null,opts={}){
         <label>Connector Payout (%)<input id="f_payoutPct" type="number" min="0" max="100" step="0.01" value="${editData&&editData.payoutPct!=null?editData.payoutPct:''}" placeholder="e.g. 1.5"></label>
         <label>Login Date<input id="f4" type="text" inputmode="numeric" class="date-ddmm" placeholder="DD/MM/YYYY" maxlength="10" value="${editData&&editData.date?isoToDdmmyyyy(editData.date):isoToDdmmyyyy(todayISO())}"></label>
         <label>Status
-          <select id="f5" onchange="toggleRejectField()">${['Login','Under Process','Approved','Rejected','Disbursed'].map(s=>`<option ${st===s?'selected':''}>${s}</option>`).join('')}</select>
+          <select id="f5" onchange="toggleRejectField()">${['Login','Under Process','Approved','Rejected','Disbursed','Pending'].map(s=>`<option ${st===s?'selected':''}>${s}</option>`).join('')}</select>
         </label>
         <label>Login ID <span class="hint">(bank file / application number)</span><input id="f6" value="${v('lid')}" maxlength="60"></label>
         <label class="full" id="rejectWrap" style="${st==='Rejected'?'':'display:none'}">Rejection Reason <span class="hint">(why the bank rejected this file)</span>
@@ -1750,9 +1906,11 @@ async function saveLead(editId){
   const data={name,mobile,prof:$('f_prof').value.trim(),inc,product:$('f3').value,amount,cibil:cibilRaw,ref:$('f_ref').value.trim(),
     connector:$('f_connector')?.value.trim()||'',payoutPct:readPct('f_payoutPct'),status:$('f5').value,date:dateIso,note:$('f7').value.trim(),
     rejectReason:$('f_rejectReason').value.trim(),approvalNote:$('f_approvalNote').value.trim()};
-  let lead;
-  if(editId){ lead=db.leads.find(x=>x.id===editId); if(!lead) return formError('Lead not found. Please refresh and try again.'); Object.assign(lead,data,{updatedAt:Date.now()}); }
+  let lead,prevSt=null;
+  if(editId){ lead=db.leads.find(x=>x.id===editId); if(!lead) return formError('Lead not found. Please refresh and try again.'); prevSt=lead.status; Object.assign(lead,data,{updatedAt:Date.now()}); }
   else{ lead={id:newId(),createdAt:Date.now(),updatedAt:Date.now(),...data}; db.leads.push(lead); }
+  if(editId&&prevSt!==data.status){ const lg=loginOfLead(lead); const m=({'New':'Pending','Follow-up':'Pending',Login:'Login',Approved:'Approved',Rejected:'Rejected',Converted:'Disbursed'})[data.status]; if(lg&&m&&canonStatus(lg.status)!==m&&!(m==='Login'&&canonStatus(lg.status)==='Under Process')) setLoginStatus(lg,m); }
+  if(editId){ const lg=loginOfLead(lead); if(lg&&data.status==='Rejected'&&data.rejectReason){ lg.rejectReason=data.rejectReason; lg.updatedAt=Date.now(); } }
   if(data.status==='Login') autoCreateOrUpdateLoginFromLead(lead);
   if(data.status==='Rejected' && !data.rejectReason) toast('Tip: add a rejection reason so it shows on the dashboard.','warn');
   if(save()){ closeModal(); toast(editId?'Lead updated':'Lead saved','ok'); }
@@ -1816,19 +1974,6 @@ function savePayout(editId){
 function payoutStatusBadge(s){ const c=s==='Clear'?'status-clear':s==='Partial'?'status-partial':'status-pending'; return `<span class="badge ${c}">${escapeHtml(s||'Pending')}</span>`; }
 
 /* ---------- Status changes from tables ---------- */
-function updateLeadStatus(id,val){
-  const x=db.leads.find(item=>item.id===id); if(!x) return;
-  x.status=val; x.updatedAt=Date.now();
-  if(val==='Login') autoCreateOrUpdateLoginFromLead(x);
-  save();
-  if(val==='Rejected' && !x.rejectReason){ toast('Add a rejection reason for this lead.','warn'); openForm('lead',id,{focus:'f_rejectReason'}); }
-}
-function updateLoginStatus(id,val){
-  const x=db.logins.find(item=>item.id===id); if(!x) return;
-  setLoginStatus(x,val);
-  save();
-  if(val==='Rejected' && !x.rejectReason){ toast('Add the rejection reason for this login.','warn'); openForm('login',id,{focus:'f_reject'}); }
-}
 function quickSetReason(id,val){
   const x=db.logins.find(item=>item.id===id); if(!x) return;
   x.rejectReason=String(val||'').trim(); x.updatedAt=Date.now(); save(); toast('Rejection reason saved','ok');
@@ -1982,7 +2127,9 @@ function fillProductFilter(){
 function renderLeads(){
   fillProductFilter();
   const q=($('search')?.value||'').toLowerCase().trim(), sf=$('statusFilter')?.value||'', pf=$('productFilter')?.value||'';
-  const list=db.leads.filter(x=>(!q||[x.name,x.mobile,x.product,x.ref,x.prof,x.connector,x.rejectReason].join(' ').toLowerCase().includes(q))&&(!sf||x.status===sf)&&(!pf||x.product===pf))
+  const effOf=new Map(allFiles().filter(f=>f.lead).map(f=>[String(f.lead.id),f.status]));
+  const eff=x=>effOf.get(String(x.id))||'Lead';
+  const list=db.leads.filter(x=>(!q||[x.name,x.mobile,x.product,x.ref,x.prof,x.connector,x.rejectReason].join(' ').toLowerCase().includes(q))&&(sf==='ALL'||(sf?eff(x)===sf:['Lead','Pending'].includes(eff(x))))&&(!pf||x.product===pf))
     .sort((a,b)=>ts(b)-ts(a));
   const info=slicePage('leads',list);
   $('leadTable').innerHTML=info.rows.map(x=>`
@@ -1995,17 +2142,17 @@ function renderLeads(){
     <td><b>${escapeHtml(x.cibil||'N/A')}</b></td>
     <td>${escapeHtml(x.ref||'-')}</td>
     <td>
-      <select aria-label="Status for ${escapeHtml(x.name||'lead')}" onchange="updateLeadStatus(${Number(x.id)},this.value)" style="padding:3px;font-size:11px;">
-        ${['New','Follow-up','Login','Approved','Rejected','Converted'].map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}
+      <select aria-label="Status for ${escapeHtml(x.name||'lead')}" onchange="setFileStatus('L${Number(x.id)}',this.value)" style="padding:3px;font-size:11px;">
+        ${(loginOfLead(x)?FSTAT.filter(z=>z!=='Lead'):FSTAT).map(s=>`<option ${eff(x)===s?'selected':''}>${s}</option>`).join('')}
       </select>
-      ${x.status==='Rejected'?`<small style="display:block;color:var(--bad);margin-top:3px">${escapeHtml(x.rejectReason||'Reason not added')}</small>`:''}
+      ${eff(x)==='Rejected'?`<small style="display:block;color:var(--bad);margin-top:3px">${escapeHtml(x.rejectReason||'Reason not added')}</small>`:''}
     </td>
     <td>${formatDDMMYY(x.date)}</td>
     <td style="white-space:nowrap">
       <button class="btn light btn-sm" onclick="openForm('lead',${Number(x.id)})">Edit</button>
       <button class="btn red btn-sm" onclick="removeLead(${Number(x.id)})">Delete</button>
     </td>
-  </tr>`).join('')||`<tr><td colspan="10" class="empty">${db.leads.length?'No leads match these filters.':'No leads yet — click “+ New Lead” to add the first one.'}</td></tr>`;
+  </tr>`).join('')||`<tr><td colspan="10" class="empty">${db.leads.length?'No active leads match these filters (moved files are under “All files”).':'No leads yet — click “+ New Lead” to add the first one.'}</td></tr>`;
   renderPager('leadPager','leads',info);
 }
 
@@ -2016,7 +2163,8 @@ const PIPELINE_STAGES=[
   {key:'Under Process',label:'⏳ Under Process',color:'var(--accent)'},
   {key:'Approved',label:'✅ Approved',color:'var(--good)'},
   {key:'Rejected',label:'❌ Rejected',color:'var(--bad)'},
-  {key:'Disbursed',label:'💰 Disbursed',color:'#2563eb'}
+  {key:'Disbursed',label:'💰 Disbursed',color:'#2563eb'},
+  {key:'Pending',label:'⏸ Pending',color:'#a16207'}
 ];
 /* Disbursement records with no login in 'Disbursed' stage — now also shown in Pipeline > Disbursed so both screens agree */
 function disbWithoutDisbursedLogin(){
@@ -2037,7 +2185,7 @@ function quickMoveLeadToLogin(id){
 function renderPipelineBoard(){
   const boardEl=$('pipelineBoard'), tabsEl=$('pipelineTabs'), statsEl=$('pipelineStats'); if(!boardEl) return;
   const q=($('pipeSearch')?.value||'').toLowerCase().trim();
-  const groups={lead:db.leads.filter(x=>!['Approved','Rejected','Converted','Login'].includes(canonStatus(x.status)))};
+  const groups={lead:db.leads.filter(x=>!['Approved','Rejected','Converted','Login'].includes(canonStatus(x.status))&&!loginOfLead(x))};
   PIPELINE_STAGES.forEach(s=>{ if(s.key!=='lead') groups[s.key]=db.logins.filter(x=>canonStatus(x.status)===s.key); });
   groups['Disbursed']=groups['Disbursed'].concat(disbWithoutDisbursedLogin());
   tabsEl.innerHTML=PIPELINE_STAGES.map(stage=>{
@@ -2065,7 +2213,7 @@ function renderPipelineBoard(){
       <td>${formatDDMMYY(x.date)}</td>
       <td>${rej?`<input aria-label="Rejection reason for ${escapeHtml(x.name||'')}" value="${escapeHtml(x.rejectReason||'')}" placeholder="Add rejection reason" maxlength="300" onchange="quickSetReason(${Number(x.id)},this.value)" style="min-width:190px;padding:5px;font-size:12px">`:escapeHtml(x.lid||'-')}</td>
       <td><select aria-label="Stage for ${escapeHtml(x.name||'login')}" onchange="updateLoginStatus(${Number(x.id)},this.value)" style="padding:3px;font-size:11px;">
-        ${['Login','Under Process','Approved','Rejected','Disbursed'].map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
+        ${['Login','Under Process','Approved','Rejected','Disbursed','Pending'].map(s=>`<option ${x.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
       <td style="white-space:nowrap"><button class="btn light btn-sm" onclick="openForm('login',${Number(x.id)})">Edit</button><button class="btn red btn-sm" onclick="removeLogin(${Number(x.id)})">Delete</button></td></tr>`).join('')||`<tr><td colspan="8" class="empty">No logins at this stage</td></tr>`;
   }
   boardEl.innerHTML=`<div class="table"><table><thead><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody></table></div>`;
@@ -2207,11 +2355,203 @@ function renderReports(){
 }
 
 /* ---------- Master render: only the visible page is rebuilt ---------- */
-const RENDERERS={home:renderHome,monthly:()=>renderMonthly(),leads:renderLeads,cibil:populateCibilDropdown,pipeline:renderPipelineBoard,disb:renderDisb,payout:renderPayoutBoard,nurture:renderNurture,follow:renderFollow,reports:renderReports};
+const RENDERERS={home:renderHome,monthly:()=>renderMonthly(),leads:renderLeads,cibil:populateCibilDropdown,pipeline:renderPipelineBoard,connectors:renderConnectors,disb:renderDisb,payout:renderPayoutBoard,nurture:renderNurture,follow:renderFollow,reports:renderReports};
+
+/* =====================================================================
+   Connector management — every connector sees only its own files
+   ===================================================================== */
+const CN={sel:null,tab:'Overview',sort:'new',csort:'az',sideOpen:true,sideQ:'',sideMenu:null,q:'',m:'',y:'',lt:'',bank:'',st:'',open:{},menu:null,jump:''};
+function connDefs(){
+  const defs=[{id:'__fin',name:'Moneylight Finance',kind:'business',keys:new Set(['','moneylightfinance','moneylight'])},
+              {id:'__kun',name:'Moneylight Kuntiram',kind:'business',keys:new Set(['kuntiram','moneylightkuntiram'])}];
+  db.connectors.forEach(p=>defs.push({id:String(p.id),name:p.name||'(no name)',kind:'profile',profile:p,keys:new Set([cKey(p.name),...String(p.aliases||'').split(',').map(cKey).filter(Boolean)])}));
+  const files=allFiles();
+  files.forEach(f=>{ const k=cKey(f.connector); if(!defs.some(d=>d.keys.has(k))) defs.push({id:'n:'+k,name:f.connector,kind:'detected',keys:new Set([k])}); });
+  defs.forEach(d=>d.files=files.filter(f=>d.keys.has(cKey(f.connector))));
+  return defs;
+}
+function cStats(fs){
+  const c=s=>fs.filter(f=>f.status===s).length, sum=a=>a.reduce((t,f)=>t+Number(f.amount||0),0), dis=fs.filter(f=>f.status==='Disbursed');
+  return {total:fs.length,lead:c('Lead'),login:c('Login'),approved:c('Approved'),disbursed:dis.length,rejected:c('Rejected'),pending:c('Pending'),
+    business:sum(fs.filter(f=>f.status==='Approved'||f.status==='Disbursed')),dAmt:dis.reduce((t,f)=>t+(f.dAmt||f.amount),0),conv:fs.length?dis.length/fs.length*100:0};
+}
+function cnFilter(fs){
+  return fs.filter(f=>(!CN.y||(f.date||'').slice(0,4)===CN.y)&&(!CN.m||(f.date||'').slice(5,7)===CN.m)&&(!CN.lt||f.product===CN.lt)&&(!CN.bank||f.bank===CN.bank)&&(!CN.st||f.status===CN.st));
+}
+function cnOpen(id,jump){ CN.sel=id; CN.tab=jump==='cnFiles'?'All':jump==='cnPerf'?'Reports':'Overview'; CN.q=''; CN.m=CN.y=CN.lt=CN.bank=CN.st=''; CN.menu=null; CN.jump=jump||''; renderConnectors(); }
+function cnBack(){ CN.sel=null; CN.menu=null; renderConnectors(); }
+function cnToggle(id){ CN.open[id]=!CN.open[id]; renderConnectors(); }
+function cnMenu(id,ev){ ev.stopPropagation(); CN.menu=CN.menu===id?null:id; renderConnectors(); }
+document.addEventListener('click',()=>{ if(CN.menu){ CN.menu=null; if($('connectors')&&$('connectors').classList.contains('active')) renderConnectors(); } });
+function cnSet(k,v){ CN[k]=v; renderConnectors(); }
+function cnForm(id){
+  let p={};
+  if(id){
+    const d=connDefs().find(x=>x.id===id);
+    if(!d) return; if(d.kind==='business'){ toast('This is a built-in business profile and cannot be edited.','warn'); return; }
+    p=d.kind==='profile'?d.profile:{name:d.name};
+  }
+  const v=k=>escapeHtml(p[k]||'');
+  $('modalTitle').textContent=(id&&p.id)?'✏️ Edit Connector':'🤝 Add Connector';
+  $('formArea').innerHTML=`<div class="form">
+    <label>Connector Name *<input id="cn_name" value="${v('name')}" maxlength="80"></label>
+    <label>Mobile Number<input id="cn_mobile" inputmode="tel" value="${v('mobile')}" maxlength="20"></label>
+    <label>Email Address<input id="cn_email" type="email" value="${v('email')}" maxlength="120"></label>
+    <label>Company / Business Name<input id="cn_company" value="${v('company')}" maxlength="120"></label>
+    <label class="full">Address<input id="cn_address" value="${v('address')}" maxlength="250"></label>
+    <label class="full">Other spellings used in files <span class="hint">(optional, comma separated — e.g. Viashu, Vishu)</span><input id="cn_aliases" value="${v('aliases')}" maxlength="200"></label>
+    <label class="full">Notes<textarea id="cn_notes" rows="2">${v('notes')}</textarea></label>
+    <label>Date Added<input id="cn_date" value="${isoToDdmmyyyy(p.dateAdded||todayISO())}" class="date-ddmm" placeholder="DD/MM/YYYY" maxlength="10"></label>
+  </div><div class="field-error" id="formError" role="alert"></div><br>
+  <button class="btn green" style="width:100%" onclick="cnSave('${(id&&p.id)?p.id:''}')">${(id&&p.id)?'Update Connector':'Save Connector'}</button>`;
+  $('modal').classList.add('show'); $('cn_name').focus();
+}
+function cnSave(editId){
+  const name=$('cn_name').value.trim(); if(!name) return formError('Connector name is required.');
+  const k=cKey(name); if(!k) return formError('Please use letters or numbers in the name.');
+  if(['moneylightfinance','moneylightkuntiram','kuntiram','moneylight'].includes(k)) return formError('That name is a built-in business profile.');
+  if(db.connectors.some(x=>String(x.id)!==String(editId)&&cKey(x.name)===k)) return formError('A connector with this name already exists.');
+  const dt=ddmmyyyyToIso($('cn_date').value.trim())||todayISO();
+  const data={name,mobile:$('cn_mobile').value.trim(),email:$('cn_email').value.trim(),company:$('cn_company').value.trim(),address:$('cn_address').value.trim(),
+    aliases:$('cn_aliases').value.trim(),notes:$('cn_notes').value.trim(),dateAdded:dt};
+  if(editId){
+    const p=db.connectors.find(x=>String(x.id)===String(editId)); if(!p) return formError('Connector not found.');
+    const oldK=cKey(p.name);
+    if(oldK!==k){ [db.leads,db.logins,db.disb,db.payouts].forEach(arr=>arr.forEach(r=>{ if(cKey(r.connector)===oldK){ r.connector=name; r.updatedAt=Date.now(); } })); }
+    Object.assign(p,data,{updatedAt:Date.now()});
+  }else{
+    const old=db.connectors.find(x=>cKey(x.name)===k); if(old) return formError('A connector with this name already exists.');
+    db.connectors.push({id:newId(),createdAt:Date.now(),updatedAt:Date.now(),...data});
+  }
+  if(save()){ closeModal(); toast('Connector saved','ok'); }
+}
+async function cnDelete(id){
+  const d=connDefs().find(x=>x.id===id); if(!d) return;
+  if(d.kind!=='profile'){ toast(d.kind==='business'?'Built-in business profiles cannot be deleted.':'This name only comes from existing files. Nothing to delete — edit its files instead.','warn'); return; }
+  const ok=await confirmDialog({title:'Delete connector?',message:`Delete the profile of <b>${escapeHtml(d.name)}</b>? Its <b>${d.files.length}</b> file(s) are NOT deleted — they stay in the CRM and the name remains visible as a detected connector.`,okText:'Delete profile'});
+  if(!ok) return;
+  const item=deleteRecord('connectors',d.id); if(item&&save()){ if(CN.sel===id) CN.sel=null; toast('Connector profile deleted','ok'); }
+}
+function cnAddFile(id){ const d=connDefs().find(x=>x.id===id); const name=d?d.name:''; openForm('lead'); const e=$('f_connector'); if(e&&name!=='Moneylight Finance'&&name!=='Moneylight Kuntiram') e.value=name; else if(e&&name==='Moneylight Kuntiram') e.value='Kuntiram'; }
+function cnEditFile(key){
+  const f=allFiles().find(x=>x.key===key); if(!f) return;
+  if(f.lead) openForm('lead',f.lead.id); else if(f.login) openForm('login',f.login.id); else openForm('disb',f.disb.id);
+}
+
+const CN_TABS=[['Overview','📊 Overview'],['All','All Files'],['Lead','Leads'],['Login','Login'],['Approved','Approved'],['Disbursed','Disbursed'],['Rejected','Rejected'],['Pending','Pending'],['Reports','📑 Reports']];
+const CN_GRAD=['#0f766e,#134e4a','#2563eb,#1e40af','#d97706,#b45309','#7c3aed,#5b21b6','#db2777,#9d174d','#0891b2,#155e75'];
+const cnGrad=n=>CN_GRAD[[...String(n)].reduce((a,c)=>a+c.charCodeAt(0),0)%CN_GRAD.length];
+const cnIni=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
+const cnAv=(n,c)=>`<div class="cn-av ${c||''}" style="background:linear-gradient(135deg,${cnGrad(n)})">${escapeHtml(cnIni(n))}</div>`;
+const cnK=n=>n>=1e7?(n/1e7).toFixed(1)+'Cr':n>=1e5?(n/1e5).toFixed(1)+'L':n>=1e3?(n/1e3).toFixed(0)+'K':String(Math.round(n));
+const cnMlab=k=>MON_SHORT[+k.slice(5,7)-1]+" '"+k.slice(2,4);
+function cnMonths(fs){ return [...new Set(fs.map(f=>(f.date||'').slice(0,7)).filter(k=>/^\d{4}-\d{2}$/.test(k)))].sort().slice(-8); }
+function cnBars(labels,sets,fmt){
+  if(!labels.length) return '<div class="cn-empty">No data for this period yet</div>';
+  const W=480,H=190,p=36,mx=Math.max(1,...sets.flatMap(x=>x.v)),g=(W-p-8)/labels.length,bw=Math.min(26,(g-8)/sets.length);
+  let o=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img">`;
+  [0,.5,1].forEach(t=>{const y=H-24-(H-50)*t;o+=`<line x1="${p}" x2="${W-8}" y1="${y}" y2="${y}" stroke="#e7ecf4"/><text x="2" y="${y+3}" font-size="9" fill="#94a3b8">${fmt(mx*t)}</text>`;});
+  labels.forEach((l,i)=>{ sets.forEach((x,j)=>{const h=(H-50)*x.v[i]/mx,px=p+g*i+(g-bw*sets.length)/2+bw*j;o+=`<rect x="${px}" y="${H-24-h}" width="${bw}" height="${x.v[i]?Math.max(h,2):0}" rx="4" fill="${x.c}"><title>${x.n}: ${fmt(x.v[i])}</title></rect>`;});o+=`<text x="${p+g*i+g/2}" y="${H-8}" font-size="9" text-anchor="middle" fill="#64748b">${l}</text>`;});
+  return o+'</svg>'+(sets.length>1?`<div class="cn-legend">${sets.map(x=>`<span><i style="background:${x.c}"></i>${x.n}</span>`).join('')}</div>`:'');
+}
+function cnLine(labels,v,c){
+  if(!labels.length) return '<div class="cn-empty">No data for this period yet</div>';
+  const W=480,H=190,p=36,mx=Math.max(1,...v),sx=i=>p+(labels.length>1?i*(W-p-16)/(labels.length-1):(W-p)/2),sy=x=>H-26-(H-52)*x/mx;
+  const pts=v.map((x,i)=>sx(i)+','+sy(x)).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img">${[0,.5,1].map(t=>`<line x1="${p}" x2="${W-8}" y1="${sy(mx*t)}" y2="${sy(mx*t)}" stroke="#e7ecf4"/><text x="2" y="${sy(mx*t)+3}" font-size="9" fill="#94a3b8">${cnK(mx*t)}</text>`).join('')}
+  <polygon points="${sx(0)},${H-26} ${pts} ${sx(labels.length-1)},${H-26}" fill="${c}22"/><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>
+  ${v.map((x,i)=>`<circle cx="${sx(i)}" cy="${sy(x)}" r="4" fill="#fff" stroke="${c}" stroke-width="2"><title>${labels[i]}: ${money(x)}</title></circle><text x="${sx(i)}" y="${H-8}" font-size="9" text-anchor="middle" fill="#64748b">${labels[i]}</text>`).join('')}</svg>`;
+}
+function cnHBars(fs){
+  const m={}; fs.filter(f=>f.status==='Rejected').forEach(f=>{ const r=(f.reason||'No reason added').trim().toLowerCase(); m[r]=(m[r]||0)+1; });
+  const a=Object.entries(m).sort((x,y)=>y[1]-x[1]).slice(0,6); if(!a.length) return '<div class="cn-empty">No rejected files 🎉</div>';
+  const mx=a[0][1]; return a.map(([r,c])=>`<div class="cn-hb"><span title="${escapeHtml(r)}">${escapeHtml(r)}</span><div><i style="width:${c/mx*100}%"></i></div><b>${c}</b></div>`).join('');
+}
+const cnCmp=(a,b)=>((a.kind==='business'?0:1)-(b.kind==='business'?0:1))||String(a.name).trim().localeCompare(String(b.name).trim(),undefined,{sensitivity:'base',numeric:true});
+function cnSort(a){
+  const k=CN.sort; return a.sort((x,y)=>k==='old'?String(x.date).localeCompare(String(y.date)):k==='hi'?y.amount-x.amount:k==='lo'?x.amount-y.amount:k==='az'?String(x.name).localeCompare(String(y.name)):String(y.date).localeCompare(String(x.date)));
+}
+function cnSideOpen(id){ go('connectors'); cnOpen(id); }
+function cnSideMenu(id,e){ e.stopPropagation(); CN.sideMenu=CN.sideMenu===id?null:id; cnRenderSideList(); }
+function cnRenderSideList(){
+  const el=$('cnSideList'); if(!el) return; const q=(CN.sideQ||'').toLowerCase().trim();
+  const d=connDefs().filter(x=>!q||x.name.toLowerCase().includes(q)).sort(cnCmp);
+  $('cnSideCount').textContent=d.length;
+  el.innerHTML=d.slice(0,80).map(x=>{ const id=escapeHtml(x.id), dis=x.files.filter(f=>f.status==='Disbursed').length;
+    return `<div class="cn-si" onclick="cnSideOpen('${id}')"><span class="n" title="${escapeHtml(x.name)}">${escapeHtml(x.name)}</span>${dis?`<span class="cn-dot" title="${dis} disbursed"></span>`:''}<span class="cn-pill" title="Total files">${x.files.length}</span><span class="cn-dots" aria-label="Actions" onclick="cnSideMenu('${id}',event)">⋮</span></div>
+    ${CN.sideMenu===x.id?`<div class="cn-sa"><u onclick="cnSideOpen('${id}')">Open</u><u onclick="cnForm('${id}')">Edit</u><u onclick="cnDelete('${id}')">Delete</u></div>`:''}`; }).join('')||'<div class="cn-sa">No connectors found</div>';
+}
+function cnRenderSide(){
+  const b=$('cnSideBody'); if(!b) return; b.style.display=CN.sideOpen===false?'none':''; $('cnSideArrow').textContent=CN.sideOpen===false?'▸':'▾'; cnRenderSideList();
+}
+function cnCsv(d,fs){
+  const rows=[['Customer','Mobile','Loan type','Bank','Amount','Status','Date','Rejection reason','Disbursed amount']].concat(fs.map(f=>[f.name,f.mobile,f.product,f.bank,f.amount,f.status,f.date,f.reason,f.dAmt]));
+  downloadBlob(rows.map(r=>r.map(csvCell).join(',')).join('\n'),d.name.replace(/\W+/g,'_')+'_files.csv','text/csv;charset=utf-8');
+}
+function renderConnectors(){
+  const el=$('connectorsBody'); if(!el) return;
+  const defs=connDefs();
+  if(CN.sel){ const d=defs.find(x=>x.id===CN.sel); if(d) return renderConnDash(el,d); CN.sel=null; }
+  const q=CN.q.toLowerCase().trim(), all=cStats(allFiles());
+  const list=defs.filter(d=>!q||(d.name+' '+((d.profile&&[d.profile.mobile,d.profile.company,d.profile.email].join(' '))||'')).toLowerCase().includes(q))
+    .map(d=>({d,st:cStats(d.files)})).sort((a,b)=>CN.csort==='az'?cnCmp(a.d,b.d):CN.csort==='biz'?b.st.dAmt-a.st.dAmt:b.st.total-a.st.total);
+  const top=defs.map(d=>({n:d.name,v:cStats(d.files).business})).sort((a,b)=>b.v-a.v).slice(0,6);
+  const ic=[['Total Files',all.total,'📁','#134e4a,#0f766e'],['Disbursed',all.disbursed,'💰','#2563eb,#1e40af'],['Disbursement',money(all.dAmt),'🏦','#d97706,#b45309'],['Conversion',all.conv.toFixed(1)+'%','📈','#7c3aed,#5b21b6']];
+  el.innerHTML=`<div class="cn-stats">${ic.map(([l,v,i,g])=>`<div class="cn-stat" style="background:linear-gradient(135deg,${g})"><i>${i}</i><span>${l}</span><b>${v}</b></div>`).join('')}</div>
+  <div class="cn-chart" style="margin-bottom:14px"><h4>Connector-wise business (Approved + Disbursed)</h4>${cnBars(top.map(x=>x.n.slice(0,9)),[{n:'Business',c:'#0f766e',v:top.map(x=>x.v)}],cnK)}</div>
+  <div class="toolbar"><input aria-label="Search connectors" placeholder="🔎 Search connector (name / mobile / company)" value="${escapeHtml(CN.q)}" oninput="CN.q=this.value;clearTimeout(window.__cnT);window.__cnT=setTimeout(renderConnectors,250)" style="max-width:380px">
+    <select aria-label="Sort connectors" onchange="cnSet('csort',this.value)"><option value="files" ${CN.csort==='files'?'selected':''}>Sort: Most files</option><option value="biz" ${CN.csort==='biz'?'selected':''}>Sort: Disbursement</option><option value="az" ${CN.csort==='az'?'selected':''}>Sort: A–Z (default)</option></select><span class="badge">${list.length} shown</span></div>
+  <div class="cn-grid">`+(list.map(({d,st})=>{
+    const p=d.profile||{}, id=escapeHtml(d.id), kind=d.kind==='business'?'Business profile':d.kind==='profile'?'Connector':'From existing files';
+    return `<div class="cn-card"><div class="cn-top">${cnAv(d.name)}<div style="flex:1;min-width:0"><b>${escapeHtml(d.name)}</b><small>📞 ${escapeHtml(p.mobile||'No mobile')} · ${kind}</small></div>
+      <button class="btn light btn-sm" aria-label="Connector menu" aria-haspopup="true" onclick="cnMenu('${id}',event)">⋮</button></div>
+      ${CN.menu===d.id?`<div class="cn-menu" onclick="event.stopPropagation()">${[['Open Dashboard',`cnOpen('${id}')`],['View All Files',`cnOpen('${id}','cnFiles')`],['Edit Connector',`cnForm('${id}')`],['View Performance',`cnOpen('${id}','cnPerf')`],['Delete Connector',`cnDelete('${id}')`]].map(([t,fn])=>`<button style="${t.startsWith('Delete')?'color:var(--bad)':''}" onclick="${fn}">${t}</button>`).join('')}</div>`:''}
+      <div class="cn-mini"><div><b>${st.total}</b><span>Leads</span></div><div><b>${st.login}</b><span>Login</span></div><div><b style="color:var(--good)">${st.approved}</b><span>Approved</span></div><div><b style="color:#2563eb">${st.disbursed}</b><span>Disbursed</span></div><div><b style="color:var(--bad)">${st.rejected}</b><span>Rejected</span></div></div>
+      <div class="cn-biz"><div>Total business<br><b>${money(st.business)}</b></div><button class="btn" onclick="cnOpen('${id}')">View Dashboard →</button></div></div>`;}).join('')||'<div class="cn-empty" style="grid-column:1/-1">No connectors match. Use “+ Add Connector” to create one.</div>')+'</div>';
+}
+function renderConnDash(el,d){
+  const base=d.files, years=[...new Set(base.map(f=>(f.date||'').slice(0,4)).filter(Boolean))].sort().reverse();
+  const types=[...new Set(base.map(f=>f.product).filter(Boolean))].sort(), banks=[...new Set(base.map(f=>f.bank).filter(Boolean))].sort();
+  const fs=cnFilter(base), st=cStats(fs), p=d.profile||{}, id=escapeHtml(d.id);
+  const sel=(k,opts,all)=>`<select aria-label="${all}" onchange="cnSet('${k}',this.value)"><option value="">${all}</option>${opts.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return `<option value="${escapeHtml(v)}" ${CN[k]===v?'selected':''}>${escapeHtml(t)}</option>`;}).join('')}</select>`;
+  const cnt=k=>k==='All'?fs.length:fs.filter(f=>f.status===k).length;
+  const hero=`<div class="cn-hero">${cnAv(d.name)}<div style="flex:1;min-width:180px"><h2>${escapeHtml(d.name)}</h2><small>${[p.mobile&&'📞 '+p.mobile,p.email,p.company,p.address].filter(Boolean).map(escapeHtml).join(' · ')||'No profile details added yet'}</small></div>
+    <button class="btn light" onclick="cnBack()">← All connectors</button><button class="btn" style="background:#d97706" onclick="cnAddFile('${id}')">+ Add File</button>${d.kind!=='business'?`<button class="btn light" onclick="cnForm('${id}')">Edit</button>`:''}</div>`;
+  const tabs=`<div class="cn-tabs" role="tablist">${CN_TABS.map(([k,t])=>`<button class="cn-tab ${CN.tab===k?'on':''}" role="tab" aria-selected="${CN.tab===k}" onclick="cnSet('tab','${k}')">${t}${['Overview','Reports'].includes(k)?'':`<em>${cnCnt(cnt,k)}</em>`}</button>`).join('')}</div>`;
+  const filt=`<div class="toolbar">${sel('m',MON_SHORT.map((m,i)=>[pad2(i+1),m]),'All months')}${sel('y',years,'All years')}${sel('lt',types,'All loan types')}${sel('bank',banks,'All banks')}${sel('st',FSTAT,'All statuses')}<button class="btn light btn-sm" onclick="CN.m=CN.y=CN.lt=CN.bank=CN.st='';renderConnectors()">Clear</button></div>`;
+  let body='';
+  if(CN.tab==='Overview'){
+    const ms=cnMonths(fs), lab=ms.map(cnMlab), by=k=>fs.filter(f=>(f.date||'').slice(0,7)===k);
+    const ic=[['Total Leads',st.total,'👥','#134e4a,#0f766e'],['Total Login',st.login,'📥','#2563eb,#1e40af'],['Total Approved',st.approved,'✅','#16a34a,#166534'],['Total Disbursed',st.disbursed,'💰','#0891b2,#155e75'],['Total Rejected',st.rejected,'❌','#dc2626,#991b1b'],['Pending Files',st.pending,'⏸','#d97706,#b45309'],['Disbursement Amount',money(st.dAmt),'🏦','#7c3aed,#5b21b6'],['Conversion Rate',st.conv.toFixed(1)+'%','📈','#db2777,#9d174d']];
+    let cum=0; const growth=ms.map(k=>cum+=cStats(by(k)).business);
+    body=`<div class="cn-stats">${ic.map(([l,v,i,g])=>`<div class="cn-stat" style="background:linear-gradient(135deg,${g})"><i>${i}</i><span>${l}</span><b>${v}</b></div>`).join('')}</div>
+    <div class="cn-charts"><div class="cn-chart"><h4>Monthly Lead Performance</h4>${cnBars(lab,[{n:'Files received',c:'#0f766e',v:ms.map(k=>by(k).length)}],String)}</div>
+    <div class="cn-chart"><h4>Login vs Approval</h4>${cnBars(lab,[{n:'Logged in',c:'#0f766e',v:ms.map(k=>by(k).filter(f=>f.login).length)},{n:'Approved / Disbursed',c:'#9cc9c3',v:ms.map(k=>by(k).filter(f=>f.status==='Approved'||f.status==='Disbursed').length)}],String)}</div>
+    <div class="cn-chart"><h4>Disbursement Performance (₹)</h4>${cnBars(lab,[{n:'Disbursed',c:'#0f766e',v:ms.map(k=>cStats(by(k)).dAmt)}],cnK)}</div>
+    <div class="cn-chart"><h4>Rejection Analysis</h4>${cnHBars(fs)}</div></div>`;
+  }else if(CN.tab==='Reports'){
+    const ms=[...new Set(fs.map(f=>(f.date||'').slice(0,7)).filter(Boolean))].sort().reverse(), bk={}; fs.forEach(f=>{const b=f.bank||'—';(bk[b]=bk[b]||[]).push(f);});
+    const tr=(a,b)=>{const s=cStats(b);return `<tr><td>${a}</td><td>${s.total}</td><td>${s.login}</td><td>${s.approved}</td><td>${s.disbursed}</td><td>${s.rejected}</td><td>${s.pending}</td><td class="num-r">${money(s.dAmt)}</td><td>${s.conv.toFixed(1)}%</td></tr>`;};
+    const th='<thead><tr><th>Period</th><th>Files</th><th>Login</th><th>Approved</th><th>Disbursed</th><th>Rejected</th><th>Pending</th><th>Disbursed ₹</th><th>Conv.</th></tr></thead>';
+    body=`<div class="toolbar"><button class="btn" onclick="cnCsv(connDefs().find(x=>x.id===CN.sel),cnFilter(connDefs().find(x=>x.id===CN.sel).files))">⬇ Download CSV</button></div>
+    <h4>Month-wise</h4><div class="table"><table>${th}<tbody>${ms.map(k=>tr(cnMlab(k),fs.filter(f=>(f.date||'').slice(0,7)===k))).join('')||'<tr><td colspan="9" class="empty">No data</td></tr>'}</tbody></table></div>
+    <h4>Bank / lender-wise</h4><div class="table"><table>${th.replace('Period','Bank')}<tbody>${Object.keys(bk).map(b=>tr(escapeHtml(b),bk[b])).join('')||'<tr><td colspan="9" class="empty">No data</td></tr>'}</tbody></table></div>`;
+  }else{
+    const q=CN.q.toLowerCase().trim(), rows=cnSort((CN.tab==='All'?fs:fs.filter(f=>f.status===CN.tab)).filter(f=>!q||[f.name,f.mobile,f.product,f.bank,f.reason].join(' ').toLowerCase().includes(q)));
+    body=`<div class="toolbar"><input aria-label="Search files" placeholder="🔎 Search name, mobile, bank, reason" value="${escapeHtml(CN.q)}" oninput="CN.q=this.value;clearTimeout(window.__cnT);window.__cnT=setTimeout(renderConnectors,250)" style="max-width:340px">
+      <select aria-label="Sort files" onchange="cnSet('sort',this.value)">${[['new','Newest first'],['old','Oldest first'],['hi','Amount: high → low'],['lo','Amount: low → high'],['az','Name A–Z']].map(([v,t])=>`<option value="${v}" ${CN.sort===v?'selected':''}>${t}</option>`).join('')}</select><span class="badge">${rows.length} files</span></div>`+
+    (rows.map(f=>`<div class="cn-file">${cnAv(f.name||'?','sm')}<div class="m"><b>${escapeHtml(f.name||'-')}</b><small>${escapeHtml([f.mobile,f.product,f.bank].filter(Boolean).join(' · ')||'—')} · ${formatDDMMYY(f.date)||'no date'}</small>${f.status==='Rejected'?`<small style="display:block;color:var(--bad)">${escapeHtml(f.reason||'Reason not added')}</small>`:''}</div>
+      <div class="a">${money(f.amount)}${f.status==='Disbursed'&&f.dAmt?`<small style="display:block;color:var(--muted);font-weight:500">Disbursed ${money(f.dAmt)}</small>`:''}</div>${statusSelect(f)}<button class="btn light btn-sm" onclick="cnEditFile('${f.key}')">Edit</button></div>`).join('')||`<div class="cn-empty">No files here yet${CN.m||CN.y||CN.lt||CN.bank||CN.st?' for these filters':''}.</div>`);
+  }
+  el.innerHTML=hero+filt+tabs+body;
+}
+function cnCnt(cnt,k){ return cnt(k); }
+
 function render(){
   const t=$('today'); if(t) t.textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const active=document.querySelector('.page.active'); const id=active?active.id:'home';
   try{ (RENDERERS[id]||(()=>{}))(); }catch(e){ console.error('Render error on '+id+':',e); toast('Something went wrong drawing this page: '+e.message,'err'); }
+  try{ cnRenderSide(); }catch(e){ console.error('Sidebar render error:',e); }
 }
 
 /* =====================================================================
@@ -2896,7 +3236,7 @@ async function applyRestore(data){
 let idleTimer=null;
 function resetIdle(){ clearTimeout(idleTimer); if(!$('appMain').classList.contains('active')) return; idleTimer=setTimeout(()=>{ toast('Logged out after '+IDLE_MINUTES+' minutes of inactivity.','warn'); window.logout&&window.logout(); },IDLE_MINUTES*60000); }
 ['click','keydown','touchstart','mousemove'].forEach(ev=>document.addEventListener(ev,debounce(resetIdle,1000),{passive:true}));
-function onSignedOut(){ anClear(); clearTimeout(idleTimer); closeModal(); $('globalSearchInput').value=''; $('searchResultsPanel').style.display='none'; }
+function onSignedOut(){ try{ CN.sel=null; CN.menu=null; CN.q=''; }catch(e){} anClear(); clearTimeout(idleTimer); closeModal(); $('globalSearchInput').value=''; $('searchResultsPanel').style.display='none'; }
 function setSyncChip(state,text){ const c=$('syncChip'); if(!c) return; c.className='sync-chip '+(state||''); c.textContent=text; }
 function showMigrationNotice(){
   if(migrationCount>0){ const n=migrationCount; migrationCount=0; toast(`Rejection reasons moved out of Login ID for ${n} record(s). Originals are kept inside each record.`,'ok',{label:'Download safety copy',fn:downloadPremigration}); }
