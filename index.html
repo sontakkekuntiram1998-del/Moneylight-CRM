@@ -254,6 +254,11 @@ tr.flag td{background:#fff8eb}
 .pe-b{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700}.pe-Paid{background:#dcfce7;color:#166534}.pe-Partially{background:#fef3c7;color:#92400e}.pe-Pending{background:#e2e8f0;color:#334155}.pe-Overdue{background:#fee2e2;color:#991b1b}
 .pe-od{border-left:4px solid #dc2626!important}.pe-bar{height:7px;background:#e2e8f0;border-radius:6px;margin:6px 0}.pe-bar i{display:block;height:7px;border-radius:6px;background:#0f766e}
 .pe-acts{display:flex;gap:6px;flex-wrap:wrap}.pe-h{margin:18px 0 8px;font-size:15px}
+.pe-nm{cursor:pointer;color:#0f766e;border-bottom:1px dotted #0f766e}
+.pe-bell{position:relative;padding:8px 11px}.pe-bn{position:absolute;top:-6px;right:-6px;background:var(--bad);color:#fff;border-radius:20px;font-size:10px;font-weight:800;padding:1px 6px;min-width:18px;text-align:center}
+.pe-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-width:640px}.pe-cal>div{background:#fff;border:1px solid var(--line);border-radius:8px;min-height:78px;padding:4px;font-size:11px;overflow:hidden}.pe-cal .h{min-height:0;background:#f8fafc;text-align:center;font-weight:700;color:var(--muted)}.pe-cal .t{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.pe-home4{grid-template-columns:repeat(4,1fr)!important}@media (max-width:900px){.pe-home4{grid-template-columns:repeat(2,1fr)!important}}@media (max-width:480px){.pe-home4{grid-template-columns:1fr!important}}
+.pe-chip{display:block;border-radius:5px;padding:1px 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.pe-chip.p{background:#fee2e2;color:#991b1b}.pe-chip.r{background:#dcfce7;color:#166534}.pe-chip.e{background:#fef3c7;color:#92400e}.pe-chip.d{opacity:.55;text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -320,6 +325,7 @@ tr.flag td{background:#fff8eb}
   <div class="global-search-container">
     <input type="search" id="globalSearchInput" class="global-search-input" aria-label="Search entire CRM" placeholder="🔍 Search entire CRM (Name, Mobile, Bank, etc.)..." oninput="globalSearchDebounced()">
   </div>
+  <button class="btn light pe-bell" id="peBell" onclick="peBellGo()" aria-label="Payment notifications" title="Payment & EMI notifications">🔔<span id="peBellN" class="pe-bn" style="display:none">0</span></button>
   <span class="sync-chip ok" id="syncChip" role="status" aria-live="polite">Synced ✓</span>
   <button class="btn" onclick="openForm('lead')">+ New Lead</button>
 </div>
@@ -368,6 +374,7 @@ tr.flag td{background:#fff8eb}
   <div id="dashPayoutList"></div>
   <button class="btn light btn-sm" onclick="openPayoutPage()">Open Payout Tracker →</button>
 </div>
+<div class="panel" id="peHomeBox"></div>
 <div class="grid2 even">
   <div class="panel"><h3>❌ Rejected (leads &amp; logins)</h3><div id="dashRejected"></div></div>
   <div class="panel"><h3>✅ Approved Leads</h3><div id="dashApproved"></div></div>
@@ -1331,6 +1338,11 @@ function migrateLogin(x){
   return x;
 }
 let migrationCount=0;
+const _isNum=v=>typeof v==='number'&&isFinite(v);
+function fixPay(x){ if(x.id==='pe_meta'||x.kind==='meta') return x; const bad=!Array.isArray(x.history)||!_isNum(Number(x.amount))||(x.amount!==undefined&&typeof x.amount!=='number')||(x.history||[]).some&&Array.isArray(x.history)&&x.history.some(h=>!h||typeof h!=='object'||typeof h.amount!=='number'); if(!bad) return x;
+  return {...x,amount:Number(x.amount)||0,history:(Array.isArray(x.history)?x.history:[]).filter(h=>h&&typeof h==='object').map(h=>({...h,amount:Number(h.amount)||0}))}; }
+function fixEmi(x){ const bad=!Array.isArray(x.paid)||['amount','total','remaining'].some(k=>x[k]!==undefined&&typeof x[k]!=='number'); if(!bad) return x;
+  return {...x,amount:Number(x.amount)||0,total:Number(x.total)||0,remaining:Number(x.remaining)||0,paid:(Array.isArray(x.paid)?x.paid:[]).filter(h=>h&&typeof h==='object').map(h=>({...h,amount:Number(h.amount)||0}))}; }
 function normalizeDb(value){
   const src=(value && typeof value==='object')?value:{};
   const base=x=>({...x,connector:x.connector||'',payoutPct:Number(x.payoutPct||0)});
@@ -1345,8 +1357,8 @@ function normalizeDb(value){
       custCommissionPct:Number(x.custCommissionPct||0),
       custCommissionAmount:Number(x.custCommissionAmount||0)})):[],
     connectors:Array.isArray(src.connectors)?src.connectors.filter(x=>x&&typeof x==='object'&&x.id!=null):[],
-    payments:Array.isArray(src.payments)?src.payments.filter(x=>x&&typeof x==='object'&&x.id!=null):[],
-    emis:Array.isArray(src.emis)?src.emis.filter(x=>x&&typeof x==='object'&&x.id!=null):[],
+    payments:Array.isArray(src.payments)?src.payments.filter(x=>x&&typeof x==='object'&&x.id!=null).map(fixPay):[],
+    emis:Array.isArray(src.emis)?src.emis.filter(x=>x&&typeof x==='object'&&x.id!=null).map(fixEmi):[],
     deleted:{}
   };
   COLLECTIONS.forEach(c=>{clean.deleted[c]=(del[c]&&typeof del[c]==='object')?{...del[c]}:{};});
@@ -1482,7 +1494,7 @@ function togglePassword(inputId,btn){
 }
 
 /* ---------- Safe text-area/CSV helpers ---------- */
-function csvCell(v){ let s=String(v??''); if(/^[=+\-@\t\r]/.test(s)) s="'"+s; return '"'+s.replace(/"/g,'""')+'"'; }
+function csvCell(v){ if(typeof v==='number'&&isFinite(v)) return String(v); let s=String(v??''); if(/^[=+\-@\t\r]/.test(s)) s="'"+s; return '"'+s.replace(/"/g,'""')+'"'; }
 function downloadBlob(text,filename,type){
   const blob=new Blob([text],{type:type||'text/plain;charset=utf-8'});
   const url=URL.createObjectURL(blob); const a=document.createElement('a');
@@ -1791,7 +1803,7 @@ function openChangePassModal(){
   $('formArea').innerHTML=`<div class="form">${pw('curPass','Current Password')}${pw('newPass','New Password (min 8 characters)')}</div><br><button class="btn" style="width:100%" onclick="saveCredentials()">Update Password</button>`;
   $('modal').classList.add('show');
 }
-function closeModal(){ $('modal').classList.remove('show'); }
+function closeModal(){ $('modal').classList.remove('show'); try{ PE.acct=null; }catch(e){} }
 
 function openForm(type,editId=null,opts={}){
   let editData=null;
@@ -2376,140 +2388,245 @@ const RENDERERS={home:renderHome,monthly:()=>renderMonthly(),leads:renderLeads,c
    (browser storage when offline, Firebase when online). Payments keep a history
    of transactions; the paid / remaining amounts are always calculated from it.
    ===================================================================== */
-const PE={tab:'Dashboard',q:'',f:''};
-const PE_TABS=[['Dashboard','📊 Dashboard'],['Pay','To Pay'],['Receive','To Receive'],['PendPay','Pending Payments'],['PendRecv','Pending Receivables'],['EMI','EMIs'],['Overdue','Overdue'],['History','History']];
-const peNum=v=>{ const n=parseCurrencyNum(v); return isFinite(n)?n:0; };
-const peAddDays=(iso,n)=>{ const d=new Date(iso+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
-const peSame=(a,b)=>String(a)===String(b);
-function peAdvance(e,iso){
-  iso=iso||e.dueDate; if(e.frequency==='Weekly') return peAddDays(iso,7); if(e.frequency==='Custom') return peAddDays(iso,Math.max(1,Number(e.customDays)||30));
-  const y=+iso.slice(0,4),m=+iso.slice(5,7)-1,anc=+String(e.startDate||iso).slice(8,10)||+iso.slice(8,10),ny=y+Math.floor((m+1)/12),nm=(m+1)%12,dim=new Date(Date.UTC(ny,nm+1,0)).getUTCDate();
-  return new Date(Date.UTC(ny,nm,Math.min(anc,dim))).toISOString().slice(0,10);
-}
-function peCalc(p){ const paid=(p.history||[]).reduce((t,h)=>t+Number(h.amount||0),0), amt=Number(p.amount||0), left=Math.max(0,amt-paid), T=todayISO();
-  return {paid,left,st:amt>0&&paid>=amt?'Paid':paid>0?'Partially Paid':'Pending',od:left>0&&p.date<T,today:left>0&&p.date===T,up:left>0&&p.date>T}; }
-function peItems(){ // everything that is (or will be) due, payments + EMI instalments
-  const T=todayISO(), L=[];
-  db.payments.forEach(p=>{ const c=peCalc(p); L.push({kind:'pay',id:p.id,name:p.name,type:p.type,date:p.date,amt:c.left,...c}); });
-  db.emis.forEach(e=>{ if(Number(e.remaining)>0&&e.dueDate) L.push({kind:'emi',id:e.id,name:e.name+' (EMI)',type:'Pay',date:e.dueDate,amt:Number(e.amount||0),left:Number(e.amount||0),od:e.dueDate<T,today:e.dueDate===T,up:e.dueDate>T,st:'Pending'}); });
-  return L;
-}
-function peMatch(txt,extra){ const q=PE.q.toLowerCase().trim(); if(!q) return true; const h=(txt+' '+extra).toLowerCase(); return h.includes(q)||h.replace(/,/g,'').includes(q.replace(/,/g,'')); }   // '50,000' also finds 50000
-function peFilt(it){ // it: {type,st,od,up,kind}
-  const f=PE.f; return !f||(f==='Pay'&&it.type==='Pay')||(f==='Receive'&&it.type==='Receive')||(f==='Pending'&&it.st==='Pending')||(f==='Paid'&&it.st==='Paid')||(f==='Partially Paid'&&it.st==='Partially Paid')||(f==='Overdue'&&it.od)||(f==='Upcoming'&&it.up)||(f==='EMI'&&it.kind==='emi');
-}
-function peBadge(c){ return c.od?'<span class="pe-b pe-Overdue">Overdue</span>':`<span class="pe-b pe-${c.st.split(' ')[0]}">${c.st}</span>`; }
-function peRow(p){
-  const c=peCalc(p), id=escapeHtml(String(p.id)), rec=p.type==='Receive';
-  return `<div class="cn-file ${c.od?'pe-od':''}"><div class="m"><b>${escapeHtml(p.name)}</b> ${peBadge(c)} <span class="badge">${rec?'Receive':'Pay'}</span><small>${escapeHtml(p.category||'General')} · ${rec?'Expected':'Due'} ${formatDDMMYY(p.date)}${p.notes?' · '+escapeHtml(p.notes):''}</small></div>
-  <div class="a" style="text-align:left;min-width:190px">${money(p.amount)}<small style="display:block;font-weight:500;color:var(--muted)">${rec?'Received':'Paid'} ${money(c.paid)} · Left <b style="color:${c.left?'var(--bad)':'var(--good)'}">${money(c.left)}</b></small></div>
+const PE={tab:'Dashboard',q:'',f:'',c:'',y:new Date().getFullYear(),m:new Date().getMonth()+1,view:'Table',nf:'All',acct:null};
+const PE_CATS=['Personal Loan','Borrowed Money','Lent Money','Business Payment','Business Receivable','EMI','Interest','Credit / Debt','Other'];
+const PE_FREQ=['One-time','Weekly','Monthly','Quarterly','Yearly'];
+const PE_TABS=[['Dashboard','📊 Dashboard'],['Month','📅 Month Tracker'],['People','👤 People'],['Pay','To Pay'],['Receive','To Receive'],['Pending','Pending'],['EMI','🏦 EMI & Interest'],['Overdue','Overdue'],['Notif','🔔 Notifications'],['History','History'],['Settings','⚙ Settings']];
+const peEOM=iso=>{ const y=+iso.slice(0,4),m=+iso.slice(5,7); return new Date(Date.UTC(y,m,0)).toISOString().slice(0,10); };
+const peDiff=(a,b)=>Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/864e5);
+const peEnc=s=>encodeURIComponent(String(s));
+const peHistSum=p=>(p.history||[]).reduce((t,h)=>t+Number(h.amount||0),0);
+const peR2=n=>Math.round(n*100)/100;
+function peStep(iso,fr,anc){ if(fr==='Weekly') return peAddDays(iso,7); const k={Monthly:1,Quarterly:3,Yearly:12}[fr]||1, y=+iso.slice(0,4), mm=+iso.slice(5,7)-1+k, ny=y+Math.floor(mm/12), nm=mm%12, dim=new Date(Date.UTC(ny,nm+1,0)).getUTCDate(); return new Date(Date.UTC(ny,nm,Math.min(anc||+iso.slice(8,10),dim))).toISOString().slice(0,10); }
+/* ---------- settings kept inside the payments collection (so they sync + back up with everything else) ---------- */
+const peMetaRec=()=>db.payments.find(p=>p.id==='pe_meta');
+const peList=()=>db.payments.filter(p=>p.id!=='pe_meta'&&p.kind!=='meta');
+function peMeta(){ const m=peMetaRec()||{}; return {cats:Array.isArray(m.cats)?m.cats:[],remind:Object.assign({d0:true,d1:true,d3:false,d7:false,monthly:true},m.remind||{}),notif:m.notif||{}}; }
+function peMetaSet(fn){ let m=peMetaRec(); if(!m){ m={id:'pe_meta',kind:'meta',createdAt:Date.now()}; db.payments.push(m); } fn(m); m.updatedAt=Date.now(); return save(); }
+const peCats=()=>[...PE_CATS,...peMeta().cats];
+/* ---------- schedule engine: every due date (one-time, recurring, EMI) becomes a row; paid amounts are allocated oldest-first ---------- */
+function peOcc(p,until){ const int=Number(p.interest||0), amt=Number(p.amount||0)+int, fr=p.frequency||'One-time'; if(fr==='One-time'||!p.date) return [{date:p.date,amt,int}];
+  const end=p.endDate&&p.endDate<until?p.endDate:until, anc=+p.date.slice(8,10), out=[]; let d=p.date;
+  for(let i=0;i<600&&d<=end;i++){ out.push({date:d,amt,int}); d=peStep(d,fr,anc); }
+  return out.length?out:[{date:p.date,amt,int}]; }
+function peAlloc(p,until){ let pool=peHistSum(p); return peOcc(p,until).map(o=>{ const pd=Math.min(o.amt,Math.max(0,pool)); pool-=pd; return {...o,paid:pd,left:Math.max(0,peR2(o.amt-pd))}; }); }
+function peCalc(p){ const T=todayISO(), occ=peAlloc(p,p.endDate||peEOM(T)), paid=peHistSum(p), tot=occ.reduce((t,o)=>t+o.amt,0), left=occ.reduce((t,o)=>t+o.left,0), open=occ.find(o=>o.left>0), rc=(p.frequency||'One-time')!=='One-time', last=occ[occ.length-1].date;
+  const nd=open?open.date:(rc&&!p.endDate?peStep(last,p.frequency,+p.date.slice(8,10)):last);
+  return {paid,tot,left,int:occ.reduce((t,o)=>t+o.int,0),next:left>0.005?nd:'',nextAny:nd,st:left<=0.005&&tot>0?'Paid':(open&&open.paid>0)?'Partially Paid':'Pending',od:!!open&&open.date<T,today:!!open&&open.date===T,up:!!open&&open.date>T,rc}; }
+function peFin(r){ const T=todayISO(); r.left=Math.max(0,peR2(r.amt-r.paid)); r.st=r.amt>0&&r.left<=0.005?'Paid':r.paid>0?'Partially Paid':'Pending'; r.od=r.left>0&&r.date<T; r.today=r.left>0&&r.date===T; r.up=r.left>0&&r.date>T; return r; }
+function peRows(from,to){ const R=[];
+  peList().forEach(p=>{ if(!p.date) return; const rc=(p.frequency||'One-time')!=='One-time'; peAlloc(p,to).forEach(o=>{ if(o.date>=from&&o.date<=to) R.push(peFin({kind:'pay',id:p.id,name:p.name||'',type:p.type==='Receive'?'Receive':'Pay',cat:p.category||'General',date:o.date,amt:o.amt,paid:o.paid,int:o.int,rc})); }); });
+  db.emis.forEach(e=>{ const pi=Number(e.total)?Number(e.interest||0)/Number(e.total):0;
+    (e.paid||[]).forEach(h=>{ const d=h.dueDate||h.date; if(d>=from&&d<=to) R.push(peFin({kind:'emi',id:e.id,name:e.name||'',type:'Pay',cat:'EMI',date:d,amt:Number(h.amount||0),paid:Number(h.amount||0),int:pi})); });
+    let d=e.dueDate; for(let i=0;d&&i<Number(e.remaining)&&d<=to&&i<600;i++){ if(d>=from) R.push(peFin({kind:'emi',id:e.id,name:e.name||'',type:'Pay',cat:'EMI',date:d,amt:Number(e.amount||0),paid:0,int:pi})); d=peAdvance(e,d); } });
+  return R.sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name)); }
+function peAgg(){ const M={}, T=todayISO(), mn=(a,b)=>!a?b:!b?a:(a<b?a:b);
+  const g=n=>{ const k=String(n||'').trim().toLowerCase(); return M[k]=M[k]||{name:String(n||'').trim(),toPay:0,toRecv:0,paid:0,recd:0,remPay:0,remRecv:0,int:0,emi:0,nextPay:'',nextRecv:'',od:false,n:0}; };
+  peList().forEach(p=>{ const c=peCalc(p), x=g(p.name); x.n++; x.int+=c.int; x.od=x.od||c.od;
+    if(p.type==='Receive'){ x.toRecv+=c.tot; x.recd+=c.paid; x.remRecv+=c.left; x.nextRecv=mn(x.nextRecv,c.next); } else { x.toPay+=c.tot; x.paid+=c.paid; x.remPay+=c.left; x.nextPay=mn(x.nextPay,c.next); } });
+  db.emis.forEach(e=>{ const x=g(e.name), rem=Number(e.remaining)||0, a=Number(e.amount)||0, pd=(e.paid||[]).reduce((t,h)=>t+Number(h.amount||0),0); x.n++; x.toPay+=pd+rem*a; x.paid+=pd; x.remPay+=rem*a; x.int+=Number(e.interest)||0; if(rem>0){ x.emi+=a; x.nextPay=mn(x.nextPay,e.dueDate); x.od=x.od||e.dueDate<T; } });
+  return Object.values(M).map(x=>{ x.pending=x.remPay+x.remRecv; x.next=mn(x.nextPay,x.nextRecv); x.st=x.pending<=0.005?'Settled':x.od?'Overdue':(x.paid+x.recd>0?'Partially Paid':'Pending'); return x; }); }
+/* ---------- small UI helpers ---------- */
+function peFilt(it){ const f=PE.f; if(PE.c&&it.cat!==PE.c) return false; return !f||(f==='Pay'&&it.type==='Pay')||(f==='Receive'&&it.type==='Receive')||(f==='Pending'&&it.st==='Pending')||(f==='Paid'&&it.st==='Paid')||(f==='Partially Paid'&&it.st==='Partially Paid')||(f==='Overdue'&&it.od)||(f==='Upcoming'&&it.up)||(f==='EMI'&&it.kind==='emi')||(f==='Interest'&&(it.int>0||it.cat==='Interest')); }
+const PE_LBL={Pending:'Expected','Partially Paid':'Partially Received',Paid:'Received'};
+function peBadge(c,type){ const t=c.od?'Overdue':((type==='Receive'&&PE_LBL[c.st])||c.st); return `<span class="pe-b pe-${c.od?'Overdue':c.st.split(' ')[0]}">${t}</span>`; }
+const peNm=n=>`<b class="pe-nm" role="link" tabindex="0" onclick="peAcct('${peEnc(n)}')">${escapeHtml(n)}</b>`;
+const peSt=x=>x.st==='Settled'?'<span class="pe-b pe-Paid">Settled</span>':`<span class="pe-b pe-${x.st.split(' ')[0]}">${x.st}</span>`;
+const peCard=(l,v,sub,col)=>`<div class="card"><div class="label">${l}</div><div class="num" style="font-size:21px;${col?'color:'+col:''}">${v}</div>${sub?`<small style="color:var(--muted)">${sub}</small>`:''}</div>`;
+const peFd=d=>d?formatDDMMYY(d):'—';
+const peSum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+function peTools(){ return `<div class="toolbar"><input id="peQ" aria-label="Search" placeholder="🔎 Name, amount, category, date, status, EMI, interest" value="${escapeHtml(PE.q)}" oninput="PE.q=this.value;clearTimeout(window.__peT);window.__peT=setTimeout(renderPayEmi,250)" style="max-width:340px"><select aria-label="Filter" onchange="PE.f=this.value;renderPayEmi()">${['','Pay','Receive','EMI','Interest','Pending','Paid','Partially Paid','Overdue','Upcoming'].map(o=>`<option value="${o}" ${PE.f===o?'selected':''}>${o||'All records'}</option>`).join('')}</select><select aria-label="Category" onchange="PE.c=this.value;renderPayEmi()"><option value="">All categories</option>${peCats().map(o=>`<option ${PE.c===o?'selected':''}>${escapeHtml(o)}</option>`).join('')}</select></div>`; }
+function peRow(p,plain){
+  const c=peCalc(p), id=escapeHtml(String(p.id)), rec=p.type==='Receive', fr=p.frequency&&p.frequency!=='One-time';
+  return `<div class="cn-file ${c.od?'pe-od':''}"><div class="m">${plain?`<b>${escapeHtml(p.name)}</b>`:peNm(p.name)} ${peBadge(c,p.type)} <span class="badge">${rec?'Receive':'Pay'}</span>${fr?` <span class="badge blue">${escapeHtml(p.frequency)}</span>`:''}<small>${escapeHtml(p.category||'General')} · ${rec?'Expected':'Next due'} ${peFd(c.next||c.nextAny)}${c.int>0?` · Interest ${money(c.int)}${p.rate?' ('+escapeHtml(String(p.rate))+'%)':''}`:''}${p.notes?' · '+escapeHtml(p.notes):''}</small></div>
+  <div class="a" style="text-align:left;min-width:200px">${money(c.tot)}<small style="display:block;font-weight:500;color:var(--muted)">${rec?'Received':'Paid'} ${money(c.paid)} · Left <b style="color:${c.left?'var(--bad)':'var(--good)'}">${money(c.left)}</b></small></div>
   <div class="pe-acts">${c.left>0?`<button class="btn btn-sm" onclick="peHist('${id}',1)">${rec?'+ Received':'+ Paid'}</button>`:''}<button class="btn light btn-sm" onclick="peHist('${id}')">History</button><button class="btn light btn-sm" onclick="peForm('${id}')">Edit</button><button class="btn light btn-sm" style="color:var(--bad)" onclick="peDel('${id}')">Delete</button></div></div>`;
 }
-function peEmiCard(e){
-  const T=todayISO(), id=escapeHtml(String(e.id)), tot=Number(e.total)||0, rem=Number(e.remaining)||0, paid=(e.paid||[]).length, od=rem>0&&e.dueDate<T, pct=tot?Math.min(100,paid/tot*100):0;
-  let d=e.dueDate,sch=[]; for(let i=0;i<Math.min(rem,5)&&d;i++){ sch.push(d); d=peAdvance(e,d); }
-  return `<div class="cn-file ${od?'pe-od':''}" style="align-items:flex-start"><div class="m" style="min-width:230px"><b>${escapeHtml(e.name)}</b> ${rem<=0?'<span class="pe-b pe-Paid">Completed</span>':od?'<span class="pe-b pe-Overdue">Overdue</span>':'<span class="pe-b pe-Pending">Active</span>'} <span class="badge">${escapeHtml(e.frequency||'Monthly')}${e.frequency==='Custom'?' · '+(e.customDays||30)+'d':''}</span>
-    <div class="pe-bar"><i style="width:${pct}%"></i></div><small>${paid} paid · ${rem} remaining of ${tot} · EMI ${money(e.amount)} · Total left ${money(rem*Number(e.amount||0))}</small>
-    ${rem>0?`<small style="display:block;color:var(--muted)">Next: ${sch.map(formatDDMMYY).join(' → ')}</small>`:''}${e.notes?`<small style="display:block;color:var(--muted)">${escapeHtml(e.notes)}</small>`:''}</div>
+function peEmiCard(e,plain){
+  const T=todayISO(), id=escapeHtml(String(e.id)), tot=Number(e.total)||0, rem=Number(e.remaining)||0, a=Number(e.amount)||0, paid=(e.paid||[]).length, pct=tot?Math.min(100,paid/tot*100):0, prin=Number(e.principal)||0, intr=Number(e.interest)||0;
+  let d=e.dueDate,end='',odN=0,sch=[]; for(let i=0;i<rem&&d&&i<600;i++){ if(d<T) odN++; if(i<4) sch.push(d); end=d; d=peAdvance(e,d); }
+  return `<div class="cn-file ${odN?'pe-od':''}" style="align-items:flex-start"><div class="m" style="min-width:250px">${plain?`<b>${escapeHtml(e.name)}</b>`:peNm(e.name)}${e.loan?' — '+escapeHtml(e.loan):''} ${rem<=0?'<span class="pe-b pe-Paid">Completed</span>':odN?`<span class="pe-b pe-Overdue">${odN} overdue</span>`:'<span class="pe-b pe-Pending">Active</span>'} <span class="badge">${escapeHtml(e.frequency||'Monthly')}${e.frequency==='Custom'?' · '+(e.customDays||30)+'d':''}</span>
+    <div class="pe-bar"><i style="width:${pct}%"></i></div><small>${paid} paid · ${rem} remaining of ${tot} · EMI ${money(a)} · Balance payable ${money(rem*a)}</small>
+    <small style="display:block;color:var(--muted)">Principal ${money(prin)} · Interest ${money(intr)}${e.rate?` (${escapeHtml(String(e.rate))}% ${escapeHtml(e.itype||'')})`:''} · Total payable ${money(a*tot)}</small>
+    ${rem>0?`<small style="display:block;color:var(--muted)">Next: ${sch.map(formatDDMMYY).join(' → ')}${rem>4?' …':''} · Ends ${formatDDMMYY(end)}</small>`:''}${e.notes?`<small style="display:block;color:var(--muted)">${escapeHtml(e.notes)}</small>`:''}</div>
     <div class="pe-acts">${rem>0?`<button class="btn btn-sm" onclick="ePay('${id}')">Mark ${formatDDMMYY(e.dueDate)} paid</button>`:''}<button class="btn light btn-sm" onclick="eHist('${id}')">History</button><button class="btn light btn-sm" onclick="eForm('${id}')">Edit</button><button class="btn light btn-sm" style="color:var(--bad)" onclick="eDel('${id}')">Delete</button></div></div>`;
 }
-function peCard(l,v,sub){ return `<div class="card"><div class="label">${l}</div><div class="num" style="font-size:22px">${v}</div>${sub?`<small style="color:var(--muted)">${sub}</small>`:''}</div>`; }
+function peTable(full){
+  const f=PE.f, A=peAgg().filter(x=>peMatch(x.name,'')&&(!f||({Pay:x.toPay>0,Receive:x.toRecv>0,EMI:x.emi>0,Interest:x.int>0,Pending:x.st==='Pending',Paid:x.st==='Settled','Partially Paid':x.st==='Partially Paid',Overdue:x.od,Upcoming:x.pending>0&&!x.od}[f]))).sort((a,b)=>b.pending-a.pending||a.name.localeCompare(b.name));
+  const m=v=>v?money(v):'—', H=full?['Person','To Pay','To Receive','Paid','Received','Remaining Pay','Remaining Receive','Interest','EMI','Next Pay','Next Receive','Pending','Status']:['Name','To Pay','To Receive','Pending','Next Date','Status'], N=full?[1,2,3,4,5,6,7,8,11]:[1,2,3];
+  const rows=A.map(x=>{ const c=full?[peNm(x.name),m(x.toPay),m(x.toRecv),m(x.paid),m(x.recd),m(x.remPay),m(x.remRecv),m(x.int),m(x.emi),peFd(x.nextPay),peFd(x.nextRecv),`<b>${money(x.pending)}</b>`,peSt(x)]:[peNm(x.name),`<span style="color:var(--bad)">${m(x.toPay)}</span>`,`<span style="color:var(--good)">${m(x.toRecv)}</span>`,`<b>${money(x.pending)}</b>`,peFd(x.next),peSt(x)]; return `<tr class="${x.od?'flag':''}">${c.map((v,i)=>`<td class="${N.includes(i)?'num-r':''}">${v}</td>`).join('')}</tr>`; }).join('');
+  return A.length?`<div class="table"><table style="min-width:${full?1150:640}px"><thead><tr>${H.map((h,i)=>`<th class="${N.includes(i)?'num-r':''}">${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="cn-empty">No people yet. Use “+ Add Payment / Receipt” or “+ Add EMI” — the person’s account is created from the name.</div>';
+}
+/* ---------- tabs ---------- */
+function peDashHtml(){
+  const T=todayISO(), in30=peAddDays(T,30), r=peRows(peAddDays(T,-365),in30).filter(x=>x.left>0), ag=peAgg(), pay=r.filter(x=>x.type==='Pay'), rec=r.filter(x=>x.type==='Receive');
+  const mo=T.slice(0,7), HM=peHistRows().filter(h=>String(h.date).slice(0,7)===mo), inc=peSum(HM.filter(h=>h.type==='Receive'),h=>h.amt), exp=peSum(HM.filter(h=>h.type==='Pay'),h=>h.amt), remP=peSum(ag,x=>x.remPay), remR=peSum(ag,x=>x.remRecv), nE=db.emis.filter(e=>Number(e.remaining)>0&&e.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0], od=r.filter(x=>x.od);
+  const cards=[peCard('Total to Pay',money(remP),pay.length+' open payments','var(--bad)'),peCard('Total to Receive',money(remR),rec.length+' open receivables','var(--good)'),peCard('Net Position',(remR-remP<0?'−':'')+money(Math.abs(remR-remP)),remR-remP<0?'you owe more':'you are owed more'),peCard('Overdue',money(peSum(od,x=>x.left)),od.length+' items',od.length?'var(--bad)':''),
+    peCard('Due Today — Pay',money(peSum(pay.filter(x=>x.today),x=>x.left)),'incl. EMI'),peCard('Due Today — Receive',money(peSum(rec.filter(x=>x.today),x=>x.left))),peCard('Upcoming Payments',money(peSum(pay.filter(x=>x.up),x=>x.left)),'next 30 days'),peCard('Upcoming Receivables',money(peSum(rec.filter(x=>x.up),x=>x.left)),'next 30 days'),
+    peCard('Monthly Income',money(inc),'received this month','var(--good)'),peCard('Monthly Expenses',money(exp),'paid this month (incl. EMI)','var(--bad)'),peCard('Net Cash Flow',(inc-exp<0?'−':'')+money(Math.abs(inc-exp)),'this month'),peCard('Next EMI',nE?formatDDMMYY(nE.dueDate):'—',nE?escapeHtml(nE.name)+' · '+money(nE.amount):'No active EMI'),peCard('Interest Due',money(peSum(pay.filter(x=>x.od||x.date<=in30),x=>x.int)),'overdue + next 30 days')].join('');
+  const up=r.filter(x=>!x.od).slice(0,10).map(x=>`<div class="cn-file"><div class="m">${peNm(x.name)}<small>${x.kind==='emi'?'EMI':x.type} · ${formatDDMMYY(x.date)}${x.today?' · Today':''}</small></div><div class="a" style="color:${x.type==='Pay'?'var(--bad)':'var(--good)'}">${x.type==='Pay'?'−':'+'}${money(x.left)}</div></div>`).join('')||'<div class="cn-empty">Nothing due in the next 30 days.</div>';
+  const ei=pay.filter(x=>x.kind==='emi'||x.int>0).slice(0,10).map(x=>`<div class="cn-file ${x.od?'pe-od':''}"><div class="m">${peNm(x.name)}<small>${x.kind==='emi'?'EMI':'Interest incl.'} · ${formatDDMMYY(x.date)}${x.od?' · Overdue':''}</small></div><div class="a">${money(x.kind==='emi'?x.left:x.int)}</div></div>`).join('')||'<div class="cn-empty">No EMIs or interest due.</div>';
+  return `<div class="cards">${cards}</div><h3 class="pe-h">Person-wise details <small style="font-weight:400;color:var(--muted)">— click a name for the full account</small></h3>${peTable(false)}<div class="grid2 even" style="margin-top:16px"><div><h3 class="pe-h">Coming up (next 30 days)</h3>${up}</div><div><h3 class="pe-h">Upcoming EMIs &amp; interest</h3>${ei}</div></div>`;
+}
+function peMonthHtml(){
+  const y=PE.y,m=PE.m, f=`${y}-${pad2(m)}-01`, l=peEOM(f), T=todayISO(), all=peRows(f,l), pay=all.filter(x=>x.type==='Pay'), rec=all.filter(x=>x.type==='Receive'), L=x=>x.left, P=x=>x.paid;
+  const rows=all.filter(r=>peMatch(r.name+' '+r.cat,r.amt+' '+r.date+' '+formatDDMMYY(r.date)+' '+r.st)&&peFilt(r));
+  const cards=[peCard('Money I Need to Pay',money(peSum(pay,x=>x.amt)),'incl. EMI'),peCard('Money I Expect to Receive',money(peSum(rec,x=>x.amt))),peCard('EMI Due',money(peSum(all.filter(x=>x.kind==='emi'),x=>x.amt))),peCard('Interest Due',money(peSum(pay,x=>x.int))),peCard('Payments Completed',money(peSum(pay,P)),'','var(--good)'),
+    peCard('Receipts Completed',money(peSum(rec,P)),'','var(--good)'),peCard('Pending Payments',money(peSum(pay,L)),'','var(--bad)'),peCard('Pending Receivables',money(peSum(rec,L))),peCard('Overdue Amount',money(peSum(all.filter(x=>x.od),L)),'',all.some(x=>x.od)?'var(--bad)':''),peCard('Upcoming Payments',money(peSum(pay.filter(x=>x.date>=T),L))),peCard('Upcoming Receivables',money(peSum(rec.filter(x=>x.date>=T),L)))].join('');
+  const yrs=[]; for(let i=+T.slice(0,4)-3;i<=+T.slice(0,4)+5;i++) yrs.push(i); if(!yrs.includes(y)) yrs.push(y);
+  const ctl=`<div class="toolbar"><button class="btn light" onclick="peMStep(-1)">◀ Prev</button><select aria-label="Month" onchange="PE.m=+this.value;renderPayEmi()" style="max-width:150px">${MONTH_NAMES.map((n,i)=>`<option value="${i+1}" ${PE.m===i+1?'selected':''}>${n}</option>`).join('')}</select><select aria-label="Year" onchange="PE.y=+this.value;renderPayEmi()" style="max-width:100px">${yrs.map(v=>`<option ${v===y?'selected':''}>${v}</option>`).join('')}</select><button class="btn light" onclick="peMStep(1)">Next ▶</button><button class="btn gray" onclick="PE.y=+todayISO().slice(0,4);PE.m=+todayISO().slice(5,7);renderPayEmi()">This month</button><button class="btn ${PE.view==='Table'?'':'light'}" onclick="PE.view='Table';renderPayEmi()">Table</button><button class="btn ${PE.view==='Calendar'?'':'light'}" onclick="PE.view='Calendar';renderPayEmi()">Calendar</button><button class="btn light" onclick="peCsv('month')">⬇ This month CSV</button></div>`;
+  let view;
+  if(PE.view==='Calendar'){ const off=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7, nd=+l.slice(8); let c=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="h">${d}</div>`).join('')+'<div style="border:0;background:none"></div>'.repeat(off);
+    for(let d=1;d<=nd;d++){ const iso=`${y}-${pad2(m)}-${pad2(d)}`, it=rows.filter(r=>r.date===iso); c+=`<div class="${iso===T?'t':''}"><b>${d}</b>${it.slice(0,3).map(r=>`<span class="pe-chip ${r.kind==='emi'?'e':r.type==='Pay'?'p':'r'} ${r.left<=0?'d':''}" onclick="peAcct('${peEnc(r.name)}')" title="${escapeHtml(r.name)} ${money(r.amt)}">${escapeHtml(r.name)} ${money(r.amt)}</span>`).join('')}${it.length>3?`<small>+${it.length-3} more</small>`:''}</div>`; }
+    view=`<div style="overflow-x:auto"><div class="pe-cal">${c}</div></div><small class="hint">Red = pay · Green = receive · Amber = EMI · Struck-through = completed</small>`; }
+  else view=rows.length?`<div class="table"><table style="min-width:780px"><thead><tr><th>Name</th><th>Type</th><th>Category</th><th class="num-r">Amount</th><th class="num-r">Paid / Received</th><th class="num-r">Pending</th><th>Due Date</th><th>Status</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.od?'flag':''}"><td>${peNm(r.name)}${r.rc?' <span class="badge blue">recurring</span>':''}</td><td>${r.kind==='emi'?'EMI':r.type}</td><td>${escapeHtml(r.cat)}</td><td class="num-r">${money(r.amt)}</td><td class="num-r">${money(r.paid)}</td><td class="num-r">${money(r.left)}</td><td>${formatDDMMYY(r.date)}</td><td>${peBadge(r,r.type)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="cn-empty">Nothing scheduled for this month (or nothing matches the search / filter).</div>';
+  return `<h3 class="pe-h">${MONTH_NAMES[m-1]} ${y} — financial overview</h3><div class="cards">${cards}</div>${ctl}${view}`;
+}
+function peMStep(n){ let m=PE.m+n,y=PE.y; if(m<1){m=12;y--;} if(m>12){m=1;y++;} PE.m=m; PE.y=y; renderPayEmi(); }
+function peRecFilter(arr){ return arr.filter(p=>{ const c=peCalc(p); return peMatch((p.name||'')+' '+(p.category||'')+' '+(p.notes||'')+' '+(p.frequency||''),p.amount+' '+c.tot+' '+p.date+' '+formatDDMMYY(p.date)+' '+c.st+' '+(c.int>0?'interest':''))&&peFilt({type:p.type==='Receive'?'Receive':'Pay',st:c.st,od:c.od,up:c.up,kind:'pay',int:c.int,cat:p.category||'General'}); }).sort((a,b)=>String(peCalc(a).next||peCalc(a).nextAny||'').localeCompare(String(peCalc(b).next||peCalc(b).nextAny||''))); }
+const peList2=(arr,empty)=>arr.length?arr.map(p=>peRow(p)).join(''):`<div class="cn-empty">${empty}</div>`;
+function peEmiFilter(){ const T=todayISO(); return db.emis.filter(e=>{ const rem=Number(e.remaining)>0, od=rem&&e.dueDate<T; return peMatch((e.name||'')+' '+(e.loan||'')+' '+(e.notes||''),e.amount+' '+e.dueDate+' '+formatDDMMYY(e.dueDate))&&peFilt({type:'Pay',st:rem?'Pending':'Paid',od,up:rem&&e.dueDate>T,kind:'emi',int:Number(e.interest)||0,cat:'EMI'}); }).sort((a,b)=>String(a.dueDate).localeCompare(String(b.dueDate))); }
+function peEmiHtml(){
+  const T=todayISO(), E=db.emis, act=E.filter(e=>Number(e.remaining)>0&&e.dueDate), nE=act.slice().sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0], odR=peRows(peAddDays(T,-365),peAddDays(T,-1)).filter(x=>x.kind==='emi'&&x.left>0), upR=peRows(T,peAddDays(T,30)).filter(x=>x.kind==='emi'&&x.left>0);
+  const cards=[peCard('Total Principal',money(peSum(E,e=>Number(e.principal)||0))),peCard('Total Interest',money(peSum(E,e=>Number(e.interest)||0))),peCard('Total Amount Payable',money(peSum(E,e=>(Number(e.amount)||0)*(Number(e.total)||0)))),peCard('EMI per cycle',money(peSum(act,e=>Number(e.amount)||0)),act.length+' active'),peCard('Remaining Balance',money(peSum(E,e=>(Number(e.remaining)||0)*(Number(e.amount)||0)))),
+    peCard('Next EMI Date',nE?formatDDMMYY(nE.dueDate):'—',nE?escapeHtml(nE.name):''),peCard('Next EMI Amount',nE?money(nE.amount):'—'),peCard('Remaining Installments',peSum(E,e=>Number(e.remaining)||0)),peCard('Overdue EMI',money(peSum(odR,x=>x.left)),odR.length+' installments',odR.length?'var(--bad)':''),peCard('Upcoming EMI (30 days)',money(peSum(upR,x=>x.left)),upR.length+' installments')].join('');
+  const ints=peRecFilter(peList().filter(p=>(Number(p.interest)||0)>0||p.category==='Interest'));
+  return `<div class="cards">${cards}</div><h3 class="pe-h">EMI tracker</h3>`+(peEmiFilter().map(e=>peEmiCard(e)).join('')||'<div class="cn-empty">No EMIs yet. Use “+ Add EMI”.</div>')+`<h3 class="pe-h">Interest tracker (payments &amp; receipts with interest)</h3>`+peList2(ints,'No entries with interest.');
+}
+function peHistRows(){ const R=[];
+  peList().forEach(p=>(p.history||[]).forEach(h=>R.push({date:h.date,name:p.name,what:p.type==='Receive'?'Received':'Paid',type:p.type==='Receive'?'Receive':'Pay',cat:p.category||'General',amt:Number(h.amount||0),int:Number(h.int||0),note:h.note||'',kind:'pay'})));
+  db.emis.forEach(e=>(e.paid||[]).forEach(h=>R.push({date:h.date,name:e.name,what:'EMI paid',type:'Pay',cat:'EMI',amt:Number(h.amount||0),int:Number(h.int||0),note:h.note||'',kind:'emi'})));
+  return R.sort((a,b)=>String(b.date).localeCompare(String(a.date))); }
+const peHistTable=R=>R.length?`<div class="table"><table style="min-width:640px"><thead><tr><th>Date</th><th>Person</th><th>Type</th><th>Category</th><th class="num-r">Amount</th><th class="num-r">Interest part</th><th>Note</th></tr></thead><tbody>${R.map(r=>`<tr><td>${formatDDMMYY(r.date)}</td><td>${peNm(r.name)}</td><td>${r.what}</td><td>${escapeHtml(r.cat)}</td><td class="num-r">${money(r.amt)}</td><td class="num-r">${r.int?money(r.int):'—'}</td><td>${escapeHtml(r.note)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="cn-empty">No transactions yet.</div>';
+/* ---------- notifications ---------- */
+function peNotifs(){
+  const T=todayISO(), mt=peMeta(), th=[0,1,3,7].filter(n=>mt.remind['d'+n]), mx=th.length?Math.max(...th):0, out=[];
+  peRows(peAddDays(T,-365),peAddDays(T,mx)).filter(r=>r.left>0).forEach(r=>{
+    const dd=peDiff(T,r.date); let bk; if(dd<0) bk='od'; else { const b=th.filter(n=>n>=dd).sort((a,c)=>a-c)[0]; if(b===undefined) return; bk=b; }
+    const when=dd===0?'today':dd===1?'tomorrow':'in '+dd+' days', ago='overdue by '+(-dd)+' day'+(dd<-1?'s':''), lbl=r.kind==='emi'?'EMI':r.cat==='Interest'?'Interest':r.type==='Receive'?'Receivable':'Payment';
+    const msg=r.type==='Receive'?(dd<0?`Receivable from ${r.name} is ${ago}.`:`Money expected from ${r.name} ${when}.`):(dd<0?`${lbl==='EMI'?'EMI':lbl==='Interest'?'Interest payment':'Payment'} to ${r.name} is ${ago}.`:`${lbl==='EMI'?'EMI for':lbl==='Interest'?'Interest payment to':'Payment to'} ${r.name} is due ${when}.`);
+    const key=`${r.kind}_${r.id}_${r.date}_${bk}`; out.push({key,name:r.name,amt:r.left,date:r.date,tp:lbl,lvl:dd<0?-1:dd,od:dd<0,status:dd<0?'Overdue':dd===0?'Due today':dd===1?'Due tomorrow':'Upcoming',msg,state:mt.notif[key]||'unread',link:true}); });
+  if(mt.remind.monthly){ const f=T.slice(0,7)+'-01', mr=peRows(f,peEOM(f)), pp=peSum(mr.filter(x=>x.type==='Pay'),x=>x.left), rr=peSum(mr.filter(x=>x.type==='Receive'),x=>x.left), em=peSum(mr.filter(x=>x.kind==='emi'),x=>x.left), key='m_'+T.slice(0,7);
+    if(mr.length) out.push({key,name:'Monthly summary',amt:pp,date:f,tp:'Monthly',lvl:5,od:false,status:'Reminder',msg:`${MONTH_NAMES[+T.slice(5,7)-1]} ${T.slice(0,4)}: ${money(pp)} still to pay (EMI ${money(em)}), ${money(rr)} still to receive.`,state:mt.notif[key]||'unread',link:false}); }
+  return out.sort((a,b)=>a.lvl-b.lvl||a.date.localeCompare(b.date)); }
+function peBrowserNotify(ns){ try{ if(!('Notification' in window)||Notification.permission!=='granted') return; const T=todayISO(); let s={}; try{ s=JSON.parse(localStorage.getItem('pe_sent')||'{}'); }catch(e){} let ch=0;
+  ns.filter(n=>n.state==='unread'&&s[n.key]!==T).slice(0,5).forEach(n=>{ s[n.key]=T; ch++; new Notification('Moneylight — '+n.tp,{body:n.msg+' '+money(n.amt)}); });
+  if(ch){ Object.keys(s).forEach(k=>{ if(s[k]!==T) delete s[k]; }); localStorage.setItem('pe_sent',JSON.stringify(s)); } }catch(e){} }
+function peBellUpdate(){ const b=$('peBellN'); if(!b) return; const ns=peNotifs(), n=ns.filter(x=>x.state==='unread').length; b.textContent=n; b.style.display=n?'':'none'; peBrowserNotify(ns); }
+function peBellGo(){ PE.tab='Notif'; go('payemi'); }
+function peNSet(k,s){ peMetaSet(m=>{ m.notif=m.notif||{}; m.notif[decodeURIComponent(k)]=s; }); }
+function peNAll(){ const ns=peNotifs().filter(n=>n.state==='unread'); peMetaSet(m=>{ m.notif=m.notif||{}; ns.forEach(n=>{ m.notif[n.key]='read'; }); }); }
+function peNotifHtml(){ const all=peNotifs(), cnt=s=>all.filter(n=>n.state===s).length, f=PE.nf, L=all.filter(n=>f==='All'||n.state===f.toLowerCase());
+  const pills=['All','Unread','Read','Completed'].map(t=>`<button class="btn ${PE.nf===t?'':'light'} btn-sm" onclick="PE.nf='${t}';renderPayEmi()">${t}${t==='All'?'':' ('+cnt(t.toLowerCase())+')'}</button>`).join(' ');
+  return `<div class="toolbar">${pills}<button class="btn gray btn-sm" onclick="peNAll()">Mark all read</button><button class="btn gray btn-sm" onclick="PE.tab='Settings';renderPayEmi()">⚙ Reminder settings</button></div>`+(L.map(n=>{ const k=peEnc(n.key); return `<div class="cn-file ${n.od?'pe-od':''}" style="${n.state!=='unread'?'opacity:.7':''}"><div class="m">${n.link?peNm(n.name):'<b>'+escapeHtml(n.name)+'</b>'} <span class="badge">${n.tp}</span> <span class="pe-b pe-${n.od?'Overdue':'Pending'}">${n.status}</span> ${n.state==='unread'?'<span class="badge blue">Unread</span>':n.state==='completed'?'<span class="pe-b pe-Paid">Completed</span>':'<span class="badge gray">Read</span>'}<small>${escapeHtml(n.msg)}</small><small>Due ${formatDDMMYY(n.date)}</small></div><div class="a">${money(n.amt)}</div><div class="pe-acts">${n.state!=='read'?`<button class="btn light btn-sm" onclick="peNSet('${k}','read')">Mark read</button>`:''}${n.state!=='unread'?`<button class="btn light btn-sm" onclick="peNSet('${k}','unread')">Mark unread</button>`:''}${n.state!=='completed'?`<button class="btn btn-sm" onclick="peNSet('${k}','completed')">Completed</button>`:''}</div></div>`; }).join('')||'<div class="cn-empty">No notifications here. 🎉</div>');
+}
+/* ---------- settings: categories, reminders, backup ---------- */
+function peCatAdd(){ const v=$('pe_newcat').value.trim(); if(!v) return toast('Type a category name.','warn'); if(peCats().some(c=>c.toLowerCase()===v.toLowerCase())) return toast('That category already exists.','warn'); peMetaSet(m=>{ m.cats=[...(m.cats||[]),v]; }); }
+function peCatSave(i){ const v=$('pe_cat_'+i).value.trim(), old=peMeta().cats[i]; if(!v||v===old) return; if(peCats().some(c=>c.toLowerCase()===v.toLowerCase()&&c!==old)) return toast('That category already exists.','warn');
+  peMetaSet(m=>{ m.cats=m.cats.map((c,j)=>j===i?v:c); peList().forEach(p=>{ if(p.category===old){ p.category=v; p.updatedAt=Date.now(); } }); }); }
+async function peCatDel(i){ const c=peMeta().cats[i]; if(!await confirmDialog({title:'Delete category?',message:`Delete <b>${escapeHtml(c)}</b>? Records already using it keep that label.`,okText:'Delete'})) return; peMetaSet(m=>{ m.cats=m.cats.filter((_,j)=>j!==i); }); }
+function peRemSet(k,v){ peMetaSet(m=>{ m.remind=Object.assign({d0:true,d1:true,d3:false,d7:false,monthly:true},m.remind||{}); m.remind[k]=v; }); }
+function peAskNotif(){ if(!('Notification' in window)) return toast('This browser does not support notifications.','warn'); Notification.requestPermission().then(()=>{ renderPayEmi(); peBellUpdate(); }); }
+function peSettingsHtml(){ const mt=peMeta(), R=mt.remind, perm=('Notification' in window)?Notification.permission:'unsupported';
+  const ck=(k,l)=>`<label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0"><input type="checkbox" ${R[k]?'checked':''} onchange="peRemSet('${k}',this.checked)"> ${l}</label>`;
+  return `<div class="grid2 even"><div class="panel"><h3>🏷 Categories</h3><div style="margin-bottom:10px">${PE_CATS.map(c=>`<span class="badge gray" style="margin:2px">${c}</span>`).join('')}</div><small class="hint">Built-in categories are fixed. Your own categories can be renamed or deleted:</small>
+    ${mt.cats.map((c,i)=>`<div class="cn-file" style="padding:8px"><input id="pe_cat_${i}" value="${escapeHtml(c)}" maxlength="40" style="flex:1"><button class="btn btn-sm" onclick="peCatSave(${i})">Save</button><button class="btn light btn-sm" style="color:var(--bad)" onclick="peCatDel(${i})">Delete</button></div>`).join('')}
+    <div class="cn-file" style="padding:8px"><input id="pe_newcat" placeholder="New category name" maxlength="40" style="flex:1"><button class="btn green btn-sm" onclick="peCatAdd()">+ Add</button></div></div>
+  <div class="panel"><h3>🔔 Reminders</h3>${ck('d7','7 days before the due date')}${ck('d3','3 days before the due date')}${ck('d1','1 day before the due date')}${ck('d0','On the due date')}${ck('monthly','Monthly summary reminder')}
+    <p style="margin:10px 0 6px"><button class="btn light btn-sm" onclick="peAskNotif()">Enable browser pop-up alerts</button> <small class="hint">Status: ${perm}</small></p>
+    <div class="notice warn" style="font-size:12px">Alerts are checked whenever the CRM is open (on every screen change and once a minute) and the bell shows the unread count. A browser cannot show alerts while it is completely closed — when you open the CRM again, everything due or overdue appears at once in the bell.</div></div></div>
+  <div class="panel"><h3>💾 Data, backup &amp; export</h3><div class="pe-acts"><button class="btn" onclick="backupOptions()">💾 Backup options</button><button class="btn light" onclick="restore()">↩ Restore</button><button class="btn light" onclick="peCsv()">⬇ All records CSV</button><button class="btn light" onclick="peCsv('people')">⬇ Person-wise CSV</button><button class="btn light" onclick="peCsv('month')">⬇ Selected month CSV</button></div><small class="hint">Everything is saved in this browser and synced with your CRM database. The CRM backup includes all payments, EMIs, categories and reminder settings.</small></div>`;
+}
+/* ---------- main renderer ---------- */
 function renderPayEmi(){
-  const el=$('payemiBody'); if(!el) return;
-  const T=todayISO(), in30=peAddDays(T,30), it=peItems(), P=db.payments, sum=a=>a.reduce((t,x)=>t+x.amt,0);
-  const pay=it.filter(x=>x.type==='Pay'), rec=it.filter(x=>x.type==='Receive'), pp=it.filter(x=>x.kind==='pay');
-  const payOpen=pp.filter(x=>x.type==='Pay'&&x.left>0), recOpen=pp.filter(x=>x.type==='Receive'&&x.left>0);
-  const nextE=db.emis.filter(e=>Number(e.remaining)>0&&e.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0];
-  const upc=(a)=>a.filter(x=>x.up&&x.date<=in30);
-  let body='';
-  const tools=`<div class="toolbar"><input aria-label="Search" placeholder="🔎 Search name, amount, date, category" value="${escapeHtml(PE.q)}" oninput="PE.q=this.value;clearTimeout(window.__peT);window.__peT=setTimeout(renderPayEmi,250)" style="max-width:320px"><select aria-label="Filter" onchange="PE.f=this.value;renderPayEmi()">${['','Pay','Receive','Pending','Paid','Partially Paid','Overdue','Upcoming','EMI'].map(o=>`<option value="${o}" ${PE.f===o?'selected':''}>${o||'All records'}</option>`).join('')}</select></div>`;
-  const list=(arr,empty)=>arr.length?arr.map(peRow).join(''):`<div class="cn-empty">${empty}</div>`;
-  const pf=(arr)=>arr.filter(p=>{const c=peCalc(p);return peMatch((p.name||'')+' '+(p.category||'')+' '+(p.notes||''),p.amount+' '+p.date+' '+formatDDMMYY(p.date)+' '+c.st)&&peFilt({type:p.type,st:c.st,od:c.od,up:c.up,kind:'pay'});}).sort((a,b)=>a.date.localeCompare(b.date));
-  const ef=()=>db.emis.filter(e=>{const rem=Number(e.remaining)>0,od=rem&&e.dueDate<T;return peMatch((e.name||'')+' '+(e.notes||''),e.amount+' '+e.dueDate+' '+formatDDMMYY(e.dueDate))&&peFilt({type:'Pay',st:rem?'Pending':'Paid',od,up:rem&&e.dueDate>T,kind:'emi'});}).sort((a,b)=>String(a.dueDate).localeCompare(String(b.dueDate)));
-  if(PE.tab==='Dashboard'){
-    const odP=it.filter(x=>x.type==='Pay'&&x.od);
-    const soon=it.filter(x=>x.left>0&&!x.od&&x.date<=in30).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,8);
-    body=`<div class="cards">${peCard('Total to Pay',money(sum(payOpen.map(x=>({amt:x.left})))),payOpen.length+' open')}${peCard('Total to Receive',money(sum(recOpen.map(x=>({amt:x.left})))),recOpen.length+' open')}${peCard('Pending Payments',payOpen.length)}${peCard('Pending Receivables',recOpen.length)}
-    ${peCard('Payments Due Today',money(sum(pay.filter(x=>x.today))),'incl. EMIs')}${peCard('Receivables Due Today',money(sum(rec.filter(x=>x.today))))}${peCard('Upcoming Payments',money(sum(upc(pay))),'next 30 days')}${peCard('Upcoming Receivables',money(sum(upc(rec))),'next 30 days')}
-    ${peCard('Next EMI Due',nextE?formatDDMMYY(nextE.dueDate):'—',nextE?escapeHtml(nextE.name):'No active EMI')}${peCard('Next EMI Amount',nextE?money(nextE.amount):'—')}${peCard('Overdue Payments',money(sum(odP)),odP.length+' overdue')}${peCard('Overdue Receivables',money(sum(rec.filter(x=>x.od))),rec.filter(x=>x.od).length+' overdue')}</div>
-    <h3 class="pe-h">Coming up (next 30 days)</h3>`+(soon.map(x=>`<div class="cn-file"><div class="m"><b>${escapeHtml(x.name)}</b><small>${x.type==='Pay'?'Pay':'Receive'} · ${formatDDMMYY(x.date)}${x.today?' · Today':''}</small></div><div class="a" style="color:${x.type==='Pay'?'var(--bad)':'var(--good)'}">${x.type==='Pay'?'−':'+'}${money(x.amt)}</div></div>`).join('')||'<div class="cn-empty">Nothing due in the next 30 days.</div>');
-    if(odP.length||it.some(x=>x.type==='Receive'&&x.od)) body+=`<div class="cn-empty" style="margin-top:10px;background:#fee2e2;color:#991b1b">⚠ Overdue items need attention — open the “Overdue” tab.</div>`;
-  }else if(PE.tab==='Pay') body=tools+list(pf(P.filter(p=>p.type==='Pay')),'No payments to make. Use “+ Add Payment / Receipt”.');
-  else if(PE.tab==='Receive') body=tools+list(pf(P.filter(p=>p.type==='Receive')),'No money to receive recorded yet.');
-  else if(PE.tab==='PendPay') body=tools+list(pf(P.filter(p=>p.type==='Pay'&&peCalc(p).left>0)),'No pending payments 🎉');
-  else if(PE.tab==='PendRecv') body=tools+list(pf(P.filter(p=>p.type==='Receive'&&peCalc(p).left>0)),'No pending receivables.');
-  else if(PE.tab==='EMI'){ const a=ef(); body=tools+(a.map(peEmiCard).join('')||'<div class="cn-empty">No EMIs yet. Use “+ Add EMI”.</div>'); }
-  else if(PE.tab==='Overdue'){
-    const ods=ef().filter(e=>Number(e.remaining)>0&&e.dueDate<T);
-    body=tools+`<h3 class="pe-h">Overdue payments</h3>`+list(pf(P.filter(p=>p.type==='Pay'&&peCalc(p).od)),'No overdue payments.')+ods.map(peEmiCard).join('')+`<h3 class="pe-h">Overdue receivables</h3>`+list(pf(P.filter(p=>p.type==='Receive'&&peCalc(p).od)),'No overdue receivables.');
-  }else{ // History per person
-    const g={}; P.forEach(p=>{ const k=String(p.name).trim().toLowerCase(); (g[k]=g[k]||{name:p.name,rows:[],orig:0,paid:0,type:p.type}); const c=peCalc(p); g[k].orig+=Number(p.amount||0); g[k].paid+=c.paid; (p.history||[]).forEach(h=>g[k].rows.push({...h,what:p.type==='Pay'?'Paid':'Received'})); });
-    db.emis.forEach(e=>{ const k=String(e.name).trim().toLowerCase(); (g[k]=g[k]||{name:e.name,rows:[],orig:0,paid:0,type:'Pay'}); (e.paid||[]).forEach(h=>{ g[k].rows.push({...h,what:'EMI paid'}); g[k].paid+=Number(h.amount||0); }); g[k].orig+=Number(e.remaining||0)*Number(e.amount||0)+(e.paid||[]).reduce((t,h)=>t+Number(h.amount||0),0); });
-    const ks=Object.keys(g).filter(k=>peMatch(g[k].name,g[k].rows.map(r=>r.date+r.amount).join(' '))).sort();
-    body=tools+(ks.map(k=>{ const x=g[k]; return `<div class="cn-file" style="display:block"><b>${escapeHtml(x.name)}</b><small style="display:block;color:var(--muted)">Original ${money(x.orig)} · Settled ${money(x.paid)} · Balance <b>${money(Math.max(0,x.orig-x.paid))}</b></small>${x.rows.sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(r=>`<div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0;border-top:1px dashed var(--line)"><span>${formatDDMMYY(r.date)} · ${r.what}${r.note?' · '+escapeHtml(r.note):''}</span><b>${money(r.amount)}</b></div>`).join('')||'<small>No transactions yet.</small>'}</div>`; }).join('')||'<div class="cn-empty">No history yet.</div>');
-  }
-  el.innerHTML=`<div class="cn-tabs" role="tablist">${PE_TABS.map(([k,t])=>`<button class="cn-tab ${PE.tab===k?'on':''}" role="tab" aria-selected="${PE.tab===k}" onclick="PE.tab='${k}';renderPayEmi()">${t}</button>`).join('')}</div>`+body;
+  const el=$('payemiBody'); if(!el) return; const T=todayISO(), had=document.activeElement&&document.activeElement.id==='peQ';
+  let body=''; const t=PE.tab, P=peList();
+  const pf=a=>peRecFilter(a);
+  if(t==='Dashboard') body=peTools()+peDashHtml();
+  else if(t==='Month') body=peTools()+peMonthHtml();
+  else if(t==='People') body=peTools()+peTable(true);
+  else if(t==='Pay') body=peTools()+peList2(pf(P.filter(p=>p.type!=='Receive')),'No payments to make. Use “+ Add Payment / Receipt”.');
+  else if(t==='Receive') body=peTools()+peList2(pf(P.filter(p=>p.type==='Receive')),'No money to receive recorded yet.');
+  else if(t==='Pending') body=peTools()+`<h3 class="pe-h">Pending payments</h3>`+peList2(pf(P.filter(p=>p.type!=='Receive'&&peCalc(p).left>0)),'No pending payments 🎉')+peEmiFilter().filter(e=>Number(e.remaining)>0).map(e=>peEmiCard(e)).join('')+`<h3 class="pe-h">Pending receivables</h3>`+peList2(pf(P.filter(p=>p.type==='Receive'&&peCalc(p).left>0)),'No pending receivables.');
+  else if(t==='EMI') body=peTools()+peEmiHtml();
+  else if(t==='Overdue') body=peTools()+`<h3 class="pe-h">Overdue payments</h3>`+peList2(pf(P.filter(p=>p.type!=='Receive'&&peCalc(p).od)),'No overdue payments.')+peEmiFilter().filter(e=>Number(e.remaining)>0&&e.dueDate<T).map(e=>peEmiCard(e)).join('')+`<h3 class="pe-h">Overdue receivables</h3>`+peList2(pf(P.filter(p=>p.type==='Receive'&&peCalc(p).od)),'No overdue receivables.');
+  else if(t==='Notif') body=peNotifHtml();
+  else if(t==='Settings') body=peSettingsHtml();
+  else { const R=peHistRows().filter(r=>peMatch(r.name+' '+r.cat+' '+r.note,r.amt+' '+r.date+' '+formatDDMMYY(r.date)+' '+r.what)&&peFilt({type:r.type,kind:r.kind,int:r.int,cat:r.cat,st:'Paid'})); body=peTools()+`<div class="hint" style="margin:6px 0">${R.length} transactions · total ${money(peSum(R,x=>x.amt))}</div>`+peHistTable(R); }
+  el.innerHTML=`<div class="cn-tabs" role="tablist">${PE_TABS.map(([k,x])=>`<button class="cn-tab ${t===k?'on':''}" role="tab" aria-selected="${t===k}" onclick="PE.tab='${k}';renderPayEmi()">${x}</button>`).join('')}</div>`+body;
+  if(had){ const q=$('peQ'); if(q){ q.focus(); try{ q.setSelectionRange(q.value.length,q.value.length); }catch(e){} } }
+}
+function peHome(){ const el=$('peHomeBox'); if(!el||!$('home').classList.contains('active')) return; const T=todayISO(), ag=peAgg(), r=peRows(peAddDays(T,-365),T).filter(x=>x.left>0&&x.od), un=peNotifs().filter(n=>n.state==='unread').length;
+  const top=ag.filter(x=>x.pending>0).sort((a,b)=>b.pending-a.pending).slice(0,5);
+  el.innerHTML=`<h3>💳 Payments &amp; EMI</h3><div class="cards payout-summary pe-home4" style="margin:0 0 12px"><div class="card"><div class="label">To Pay</div><div class="num" style="color:var(--bad)">${money(peSum(ag,x=>x.remPay))}</div></div><div class="card"><div class="label">To Receive</div><div class="num" style="color:var(--good)">${money(peSum(ag,x=>x.remRecv))}</div></div><div class="card"><div class="label">Overdue</div><div class="num accent">${money(peSum(r,x=>x.left))}</div></div><div class="card"><div class="label">Unread alerts</div><div class="num">${un}</div></div></div>`+(top.map(x=>`<div class="todo"><b>${peNm(x.name)}</b> ${peSt(x)}<small>${x.remPay?'To pay '+money(x.remPay):''}${x.remPay&&x.remRecv?' · ':''}${x.remRecv?'To receive '+money(x.remRecv):''} · Next ${peFd(x.next)}</small></div>`).join('')||'<div class="cn-empty">No pending payments or receivables.</div>')+`<button class="btn light btn-sm" onclick="go('payemi')">Open Payments &amp; EMI →</button>`; }
+/* ---------- person account ---------- */
+function peAfter(){ if(PE.acct&&$('modal').classList.contains('show')) peAcct(PE.acct); }
+function peClose(){ const a=PE.acct; if(a) peAcct(a); else closeModal(); }
+function peAcct(enc){
+  const nm=decodeURIComponent(enc), k=nm.trim().toLowerCase(), x=peAgg().find(a=>a.name.toLowerCase()===k); if(!x){ closeModal(); return; }
+  const recs=peList().filter(p=>String(p.name||'').trim().toLowerCase()===k), ems=db.emis.filter(e=>String(e.name||'').trim().toLowerCase()===k), H=peHistRows().filter(r=>String(r.name||'').trim().toLowerCase()===k);
+  const S=(l,v)=>`<div class="cn-stat"><span>${l}</span><b style="font-size:16px">${v}</b></div>`, m=v=>money(v);
+  peOpen('👤 '+x.name,`<div class="cn-stats">${S('Total to Pay',m(x.toPay))}${S('Total to Receive',m(x.toRecv))}${S('Already Paid',m(x.paid))}${S('Already Received',m(x.recd))}${S('Remaining to Pay',m(x.remPay))}${S('Remaining to Receive',m(x.remRecv))}${S('Interest',m(x.int))}${S('EMI Amount',m(x.emi))}${S('Next Payment',peFd(x.nextPay))}${S('Next Receiving',peFd(x.nextRecv))}${S('Pending Amount',m(x.pending))}${S('Status',peSt(x))}</div>
+  <div class="pe-acts" style="margin:6px 0 10px"><button class="btn btn-sm" onclick="peForm('','${enc}')">+ Add Pay / Receive</button><button class="btn light btn-sm" onclick="eForm('','${enc}')">+ Add EMI</button></div>
+  <h4 class="pe-h">Records</h4>${recs.map(p=>peRow(p,1)).join('')}${ems.map(e=>peEmiCard(e,1)).join('')}${recs.length+ems.length?'':'<div class="cn-empty">No records.</div>'}
+  <h4 class="pe-h">Transaction history</h4>${H.length?H.map(r=>`<div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-top:1px dashed var(--line)"><span>${formatDDMMYY(r.date)} · ${r.what}${r.int?' · interest '+money(r.int):''}${r.note?' · '+escapeHtml(r.note):''}</span><b>${money(r.amt)}</b></div>`).join(''):'<div class="cn-empty">No transactions yet.</div>'}
+  <br><button class="btn light" onclick="closeModal()">Close</button>`);
+  PE.acct=enc;
 }
 /* ---------- forms ---------- */
-function peOpen(title,html){ $('modalTitle').textContent=title; $('formArea').innerHTML=html; $('modal').classList.add('show'); }
 const peV=v=>(v===''||v==null)?'':(Number(v)<0?String(v):formatIndianNum(String(v)));   // 1,00,000 style
-const peFmt=el=>{ if(!/^\s*-/.test(el.value)) formatCurrencyInput(el); };           // live commas while typing (negative corrections left alone)
+const peFmt=el=>{ if(!/^\s*-/.test(el.value)) formatCurrencyInput(el); };
 const peF=(l,i,v,x)=>{ const dec=(x||'').includes('inputmode="decimal"'); return `<label>${l}<input id="${i}" value="${escapeHtml(dec?peV(v):(v==null?'':String(v)))}" ${x||''}${dec?' oninput="peFmt(this)"':''}></label>`; };
-function peForm(id){
-  const p=id?db.payments.find(x=>peSame(x.id,id)):null; if(id&&!p) return; const c=p?peCalc(p):{paid:0};
-  peOpen(p?'✏️ Edit Entry':'💳 Add Payment / Receipt',`<div class="form">${peF('Name of Person / Company *','pe_name',p&&p.name,'maxlength="80"')}
+const peDate='class="date-ddmm" placeholder="DD/MM/YYYY" maxlength="10"';
+function peNames(){ return [...new Set([...peList().map(x=>x.name),...db.emis.map(x=>x.name)].filter(Boolean))].sort(); }
+function peIntAuto(){ const a=peNum($('pe_amount').value), r=peNum($('pe_rate').value); if(r>0) $('pe_int').value=formatIndianNum(String(Math.round(a*r)/100)); }
+function peForm(id,pre){
+  const p=id?db.payments.find(x=>peSame(x.id,id)):null; if(id&&!p) return; const c=p?peCalc(p):{paid:0}, cur=(p&&p.category)||'Other', cats=[...new Set([...peCats(),'General',cur])], fr=(p&&p.frequency)||'One-time';
+  peOpen(p?'✏️ Edit Entry':'💳 Add Payment / Receipt',`<div class="form">${peF('Person / Company Name *','pe_name',p?p.name:(pre?decodeURIComponent(pre):''),'maxlength="80" list="peNames"')}
   <label>Type<select id="pe_type"><option ${p&&p.type==='Receive'?'':'selected'}>Pay</option><option ${p&&p.type==='Receive'?'selected':''}>Receive</option></select></label>
-  ${peF('Amount *','pe_amount',p&&p.amount,'inputmode="decimal"')}${peF('Due / Expected Date *','pe_date',isoToDdmmyyyy(p?p.date:todayISO()),'class="date-ddmm" placeholder="DD/MM/YYYY" maxlength="10"')}
+  <label>Category<select id="pe_cat">${cats.map(o=>`<option ${o===cur?'selected':''}>${escapeHtml(o)}</option>`).join('')}</select></label>
+  ${peF('Amount (per instalment if recurring) *','pe_amount',p&&p.amount,'inputmode="decimal"')}${peF('Due / Expected Date *','pe_date',isoToDdmmyyyy(p?p.date:todayISO()),peDate)}
+  <label>Payment / Receiving Frequency<select id="pe_freq">${PE_FREQ.map(o=>`<option ${o===fr?'selected':''}>${o}</option>`).join('')}</select></label>${peF('End date (recurring, optional)','pe_end',isoToDdmmyyyy(p&&p.endDate),peDate)}
+  ${peF('Interest rate % (optional)','pe_rate',p&&p.rate||'','inputmode="decimal"')}${peF('Interest amount (auto from rate — editable)','pe_int',p&&p.interest||'','inputmode="decimal"')}
   ${peF(p?'Paid / Received so far':'Already paid / received (optional)','pe_paid',c.paid||'','inputmode="decimal"')}
   <label>Status<select id="pe_status"><option value="">Auto (from paid amount)</option>${['Pending','Partially Paid','Paid'].map(o=>`<option>${o}</option>`).join('')}</select></label>
-  <label>Category<input id="pe_cat" list="peCats" value="${escapeHtml((p&&p.category)||'General')}" maxlength="40"><datalist id="peCats">${['General','Rent','Salary','Loan','Utilities','Personal','Business','Commission','Other'].map(o=>`<option>${o}</option>`).join('')}</datalist></label>
-  <label class="full">Notes<textarea id="pe_notes" rows="2">${escapeHtml((p&&p.notes)||'')}</textarea></label></div>
-  <div class="field-error" id="formError" role="alert"></div><br><div style="display:flex;gap:8px"><button class="btn green" style="flex:1" onclick="peSave('${p?escapeHtml(String(p.id)):''}')">Save</button><button class="btn light" onclick="closeModal()">Cancel</button></div>`);
-  $('pe_name').focus();
+  <label class="full">Notes<textarea id="pe_notes" rows="2">${escapeHtml((p&&p.notes)||'')}</textarea></label></div><datalist id="peNames">${peNames().map(n=>`<option value="${escapeHtml(n)}">`).join('')}</datalist>
+  <div class="field-error" id="formError" role="alert"></div><br><div style="display:flex;gap:8px"><button class="btn green" style="flex:1" onclick="peSave('${p?escapeHtml(String(p.id)):''}')">Save</button><button class="btn light" onclick="peClose()">Cancel</button></div>`);
+  ['pe_amount','pe_rate'].forEach(i=>$(i).addEventListener('input',peIntAuto)); $('pe_name').focus();
 }
 function peSave(id){
-  const name=$('pe_name').value.trim(), amt=peNum($('pe_amount').value), dt=ddmmyyyyToIso($('pe_date').value.trim()), st=$('pe_status').value;
+  const name=$('pe_name').value.trim(), amt=peNum($('pe_amount').value), dt=ddmmyyyyToIso($('pe_date').value.trim()), st=$('pe_status').value, fr=$('pe_freq').value, endRaw=$('pe_end').value.trim(), end=endRaw?ddmmyyyyToIso(endRaw):'', rate=peNum($('pe_rate').value), intr=peNum($('pe_int').value);
   if(!name) return formError('Name is required.'); if(!(amt>0)) return formError('Enter an amount greater than 0.'); if(!dt) return formError('Enter a valid date (DD/MM/YYYY).');
+  if(endRaw&&!end) return formError('Enter a valid end date (DD/MM/YYYY) or leave it empty.'); if(end&&end<dt) return formError('End date cannot be before the due date.'); if(intr<0||rate<0) return formError('Interest cannot be negative.');
   const p=id?db.payments.find(x=>peSame(x.id,id)):null; if(id&&!p) return formError('Record not found.');
-  const cur=p?peCalc(p).paid:0; let target=peNum($('pe_paid').value);
-  if(st==='Paid') target=amt; else if(st==='Pending') target=0; else if(st==='Partially Paid'&&!(target>0&&target<amt)) return formError('For Partially Paid, enter a paid amount above 0 and below the total.');
-  if(target<0||target>amt) return formError('Paid amount must be between 0 and the total amount.');
+  const tot=peCalc({amount:amt,interest:intr,date:dt,frequency:fr,endDate:end,history:[]}).tot, cur=p?peHistSum(p):0; let target=peNum($('pe_paid').value);
+  if(st==='Paid') target=tot; else if(st==='Pending') target=0; else if(st==='Partially Paid'&&!(target>0&&target<tot)) return formError('For Partially Paid, enter a paid amount above 0 and below the total ('+money(tot)+').');
+  if(target<0||(fr==='One-time'&&target>tot+0.005)) return formError('Paid amount must be between 0 and the total ('+money(tot)+').');
   const rec=p||{id:newId(),createdAt:Date.now(),history:[]}; if(!p) db.payments.push(rec);
-  Object.assign(rec,{name,type:$('pe_type').value,amount:amt,date:dt,category:$('pe_cat').value.trim()||'General',notes:$('pe_notes').value.trim(),updatedAt:Date.now()});
-  rec.history=rec.history||[]; const diff=Math.round((target-cur)*100)/100;
+  Object.assign(rec,{name,type:$('pe_type').value,amount:amt,date:dt,category:$('pe_cat').value||'Other',notes:$('pe_notes').value.trim(),frequency:fr,endDate:end,rate,interest:intr,updatedAt:Date.now()});
+  rec.history=rec.history||[]; const diff=peR2(target-cur);
   if(diff!==0) rec.history.push({id:newId(),date:todayISO(),amount:diff,note:p?'Correction (edited)':'Opening amount'});
-  if(save()){ closeModal(); toast('Saved','ok'); }
+  if(save()){ const a=PE.acct; closeModal(); if(a) peAcct(a); toast('Saved','ok'); }
 }
-async function peDel(id){ const p=db.payments.find(x=>peSame(x.id,id)); if(!p) return;
-  if(!await confirmDialog({title:'Delete this entry?',message:`Delete <b>${escapeHtml(p.name)}</b> and its payment history? It can be restored from the CRM’s Trash.`,okText:'Delete'})) return;
-  if(deleteRecord('payments',p.id)&&save()) toast('Deleted','ok'); }
-function peHist(id,focusNew){
-  const p=db.payments.find(x=>peSame(x.id,id)); if(!p) return; const c=peCalc(p), rec=p.type==='Receive', pid=escapeHtml(String(p.id));
-  const rows=(p.history||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(h=>{const hid=escapeHtml(String(h.id));return `<div class="cn-file" style="padding:8px"><input id="hd_${hid}" value="${isoToDdmmyyyy(h.date)}" class="date-ddmm" style="width:105px" maxlength="10" aria-label="Date"><input id="ha_${hid}" value="${peV(h.amount)}" oninput="peFmt(this)" style="width:95px" inputmode="decimal" aria-label="Amount"><input id="hn_${hid}" value="${escapeHtml(h.note||'')}" style="flex:1;min-width:80px" aria-label="Note"><button class="btn btn-sm" onclick="peHistSave('${pid}','${hid}')">Save</button><button class="btn light btn-sm" style="color:var(--bad)" onclick="peHistDel('${pid}','${hid}')">Delete</button></div>`;}).join('')||'<div class="cn-empty">No transactions yet.</div>';
-  peOpen((rec?'Receipts':'Payments')+' — '+p.name,`<div style="font-size:13px;margin-bottom:8px">Original <b>${money(p.amount)}</b> · ${rec?'Received':'Paid'} <b>${money(c.paid)}</b> · Remaining <b style="color:${c.left?'var(--bad)':'var(--good)'}">${money(c.left)}</b> ${peBadge(c)}</div>${rows}
-  <h4 style="margin:12px 0 6px">Add ${rec?'receipt':'payment'}</h4><div class="cn-file" style="padding:8px"><input id="hd_new" value="${isoToDdmmyyyy(todayISO())}" class="date-ddmm" style="width:105px" maxlength="10"><input id="ha_new" value="${peV(c.left||'')}" oninput="peFmt(this)" style="width:95px" inputmode="decimal" placeholder="Amount"><input id="hn_new" placeholder="Note (optional)" style="flex:1;min-width:80px"><button class="btn green btn-sm" onclick="peHistAdd('${pid}')">Add</button></div><div class="field-error" id="formError" role="alert"></div><br><button class="btn light" onclick="closeModal()">Close</button>`);
-  if(focusNew){ const a=$('ha_new'); if(a){ a.focus(); a.select&&a.select(); } }
+/* ---------- EMI form ---------- */
+function eAuto(){
+  const P=peNum($('e_prin').value), n=Math.round(peNum($('e_total').value)), r0=peNum($('e_rate').value), t=$('e_itype').value, fr=$('e_freq').value; if(!(P>0&&n>0)) return toast('Enter the principal and total installments first.','warn');
+  const py=fr==='Weekly'?52:fr==='Custom'?365/Math.max(1,peNum($('e_days').value)||30):12; let emi,it;
+  if(t==='Fixed'){ it=peNum($('e_int').value); emi=(P+it)/n; } else { const r=t==='Monthly'?r0/100*12/py:r0/100/py; emi=r>0?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n; it=emi*n-P; }
+  $('e_amount').value=formatIndianNum(String(Math.round(emi))); $('e_int').value=formatIndianNum(String(Math.round(it))); toast('Calculated — you can still edit both values.','ok');
 }
-function peHistAdd(pid){ const p=db.payments.find(x=>peSame(x.id,pid)); if(!p) return; const a=peNum($('ha_new').value), d=ddmmyyyyToIso($('hd_new').value.trim());
-  if(!(a>0)) return formError('Enter an amount above 0.'); if(!d) return formError('Enter a valid date (DD/MM/YYYY).');
-  if(a>peCalc(p).left+0.001&&!confirm('This is more than the remaining balance. Add anyway?')) return;
-  p.history=p.history||[]; p.history.push({id:newId(),date:d,amount:a,note:$('hn_new').value.trim()}); p.updatedAt=Date.now(); if(save()) peHist(pid); }
-function peHistSave(pid,hid){ const p=db.payments.find(x=>peSame(x.id,pid)); const h=p&&(p.history||[]).find(x=>peSame(x.id,hid)); if(!h) return;
-  const a=peNum($('ha_'+hid).value), d=ddmmyyyyToIso($('hd_'+hid).value.trim()); if(!a||!d) return formError('Enter a valid date and a non-zero amount.');
-  Object.assign(h,{amount:a,date:d,note:$('hn_'+hid).value.trim()}); p.updatedAt=Date.now(); if(save()){ toast('Transaction updated','ok'); peHist(pid); } }
-function peHistDel(pid,hid){ const p=db.payments.find(x=>peSame(x.id,pid)); if(!p||!confirm('Delete this transaction? The balance will be recalculated.')) return;
-  p.history=(p.history||[]).filter(x=>!peSame(x.id,hid)); p.updatedAt=Date.now(); if(save()) peHist(pid); }
-/* ---------- EMI ---------- */
-function eForm(id){
+function eForm(id,pre){
   const e=id?db.emis.find(x=>peSame(x.id,id)):null; if(id&&!e) return;
-  peOpen(e?'✏️ Edit EMI':'🏦 Add EMI',`<div class="form">${peF('EMI Name / Bank / Person *','e_name',e&&e.name,'maxlength="80"')}${peF('EMI Amount *','e_amount',e&&e.amount,'inputmode="decimal"')}
-  ${peF('Next EMI Due Date *','e_due',isoToDdmmyyyy(e?e.dueDate:todayISO()),'class="date-ddmm" placeholder="DD/MM/YYYY" maxlength="10"')}
-  <label>Frequency<select id="e_freq" onchange="$('e_cd').style.display=this.value==='Custom'?'':'none'">${['Monthly','Weekly','Custom'].map(o=>`<option ${e&&e.frequency===o?'selected':''}>${o}</option>`).join('')}</select></label>
+  peOpen(e?'✏️ Edit EMI':'🏦 Add EMI',`<div class="form">${peF('Person / Bank / Company *','e_name',e?e.name:(pre?decodeURIComponent(pre):''),'maxlength="80" list="peNames"')}${peF('Loan / record name','e_loan',e&&e.loan,'maxlength="80"')}
+  ${peF('Principal amount','e_prin',e&&e.principal||'','inputmode="decimal"')}<label>Interest type<select id="e_itype">${['Yearly','Monthly','Fixed'].map(o=>`<option ${((e&&e.itype)||'Yearly')===o?'selected':''}>${o}</option>`).join('')}</select></label>
+  ${peF('Interest rate % (yearly / monthly)','e_rate',e&&e.rate||'','inputmode="decimal"')}${peF('Total interest amount','e_int',e&&e.interest||'','inputmode="decimal"')}
+  ${peF('Total Installments *','e_total',e&&e.total,'inputmode="numeric"')}<label>Frequency<select id="e_freq" onchange="$('e_cd').style.display=this.value==='Custom'?'':'none'">${['Monthly','Weekly','Custom'].map(o=>`<option ${e&&e.frequency===o?'selected':''}>${o}</option>`).join('')}</select></label>
   <label id="e_cd" style="${e&&e.frequency==='Custom'?'':'display:none'}">Repeat every (days)<input id="e_days" value="${e&&e.customDays||30}" inputmode="numeric"></label>
-  ${peF('Total Installments *','e_total',e&&e.total,'inputmode="numeric"')}${peF('Remaining Installments','e_rem',e?e.remaining:'','inputmode="numeric" placeholder="same as total for new EMI"')}
-  ${peF('Start Date','e_start',isoToDdmmyyyy((e&&e.startDate)||todayISO()),'class="date-ddmm" placeholder="DD/MM/YYYY" maxlength="10"')}
-  <label class="full">Notes<textarea id="e_notes" rows="2">${escapeHtml((e&&e.notes)||'')}</textarea></label></div><div class="field-error" id="formError" role="alert"></div><br>
-  <div style="display:flex;gap:8px"><button class="btn green" style="flex:1" onclick="eSave('${e?escapeHtml(String(e.id)):''}')">Save</button><button class="btn light" onclick="closeModal()">Cancel</button></div>`);
+  <div class="full"><button type="button" class="btn light" onclick="eAuto()">⚙ Auto-calculate EMI &amp; interest from principal, rate and installments</button></div>
+  ${peF('EMI Amount *','e_amount',e&&e.amount,'inputmode="decimal"')}${peF('Next EMI Due Date *','e_due',isoToDdmmyyyy(e?e.dueDate:todayISO()),peDate)}
+  ${peF('Remaining Installments','e_rem',e?e.remaining:'','inputmode="numeric" placeholder="same as total for new EMI"')}${peF('Start Date','e_start',isoToDdmmyyyy((e&&e.startDate)||todayISO()),peDate)}
+  <label class="full">Notes<textarea id="e_notes" rows="2">${escapeHtml((e&&e.notes)||'')}</textarea></label></div><datalist id="peNames">${peNames().map(n=>`<option value="${escapeHtml(n)}">`).join('')}</datalist><div class="field-error" id="formError" role="alert"></div><br>
+  <div style="display:flex;gap:8px"><button class="btn green" style="flex:1" onclick="eSave('${e?escapeHtml(String(e.id)):''}')">Save</button><button class="btn light" onclick="peClose()">Cancel</button></div>`);
   $('e_name').focus();
 }
 function eSave(id){
@@ -2518,18 +2635,58 @@ function eSave(id){
   const e=id?db.emis.find(x=>peSame(x.id,id)):null; if(id&&!e) return formError('EMI not found.');
   const remRaw=$('e_rem').value.trim(), rem=remRaw===''?(e?Number(e.remaining):total):Math.round(peNum(remRaw)); if(rem<0||rem>total) return formError('Remaining installments must be between 0 and the total.');
   const r=e||{id:newId(),createdAt:Date.now(),paid:[]}; if(!e) db.emis.push(r);
-  Object.assign(r,{name,amount:amt,dueDate:due,frequency:$('e_freq').value,customDays:Math.max(1,Math.round(peNum($('e_days').value))||30),total,remaining:rem,startDate:start,notes:$('e_notes').value.trim(),updatedAt:Date.now()});
-  if(save()){ closeModal(); toast('EMI saved','ok'); }
+  Object.assign(r,{name,loan:$('e_loan').value.trim(),principal:peNum($('e_prin').value),itype:$('e_itype').value,rate:peNum($('e_rate').value),interest:peNum($('e_int').value),amount:amt,dueDate:due,frequency:$('e_freq').value,customDays:Math.max(1,Math.round(peNum($('e_days').value))||30),total,remaining:rem,startDate:start,notes:$('e_notes').value.trim(),updatedAt:Date.now()});
+  if(save()){ const a=PE.acct; closeModal(); if(a) peAcct(a); toast('EMI saved','ok'); }
 }
+/* ---------- CSV ---------- */
+function peCsv(kind){
+  const r=[], T=todayISO(); let fn='Moneylight_Payments_EMI_'+T;
+  if(kind==='month'){ const f=`${PE.y}-${pad2(PE.m)}-01`; fn='Moneylight_Month_'+f.slice(0,7); r.push(['Name','Type','Category','Due date','Amount','Paid/Received','Pending','Interest','Status']); peRows(f,peEOM(f)).forEach(x=>r.push([x.name,x.kind==='emi'?'EMI':x.type,x.cat,x.date,x.amt,x.paid,x.left,x.int,x.od?'Overdue':x.st])); }
+  else if(kind==='people'){ fn='Moneylight_People_'+T; r.push(['Person','Total to pay','Total to receive','Paid','Received','Remaining to pay','Remaining to receive','Interest','EMI','Next payment','Next receiving','Pending','Status']); peAgg().forEach(x=>r.push([x.name,x.toPay,x.toRecv,x.paid,x.recd,x.remPay,x.remRecv,x.int,x.emi,x.nextPay,x.nextRecv,x.pending,x.st])); }
+  else { r.push(['Type','Name','Category','Frequency','Date','End date','Amount','Rate %','Interest','Total','Paid/Received','Remaining','Status','Notes']);
+    peList().forEach(p=>{ const c=peCalc(p); r.push([p.type,p.name,p.category,p.frequency||'One-time',p.date,p.endDate||'',p.amount,p.rate||0,c.int,c.tot,c.paid,c.left,c.od?'Overdue':c.st,p.notes]); });
+    r.push([]); r.push(['EMI','Name','Loan','Frequency','Next due','Principal','Interest type','Rate %','Total interest','EMI amount','Total installments','Paid installments','Remaining installments','Remaining balance','Notes']);
+    db.emis.forEach(e=>r.push(['EMI',e.name,e.loan||'',e.frequency,e.dueDate,e.principal||0,e.itype||'',e.rate||0,e.interest||0,e.amount,e.total,(e.paid||[]).length,e.remaining,(Number(e.remaining)||0)*(Number(e.amount)||0),e.notes]));
+    r.push([]); r.push(['History','Name','Date','Type','Amount','Interest part','Note']); peHistRows().forEach(h=>r.push(['History',h.name,h.date,h.what,h.amt,h.int,h.note])); }
+  downloadBlob(r.map(x=>x.map(csvCell).join(',')).join('\n'),fn+'.csv','text/csv;charset=utf-8');
+}
+setInterval(()=>{ try{ peBellUpdate(); }catch(e){} },60000);
+const peNum=v=>{ const n=parseCurrencyNum(v); return isFinite(n)?n:0; };
+const peAddDays=(iso,n)=>{ const d=new Date(iso+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
+const peSame=(a,b)=>String(a)===String(b);
+function peAdvance(e,iso){
+  iso=iso||e.dueDate; if(e.frequency==='Weekly') return peAddDays(iso,7); if(e.frequency==='Custom') return peAddDays(iso,Math.max(1,Number(e.customDays)||30));
+  const y=+iso.slice(0,4),m=+iso.slice(5,7)-1,sd=+String(e.startDate||iso).slice(8,10)||+iso.slice(8,10),dd=+iso.slice(8,10),dc=new Date(Date.UTC(y,m+1,0)).getUTCDate(),anc=Math.min(sd,dc)===dd?sd:dd,ny=y+Math.floor((m+1)/12),nm=(m+1)%12,dim=new Date(Date.UTC(ny,nm+1,0)).getUTCDate();
+  return new Date(Date.UTC(ny,nm,Math.min(anc,dim))).toISOString().slice(0,10);
+}
+function peMatch(txt,extra){ const q=PE.q.toLowerCase().trim(); if(!q) return true; const h=(txt+' '+extra).toLowerCase(); return h.includes(q)||h.replace(/,/g,'').includes(q.replace(/,/g,'')); }   // '50,000' also finds 50000
+function peOpen(title,html){ $('modalTitle').textContent=title; $('formArea').innerHTML=html; $('modal').classList.add('show'); }
+function peHist(id,focusNew){
+  const p=db.payments.find(x=>peSame(x.id,id)); if(!p) return; const c=peCalc(p), rec=p.type==='Receive', pid=escapeHtml(String(p.id));
+  const rows=(p.history||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(h=>{const hid=escapeHtml(String(h.id));return `<div class="cn-file" style="padding:8px"><input id="hd_${hid}" value="${isoToDdmmyyyy(h.date)}" class="date-ddmm" style="width:105px" maxlength="10" aria-label="Date"><input id="ha_${hid}" value="${peV(h.amount)}" oninput="peFmt(this)" style="width:95px" inputmode="decimal" aria-label="Amount"><input id="hn_${hid}" value="${escapeHtml(h.note||'')}" style="flex:1;min-width:80px" aria-label="Note"><button class="btn btn-sm" onclick="peHistSave('${pid}','${hid}')">Save</button><button class="btn light btn-sm" style="color:var(--bad)" onclick="peHistDel('${pid}','${hid}')">Delete</button></div>`;}).join('')||'<div class="cn-empty">No transactions yet.</div>';
+  peOpen((rec?'Receipts':'Payments')+' — '+p.name,`<div style="font-size:13px;margin-bottom:8px">Original <b>${money(c.tot)}</b> · ${rec?'Received':'Paid'} <b>${money(c.paid)}</b> · Remaining <b style="color:${c.left?'var(--bad)':'var(--good)'}">${money(c.left)}</b> ${peBadge(c)}</div>${rows}
+  <h4 style="margin:12px 0 6px">Add ${rec?'receipt':'payment'}</h4><div class="cn-file" style="padding:8px"><input id="hd_new" value="${isoToDdmmyyyy(todayISO())}" class="date-ddmm" style="width:105px" maxlength="10"><input id="ha_new" value="${peV(c.left||'')}" oninput="peFmt(this)" style="width:95px" inputmode="decimal" placeholder="Amount"><input id="hi_new" oninput="peFmt(this)" style="width:95px" inputmode="decimal" placeholder="Interest part" aria-label="Interest part"><input id="hn_new" placeholder="Note (optional)" style="flex:1;min-width:80px"><button class="btn green btn-sm" onclick="peHistAdd('${pid}')">Add</button></div><div class="field-error" id="formError" role="alert"></div><br><button class="btn light" onclick="peClose()">Close</button>`);
+  if(focusNew){ const a=$('ha_new'); if(a){ a.focus(); a.select&&a.select(); } }
+}
+function peHistAdd(pid){ const p=db.payments.find(x=>peSame(x.id,pid)); if(!p) return; const a=peNum($('ha_new').value), d=ddmmyyyyToIso($('hd_new').value.trim());
+  if(!(a>0)) return formError('Enter an amount above 0.'); if(!d) return formError('Enter a valid date (DD/MM/YYYY).');
+  if(a>peCalc(p).left+0.001&&!confirm('This is more than the remaining balance. Add anyway?')) return;
+  p.history=p.history||[]; p.history.push({id:newId(),date:d,amount:a,int:peNum($('hi_new')&&$('hi_new').value),note:$('hn_new').value.trim()}); p.updatedAt=Date.now(); if(save()) peHist(pid); }
+function peHistSave(pid,hid){ const p=db.payments.find(x=>peSame(x.id,pid)); const h=p&&(p.history||[]).find(x=>peSame(x.id,hid)); if(!h) return;
+  const a=peNum($('ha_'+hid).value), d=ddmmyyyyToIso($('hd_'+hid).value.trim()); if(!a||!d) return formError('Enter a valid date and a non-zero amount.');
+  Object.assign(h,{amount:a,date:d,note:$('hn_'+hid).value.trim()}); p.updatedAt=Date.now(); if(save()){ toast('Transaction updated','ok'); peHist(pid); } }
+function peHistDel(pid,hid){ const p=db.payments.find(x=>peSame(x.id,pid)); if(!p||!confirm('Delete this transaction? The balance will be recalculated.')) return;
+  p.history=(p.history||[]).filter(x=>!peSame(x.id,hid)); p.updatedAt=Date.now(); if(save()) peHist(pid); }
+/* ---------- EMI ---------- */
 async function ePay(id){ const e=db.emis.find(x=>peSame(x.id,id)); if(!e||!(Number(e.remaining)>0)) return;
   if(!await confirmDialog({title:'Mark EMI as paid?',message:`${escapeHtml(e.name)} — ${money(e.amount)} due on ${formatDDMMYY(e.dueDate)}. The next due date and the remaining count update automatically.`,okText:'Mark paid'})) return;
   e.paid=e.paid||[]; e.paid.push({id:newId(),date:todayISO(),amount:Number(e.amount||0),dueDate:e.dueDate,note:''});
   e.remaining=Number(e.remaining)-1; if(e.remaining>0) e.dueDate=peAdvance(e); e.updatedAt=Date.now();
-  if(save()) toast(e.remaining>0?'Paid. Next due '+formatDDMMYY(e.dueDate):'Final installment paid 🎉','ok'); }
+  if(save()) toast(e.remaining>0?'Paid. Next due '+formatDDMMYY(e.dueDate):'Final installment paid 🎉','ok'); peAfter(); }
 function eHist(id){
   const e=db.emis.find(x=>peSame(x.id,id)); if(!e) return; const eid=escapeHtml(String(e.id));
   const rows=(e.paid||[]).map(h=>{const hid=escapeHtml(String(h.id));return `<div class="cn-file" style="padding:8px"><input id="hd_${hid}" value="${isoToDdmmyyyy(h.date)}" class="date-ddmm" style="width:105px" maxlength="10"><input id="ha_${hid}" value="${peV(h.amount)}" oninput="peFmt(this)" style="width:95px" inputmode="decimal"><input id="hn_${hid}" value="${escapeHtml(h.note||'')}" placeholder="Note" style="flex:1;min-width:80px"><small style="color:var(--muted)">for ${formatDDMMYY(h.dueDate)}</small><button class="btn btn-sm" onclick="eHistSave('${eid}','${hid}')">Save</button><button class="btn light btn-sm" style="color:var(--bad)" onclick="eHistDel('${eid}','${hid}')">Undo</button></div>`;}).join('')||'<div class="cn-empty">No installments paid yet.</div>';
-  peOpen('EMI history — '+e.name,`<div style="font-size:13px;margin-bottom:8px">${(e.paid||[]).length} paid · ${e.remaining} remaining of ${e.total} · EMI ${money(e.amount)}</div>${rows}<div class="field-error" id="formError" role="alert"></div><br><button class="btn light" onclick="closeModal()">Close</button>`);
+  peOpen('EMI history — '+e.name,`<div style="font-size:13px;margin-bottom:8px">${(e.paid||[]).length} paid · ${e.remaining} remaining of ${e.total} · EMI ${money(e.amount)}</div>${rows}<div class="field-error" id="formError" role="alert"></div><br><button class="btn light" onclick="peClose()">Close</button>`);
 }
 function eHistSave(eid,hid){ const e=db.emis.find(x=>peSame(x.id,eid)); const h=e&&(e.paid||[]).find(x=>peSame(x.id,hid)); if(!h) return;
   const a=peNum($('ha_'+hid).value), d=ddmmyyyyToIso($('hd_'+hid).value.trim()); if(!(a>0)||!d) return formError('Enter a valid date and amount.');
@@ -2539,16 +2696,10 @@ function eHistDel(eid,hid){ const e=db.emis.find(x=>peSame(x.id,eid)); if(!e||!c
   if(i===e.paid.length-1&&h.dueDate) e.dueDate=h.dueDate; e.paid.splice(i,1); e.remaining=Math.min(Number(e.total)||0,Number(e.remaining)+1); e.updatedAt=Date.now(); if(save()) eHist(eid); }
 async function eDel(id){ const e=db.emis.find(x=>peSame(x.id,id)); if(!e) return;
   if(!await confirmDialog({title:'Delete this EMI?',message:`Delete <b>${escapeHtml(e.name)}</b> with its ${(e.paid||[]).length} paid installments? It can be restored from the CRM’s Trash.`,okText:'Delete'})) return;
-  if(deleteRecord('emis',e.id)&&save()) toast('Deleted','ok'); }
-function peCsv(){
-  const r=[['Type','Name','Category','Date','Total','Paid/Received','Remaining','Status','Notes']];
-  db.payments.forEach(p=>{ const c=peCalc(p); r.push([p.type,p.name,p.category,p.date,p.amount,c.paid,c.left,c.od?'Overdue':c.st,p.notes]); });
-  r.push([]); r.push(['EMI','Name','Frequency','Next due','EMI amount','Paid installments','Remaining installments','Total','Notes']);
-  db.emis.forEach(e=>r.push(['EMI',e.name,e.frequency,e.dueDate,e.amount,(e.paid||[]).length,e.remaining,e.total,e.notes]));
-  r.push([]); r.push(['History','Name','Date','Amount','Note']);
-  db.payments.forEach(p=>(p.history||[]).forEach(h=>r.push(['Payment',p.name,h.date,h.amount,h.note]))); db.emis.forEach(e=>(e.paid||[]).forEach(h=>r.push(['EMI',e.name,h.date,h.amount,h.note])));
-  downloadBlob(r.map(x=>x.map(csvCell).join(',')).join('\n'),'Moneylight_Payments_EMI_'+todayISO()+'.csv','text/csv;charset=utf-8');
-}
+  if(deleteRecord('emis',e.id)&&save()) toast('Deleted','ok'); peAfter(); }
+async function peDel(id){ const p=db.payments.find(x=>peSame(x.id,id)); if(!p) return;
+  if(!await confirmDialog({title:'Delete this entry?',message:`Delete <b>${escapeHtml(p.name)}</b> and its payment history? It can be restored from the CRM’s Trash.`,okText:'Delete'})) return;
+  if(deleteRecord('payments',p.id)&&save()) toast('Deleted','ok'); peAfter(); }
 
 /* =====================================================================
    Connector management — every connector sees only its own files
@@ -2745,6 +2896,7 @@ function render(){
   const active=document.querySelector('.page.active'); const id=active?active.id:'home';
   try{ (RENDERERS[id]||(()=>{}))(); }catch(e){ console.error('Render error on '+id+':',e); toast('Something went wrong drawing this page: '+e.message,'err'); }
   try{ cnRenderSide(); }catch(e){ console.error('Sidebar render error:',e); }
+  try{ peBellUpdate(); peHome(); }catch(e){ console.error('Payments widget error:',e); }
 }
 
 /* =====================================================================
@@ -3341,7 +3493,7 @@ function clearGlobalSearch(){ $('globalSearchInput').value=''; $('searchResultsP
 function exportDb(){ const c=JSON.parse(JSON.stringify(db)); return c; }
 function backupOptions(){
   $('modalTitle').textContent='💾 Backup Data Options';
-  const counts=`Leads: ${db.leads.length} • Logins: ${db.logins.length} • Disbursements: ${db.disb.length} • Payouts: ${db.payouts.length} • Connectors: ${db.connectors.length} • Payments: ${db.payments.length} • EMIs: ${db.emis.length}`;
+  const counts=`Leads: ${db.leads.length} • Logins: ${db.logins.length} • Disbursements: ${db.disb.length} • Payouts: ${db.payouts.length} • Connectors: ${db.connectors.length} • Payments: ${db.payments.filter(p=>p.id!=='pe_meta').length} • EMIs: ${db.emis.length}`;
   const trash=readTrash();
   const premig=(()=>{try{return !!localStorage.getItem(PREMIG_KEY);}catch(e){return false;}})();
   $('formArea').innerHTML=`<div style="display:flex;flex-direction:column;gap:10px;">
@@ -3377,7 +3529,7 @@ function downloadFullAppBackup(){
     const clone=document.documentElement.cloneNode(true);
     ['#embeddedBackupData'].forEach(s=>clone.querySelectorAll(s).forEach(e=>e.remove()));
     // never bake rendered customer rows into the file — the app redraws them from the embedded data
-    ['leadTable','disbTable','payoutTable','pipelineBoard','pipelineStats','pipelineTabs','payoutSummary','payoutTabs','nurtureList','followList','dashFollow','dashRejected','dashApproved','dashPayoutList','productReport','productFunnel','monthChart','mvBody','mvChips','formArea','anResults','searchResultsList','snapshot','toasts','leadPager','pipePager','disbPager','payoutPager'].forEach(id=>{const e=clone.querySelector('#'+id); if(e) e.innerHTML='';});
+    ['leadTable','disbTable','payoutTable','pipelineBoard','pipelineStats','pipelineTabs','payoutSummary','payoutTabs','nurtureList','followList','dashFollow','payemiBody','peHomeBox','dashRejected','dashApproved','dashPayoutList','productReport','productFunnel','monthChart','mvBody','mvChips','formArea','anResults','searchResultsList','snapshot','toasts','leadPager','pipePager','disbPager','payoutPager'].forEach(id=>{const e=clone.querySelector('#'+id); if(e) e.innerHTML='';});
     const sel=clone.querySelector('#cibilLeadSelect'); if(sel) sel.innerHTML='<option value="">-- Select Customer --</option>';
     const login=clone.querySelector('#loginScreen'); if(login) login.style.display='';
     const app=clone.querySelector('#appMain'); if(app) app.classList.remove('active');
@@ -3450,7 +3602,7 @@ document.addEventListener('keydown',function(e){
   if(t.tagName!=='INPUT'&&t.tagName!=='SELECT') return;
   if(t.id==='loginUser'||t.id==='loginPass') return; // the login <form> submits itself
   if(String(t.id).startsWith('cx')) return;          // calculator converter fields
-  if(t.id==='globalSearchInput'||t.id==='search'||t.id==='pipeSearch'||t.id==='disbSearch'||t.id==='payoutSearch'||t.id==='anQ') return;
+  if(t.id==='globalSearchInput'||t.id==='search'||t.id==='pipeSearch'||t.id==='disbSearch'||t.id==='payoutSearch'||t.id==='anQ'||t.id==='peQ') return;
   const container=t.closest('#formArea, .panel, .card, .page')||document;
   const fields=Array.from(container.querySelectorAll('input, select')).filter(el=>!el.disabled&&el.type!=='hidden'&&el.type!=='file'&&el.offsetParent!==null);
   const idx=fields.indexOf(t); if(idx===-1) return; e.preventDefault();
@@ -3468,6 +3620,8 @@ function checkLogin(){ const e=$('loginError'); if(e) e.textContent='Still conne
 function logout(){ toast('Still connecting to the login service — please wait.','warn'); }
 function saveCredentials(){ toast('Still connecting to the login service — please wait.','warn'); }
 
+window.addEventListener('error',ev=>{ try{ console.error('Unexpected error:',ev.message); window.__errN=(window.__errN||0)+1; if(window.__errN<=3) toast('Something unexpected happened ('+(ev.message||'error')+'). Your data is safe — if a button stopped working, refresh the page.','err'); }catch(e){} });
+window.addEventListener('unhandledrejection',ev=>{ try{ console.error('Unhandled promise error:',ev.reason); }catch(e){} });
 
 render();
 </script>
